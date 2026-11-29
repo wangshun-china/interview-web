@@ -436,6 +436,16 @@ const repos = [
         note: '共享 Kubernetes 集群中，控制器默认缓存无关的 Pod 和 Job，可能在启动时耗尽内存。为两类工作负载增加可选标签过滤，并接入 Helm 配置。5 个启动用例验证了默认行为、命名空间范围和标签过滤。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3158',
       },
+      {
+        title: 'test(execd): detect lifecycle FD leaks by descriptor identity (#3194)',
+        note: '修复并发关闭沙箱的回归测试中，其他文件描述符同时关闭会干扰进程总数比较的问题。按描述符编号和 procfs 指向逐项比对，仍能发现复用编号的泄漏。加入干扰场景后，旧断言连续 100 次失败，新断言连续 100 次通过。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3194',
+      },
+      {
+        title: 'test(kotlin-sdk): wait for warmup enqueue before logging assertions (#3195)',
+        note: '修复 Kotlin SDK 预热池的日志测试偶发读到空队列的问题。等待任务实际入队后再触发延迟就绪摘要，保留结构化日志断言和时间限制。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3195',
+      },
     ],
   },
   {
@@ -797,6 +807,11 @@ const repos = [
         title: 'fix(gateway): keep harness reminders out of turn selection (#2771)',
         note: '修复宿主追加的独立提醒被网关误当作本轮用户提问的问题，避免召回偏离原问题或漏记此前的工具步骤。让记忆召回、上下文复用和会话记录共用同一套用户提问识别规则，同时照常转发宿主提醒。PR 记录显示网关工作区有 278 项测试通过。',
         url: 'https://github.com/oceanbase/powercontext/pull/2771',
+      },
+      {
+        title: 'Add completion-aware outcome guidance to coding plugins (#2863)',
+        note: '为 Claude Code、Codex 和 OpenCode 三种插件补齐任务结果记录指引，在任务确实完成或明确中断时写入结果，支持后续经验提炼。为 OpenCode 补上原生工具，复用现有接口与权限规则，并更新集成文档和回归测试。',
+        url: 'https://github.com/oceanbase/powercontext/pull/2863',
       },
     ],
   },

@@ -299,6 +299,11 @@ const repos = [
         note: '调整间接依赖的导入顺序后，父 chunk 内容可能变化但文件名哈希不变，带来旧缓存命中的风险。将重复引用的位置和目标纳入哈希计算，并补齐间接依赖重排回归。PR 记录显示 5,685 项 Node 测试通过。',
         url: 'https://github.com/rollup/rollup/pull/6686',
       },
+      {
+        title: 'Apply environment options when loading Rollup configs programmatically (#6690)',
+        note: '修复 JavaScript API 加载 Rollup 配置时忽略环境变量选项的问题。复用 CLI 的解析逻辑，在配置执行前写入环境变量，使自定义构建脚本能像命令行一样按环境选择入口或构建参数。新增 ESM 和 CommonJS 两种配置的回归用例，PR 记录显示 249 项相关测试通过。',
+        url: 'https://github.com/rollup/rollup/pull/6690',
+      },
     ],
   },
   {

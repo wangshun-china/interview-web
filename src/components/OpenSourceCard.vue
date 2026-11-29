@@ -680,6 +680,16 @@ const repos = [
         note: '补回因标签发布与文档构建分支不同步而缺失的 v0.36.0 和 v0.37.0 发布说明。修复 Sphinx 更新日志入口，并增加回归测试验证发布说明在生成站点中的链接。',
         url: 'https://github.com/gptme/gptme/pull/5370',
       },
+      {
+        title: 'fix: resolve compaction recovery ranges from the active branch (#5308)',
+        note: '修复 Agent 对话压缩后，恢复引用可能指向错误消息或主分支记录的问题。让溢出处理、手动裁剪和自动裁剪都从当前分支的持久化记录定位原文，仅在唯一匹配时生成引用。PR 记录显示 536 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5308',
+      },
+      {
+        title: 'fix: make autocompact pruning safe for overlapping cleanup (#5310)',
+        note: '修复两个自动压缩任务同时清理同一条状态记录时抛出 KeyError、打断压缩恢复的问题。让 3 条清理路径都允许重复删除，并补充并发回归用例。PR 记录显示 3 项并发用例和 747 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5310',
+      },
     ],
   },
   {

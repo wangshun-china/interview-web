@@ -724,6 +724,11 @@ const repos = [
         note: '重建镜像元数据时，丢失的拉取时间会被设为 Unix 纪元，导致垃圾回收可能立即误删近期用过的旧标签。为恢复标签从重建时刻起保留一个配置周期，覆盖 BoltDB、Redis 和 DynamoDB 三种后端，并补充回归验证。',
         url: 'https://github.com/project-zot/zot/pull/4757',
       },
+      {
+        title: 'fix(gc): preserve unchanged repository indexes (#4775)',
+        note: '垃圾回收会重写内容未变的镜像索引，导致服务重启时重复解析仓库元数据。对比回收前后的清单描述符，仅在实际内容变化时写入索引，使启动时可复用已有元数据。用真实本地镜像存储验证重复回收和孤立 blob 清理，PR 记录的 Go 垃圾回收包语句覆盖率为 96.3%。',
+        url: 'https://github.com/project-zot/zot/pull/4775',
+      },
     ],
   },
   {

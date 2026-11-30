@@ -83,6 +83,11 @@ const repos = [
         note: '将此前无法调用的金十数据工具接入 HTTPS API，支持快讯、财经日历、品种、行情与新闻五类查询。保留现有 Agent 的工具名和默认快讯调用，并验证从工具注册到发起 REST 请求的路径。',
         url: 'https://github.com/infiniflow/ragflow/pull/22814',
       },
+      {
+        title: 'Normalize the Intel macOS tokenizer architecture for CMake (#22774)',
+        note: '修复 Intel Mac 上构建分词器时，Go 的 amd64 与 CMake 和 PCRE2 使用的 x86_64 命名不同，导致架构校验误拒绝兼容库的问题。统一传给 CMake 的架构名，7 项构建脚本用例通过，并验证 CMake 可成功生成构建文件。',
+        url: 'https://github.com/infiniflow/ragflow/pull/22774',
+      },
     ],
   },
   {
@@ -558,6 +563,21 @@ const repos = [
         note: 'Java SDK 的两个 POM 曾停留在上一个预发布版本，导致 Maven 产物坐标与发布标签错位。将两处版本纳入共享升版配置，让预发布与正式发布使用相同的版本来源。',
         url: 'https://github.com/lancedb/lancedb/pull/5151',
       },
+      {
+        title: 'feat: support IN subqueries in Embedded search filters (#5223)',
+        note: '为 LanceDB 嵌入式向量搜索和全文搜索增加 SQL IN 子查询。借助 DataFusion 在排序前根据同命名空间内另一张表的键筛选候选行，让跨表条件能正确参与 Top-K 搜索。PR 记录显示 3 套 Node.js 测试共 225 项通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5223',
+      },
+      {
+        title: 'fix: validate scalar index types with Lance trainers (#5147)',
+        note: '用底层 Lance 的索引训练规则校验 Arrow 字段，使 Binary、LargeBinary 和 LargeUtf8 三种类型可创建 BTree 索引，并统一 Embedded 与 Enterprise 的自动索引选择。PR 记录显示 61 项相关 Rust 测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5147',
+      },
+      {
+        title: 'fix(java): fall back to curl when Maven Wrapper wget fails (#5231)',
+        note: '修复 Java Beta 发布任务在 Maven 缓存为空且 wget 下载失败时提前退出的问题。复用 curl 下载并保留归档校验与缓存逻辑。验证了冷缓存下的本地发布流程，40 项 CI 脚本测试和 37 项 Java 核心测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5231',
+      },
     ],
   },
   {
@@ -724,6 +744,11 @@ const repos = [
         title: 'fix: make autocompact pruning safe for overlapping cleanup (#5310)',
         note: '修复两个自动压缩任务同时清理同一条状态记录时抛出 KeyError、打断压缩恢复的问题。让 3 条清理路径都允许重复删除，并补充并发回归用例。PR 记录显示 3 项并发用例和 747 项相关测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5310',
+      },
+      {
+        title: 'fix: preserve compaction recovery offsets across skipped log rows (#5307)',
+        note: '修复对话日志含残缺或无效记录时，压缩恢复引用可能读到前一条消息的问题。统一字节索引与日志读取器的解析规则，让被跳过的行只推进字节偏移。5 项专项回归通过，覆盖残缺记录、空行、无效时间戳和不同换行格式。',
+        url: 'https://github.com/gptme/gptme/pull/5307',
       },
     ],
   },

@@ -212,6 +212,11 @@ const repos = [
         note: '重排和 JSON 实体抽取曾只接受 true，导致设置为 1、yes 或 on 时功能依然关闭。改用项目共享的布尔解析逻辑，并测试常用值和错误值告警。',
         url: 'https://github.com/HKUDS/LightRAG/pull/4600',
       },
+      {
+        title: 'Support Cohere Embed v4 and model ARNs in Bedrock embeddings (#4728)',
+        note: '修复 LightRAG 接入 AWS Bedrock 时误判推理配置 ID 和模型 ARN、错误解析 Cohere Embed v4 向量的问题，使单条和批量文本都能正确生成向量。提交记录显示 308 项相关离线测试通过，合并前还在真实 Bedrock 环境验证了 256、512、1024 和 1536 四种输出维度。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4728',
+      },
     ],
   },
   {

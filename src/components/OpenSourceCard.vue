@@ -96,6 +96,11 @@ const repos = [
         note: '模型返回的工具调用缺少 ID 时，同名但未执行的无效调用会妨碍正常结果配对。修正历史消息中的匹配逻辑，并用回归测试验证有效结果能关联到对应调用。',
         url: 'https://github.com/bytedance/deer-flow/pull/7822',
       },
+      {
+        title: 'fix(models): Refresh the native Gemini setup preset (#8787)',
+        note: '更新字节跳动 DeerFlow 的 Google Gemini 原生接入向导，默认使用 Gemini 3.8 Flash，支持输入自定义模型 ID，并修正生成配置中的 SDK 密钥字段。同步更新中英文配置指南，PR 记录显示 311 项相关测试通过。',
+        url: 'https://github.com/bytedance/deer-flow/pull/8787',
+      },
     ],
   },
   {
@@ -216,6 +221,26 @@ const repos = [
         title: 'Support Cohere Embed v4 and model ARNs in Bedrock embeddings (#4728)',
         note: '修复 LightRAG 接入 AWS Bedrock 时误判推理配置 ID 和模型 ARN、错误解析 Cohere Embed v4 向量的问题，使单条和批量文本都能正确生成向量。提交记录显示 308 项相关离线测试通过，合并前还在真实 Bedrock 环境验证了 256、512、1024 和 1536 四种输出维度。',
         url: 'https://github.com/HKUDS/LightRAG/pull/4728',
+      },
+      {
+        title: 'Filter dangling edges from capped Neo4j fallback graphs (#4732)',
+        note: 'Neo4j 在缺少 APOC 时使用备用遍历，达到节点上限后可能返回指向未入选节点的边。遍历结束后按实际返回的节点过滤边，保证子图可供下游直接使用。回归场景验证了 3 个节点只保留 2 条有效边，62 项相关离线测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4732',
+      },
+      {
+        title: 'Report truncated neighbor scans in the Neo4j fallback (#4733)',
+        note: '修复 Neo4j 备用遍历达到每个节点 1,000 条关系的扫描上限时，结果可能被误标为完整的问题。通过额外探测一条关系标记结果是否截断，遍历仍只处理前 1,000 条。PR 记录显示 64 项相关离线测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4733',
+      },
+      {
+        title: 'Stabilize Redis document pagination with an ID tiebreaker (#4778)',
+        note: '修复多篇文档排序值相同时，Redis 扫描顺序变化导致相邻页面重复或漏掉文档的问题。以文档 ID 作为次排序键，使结果与 MongoDB 和 PostgreSQL 一致。覆盖升序和降序翻页，PR 记录显示 492 项相关离线测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4778',
+      },
+      {
+        title: 'Preserve literal HTML escapes in inserted document text (#4786)',
+        note: '修复文档入库时提前解码 HTML 实体、改变原始文本与 URL 参数的问题。统一直接文本、自定义分块和自定义知识图谱的文本清理规则，并验证入库后的内容。PR 记录显示 1,679 项相关离线测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4786',
       },
     ],
   },
@@ -478,6 +503,11 @@ const repos = [
         title: 'test: make the GitHub comment history deadline test deterministic (#5171)',
         note: '让 GitHub 评论历史的分页超时测试使用独立的受控时钟，避免 CI 调度延迟提前耗尽测试预算。保留分页顺序和超时断言，并验证每次请求收到的剩余时间。PR 记录显示 Python 3.14 下相关 181 项测试通过。',
         url: 'https://github.com/The-PR-Agent/pr-agent/pull/5171',
+      },
+      {
+        title: 'fix: let hosts scope Linear and Asana ticket context (#5209)',
+        note: '为 PR Agent 增加由部署方管理的工单访问范围，可按 Linear 团队和 Asana 项目限制进入模型上下文的工单，保护跨团队评审中的工单信息。PR 记录显示 12 项专项回归测试通过。',
+        url: 'https://github.com/The-PR-Agent/pr-agent/pull/5209',
       },
     ],
   },

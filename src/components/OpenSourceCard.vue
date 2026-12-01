@@ -496,6 +496,11 @@ const repos = [
         note: '修复 Kotlin SDK 预热池的日志测试偶发读到空队列的问题。等待任务实际入队后再触发延迟就绪摘要，保留结构化日志断言和时间限制。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3195',
       },
+      {
+        title: 'fix(kubernetes): expose Pod disruption in sandbox failure status (#3227)',
+        note: '将 Kubernetes Pod 中断原因传递到沙箱生命周期 API，并保留容器退出详情，使调用方能区分节点压力驱逐等基础设施中断与工作负载自身失败。PR 记录显示 4 项 HTTP 回归和 7 个控制器包的测试通过，服务端共 3,259 项测试通过，覆盖率为 87.37%。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3227',
+      },
     ],
   },
   {
@@ -600,6 +605,16 @@ const repos = [
         title: 'Isolate stateless Streamable HTTP GET streams (+129/-9)',
         note: '无状态模式下，并发 GET 事件流会竞争同一个通知通道，一条连接关闭还可能注销另一条。为每条匿名流分配独立内部标识，让广播和断开清理按连接执行。',
         url: 'https://github.com/mark3labs/mcp-go/pull/1328',
+      },
+      {
+        title: 'Honor the full client input retry limit (#1392)',
+        note: '修复 MCP 客户端将首次请求计入重试额度、导致服务端要求补充输入时提前失败的问题。工具调用、提示词获取和资源读取均可用满配置的重试次数，覆盖 3 条路径中的成功与额度耗尽场景，6 项专项回归通过。',
+        url: 'https://github.com/mark3labs/mcp-go/pull/1392',
+      },
+      {
+        title: 'fix(server): consume JSON-RPC null results without replying (#1393)',
+        note: '修复 MCP 服务端把结果显式为 null 的 JSON-RPC 响应误判成请求并返回错误的问题。同步调整分发模板与生成代码，保留正常 Ping 请求的响应行为，PR 记录显示根模块全量测试在 Go 竞态检测下通过。',
+        url: 'https://github.com/mark3labs/mcp-go/pull/1393',
       },
     ],
   },

@@ -88,6 +88,11 @@ const repos = [
         note: '修复 Intel Mac 上构建分词器时，Go 的 amd64 与 CMake 和 PCRE2 使用的 x86_64 命名不同，导致架构校验误拒绝兼容库的问题。统一传给 CMake 的架构名，7 项构建脚本用例通过，并验证 CMake 可成功生成构建文件。',
         url: 'https://github.com/infiniflow/ragflow/pull/22774',
       },
+      {
+        title: 'Use Word metadata to remove generated DOCX tables of contents (#22891)',
+        note: '改用 Word 段落样式和目录链接识别自动生成的 DOCX 目录，避免误删紧随目录的正文标题或名为“目录”的页眉页脚。通过原生解析器的 2 项回归子用例，覆盖开启和关闭目录移除时的输出。',
+        url: 'https://github.com/infiniflow/ragflow/pull/22891',
+      },
     ],
   },
   {
@@ -180,6 +185,11 @@ const repos = [
         title: 'fix: MySQL OK packet size accounting and optional field parsing (#129709)',
         note: '排查 Connector/J 9.x 兼容问题时发现 MySQL OK 包的两个独立缺陷。修正多字节 last_insert_id 的长度计算，以及可选字段缺省时的越界读取，各补一条协议测试。上游合并记录标注纳入 26.11。',
         url: 'https://github.com/ClickHouse/ClickHouse/pull/129709',
+      },
+      {
+        title: 'fix: MOVE PART TO SHARD loses rows when source part is mutated mid-move (#130219)',
+        note: '修复 ClickHouse 跨分片迁移数据分片时，源数据分片并发变更可能导致行丢失的问题。回归用例在修复前失败、修复后通过，项目更新日志将其列为关键缺陷修复，并标注纳入 26.12 及后续版本。',
+        url: 'https://github.com/ClickHouse/ClickHouse/pull/130219',
       },
     ],
   },
@@ -750,6 +760,81 @@ const repos = [
         note: '修复对话日志含残缺或无效记录时，压缩恢复引用可能读到前一条消息的问题。统一字节索引与日志读取器的解析规则，让被跳过的行只推进字节偏移。5 项专项回归通过，覆盖残缺记录、空行、无效时间戳和不同换行格式。',
         url: 'https://github.com/gptme/gptme/pull/5307',
       },
+      {
+        title: 'fix: use consistent token estimates for overflow retries (#5309)',
+        note: '统一上下文溢出重试门槛和裁剪收益的 token 估算口径，避免历史用量导致过早停止裁剪。回归中，24,006 token 的对话裁剪后达到约 15,606 token，PR 记录显示 334 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5309',
+      },
+      {
+        title: 'fix(completion-verification): skip tox.ini without default commands (#5434)',
+        note: '修复自动验收把未执行测试命令的 tox 运行判为通过的问题。只有默认环境存在有效命令时才选择 tox，支持继承命令和显式选择的环境。',
+        url: 'https://github.com/gptme/gptme/pull/5434',
+      },
+      {
+        title: 'fix(codeblock): preserve shell heredocs across Markdown fences (#5287)',
+        note: '统一 Markdown 代码提取和推理扫描的 shell 语法状态，避免 heredoc 正文内的围栏提前截断流式命令，覆盖超过 200 行的正文、数字定界符和注释场景。',
+        url: 'https://github.com/gptme/gptme/pull/5287',
+      },
+      {
+        title: 'fix: handle removed working directories during chat startup (#5334)',
+        note: '修复进程工作目录已删除时，即使传入有效绝对路径也无法启动对话的问题。配置加载优先使用调用方指定的工作区，并为 CLI 提供明确的目录恢复提示。',
+        url: 'https://github.com/gptme/gptme/pull/5334',
+      },
+      {
+        title: 'fix(tools): preserve content carriage returns during edits (#5277)',
+        note: '修复 CRLF 文件编辑时，整文件换行归一化误删未修改行中的字面回车字符的问题。将归一化限定在传入的替换文本，覆盖补丁编辑、行哈希编辑和 Morph 路径，PR 记录显示 770 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5277',
+      },
+      {
+        title: 'docs: document the Windows desktop installer in Getting Started (#5372)',
+        note: '在入门文档补齐 Windows 原生桌面版的 x64 安装步骤和最新版下载入口，保留 WSL 与 Docker 的命令行用法，并对 Sphinx 生成的页面添加回归验证。',
+        url: 'https://github.com/gptme/gptme/pull/5372',
+      },
+      {
+        title: 'fix: accept wider closing fences for executable Markdown blocks (#5338)',
+        note: '修复较长的 Markdown 闭合围栏可能导致已完成的 shell 代码块及后续命令被丢弃的问题。统一可执行代码提取、推理扫描和终端渲染的围栏判定，保留普通文件内容的解析规则。',
+        url: 'https://github.com/gptme/gptme/pull/5338',
+      },
+      {
+        title: 'fix(cli): Parse resume session names as TOML (#5336)',
+        note: '用 TOML 解析器读取恢复会话时显示的顶层名称，避免误把 MCP 服务名称当成会话名，并正确处理转义字符和目录名回退。PR 记录显示 7 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5336',
+      },
+      {
+        title: 'fix: retain the repository in Actions log recovery commands (#5333)',
+        note: '让 GitHub Actions 日志截断或读取失败时生成的恢复命令保留目标仓库，避免复制执行后查询当前工作目录对应的仓库。统一 3 类提示，PR 记录显示 705 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5333',
+      },
+      {
+        title: 'fix: Use canonical registry IDs when loading MCP servers (#5328)',
+        note: '修复通过简称查找 MCP 注册表服务后无法连接的问题。查找完成后使用规范 ID 执行去重、连接、工具注册和回滚，PR 记录显示 262 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5328',
+      },
+      {
+        title: 'fix: retain plugins selected by entry-point aliases (#5327)',
+        note: '修复按入口点别名或包名启用插件后，插件因清单名不同被意外丢弃的问题。保留已通过校验的插件，并让能力列表反映实际加载结果。PR 记录显示 232 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5327',
+      },
+      {
+        title: 'fix: preserve Responses phases across split code fences (#5363)',
+        note: '修复 OpenAI Responses API 的代码围栏跨多个文本项时，字面标签被误当成推理标记、原生工具调用显示错位的问题。跨文本项识别围栏，并在后续请求中按原顺序重放原生调用。',
+        url: 'https://github.com/gptme/gptme/pull/5363',
+      },
+      {
+        title: 'fix(skills): keep Git installer operands positional (#5409)',
+        note: '加固 Git 技能安装流程，确保仓库和目录参数按位置解析，避免目录名被当作选项后触发完整检出。覆盖 clone 和 sparse-checkout 两个入口。',
+        url: 'https://github.com/gptme/gptme/pull/5409',
+      },
+      {
+        title: 'fix(llm): keep managed model listings on gptme.ai (#5415)',
+        note: '加固托管 Device Flow 登录后的模型列表请求，让托管凭据只随请求发往指定服务，并兼容旧版自托管配置和 API Key 模式。PR 记录显示 6 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5415',
+      },
+      {
+        title: 'fix(gh): keep OR searches scoped to the selected repository (#5410)',
+        note: '修复 GitHub Issue 和 PR 列表中的 OR 搜索可能返回其他仓库结果的问题。将仓库筛选应用到整个搜索表达式，同时保留简单查询和已分组查询的行为。PR 记录显示 8 项专项回归通过。',
+        url: 'https://github.com/gptme/gptme/pull/5410',
+      },
     ],
   },
   {
@@ -780,6 +865,16 @@ const repos = [
         title: 'fix(install): accept uppercase hash digests (#4463)',
         note: '依赖文件中的 SHA-256、SHA-384 和 SHA-512 摘要包含大写字符时，tox 会在调用 pip 前拒绝安装。允许混合大小写并统一比较形式，避免仅改变大小写便重建测试环境。补充解析与安装回归测试，PR 记录显示 31 项检查通过。',
         url: 'https://github.com/tox-dev/tox/pull/4463',
+      },
+      {
+        title: 'fix(package): strip unsafe sdist modes and owners on Python ≤3.11.3 (#4487)',
+        note: '加固 Python 3.11.3 及更早版本下的源码包解压，为旧版 Python 的兼容路径补齐归档权限、文件所有权和条目类型校验。PR 在 Python 3.11.3 容器中完成修复前后验证。',
+        url: 'https://github.com/tox-dev/tox/pull/4487',
+      },
+      {
+        title: 'fix(config): keep a joined --conf or --root during shell completion (#4486)',
+        note: '修复 tox 命令行自动补全丢失已输入配置路径的问题。保留等号形式的 --conf 和 --root 参数，让补全能从用户指定的配置或项目目录读取环境列表。',
+        url: 'https://github.com/tox-dev/tox/pull/4486',
       },
     ],
   },

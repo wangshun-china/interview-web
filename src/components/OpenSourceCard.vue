@@ -93,6 +93,16 @@ const repos = [
         note: '改用 Word 段落样式和目录链接识别自动生成的 DOCX 目录，避免误删紧随目录的正文标题或名为“目录”的页眉页脚。通过原生解析器的 2 项回归子用例，覆盖开启和关闭目录移除时的输出。',
         url: 'https://github.com/infiniflow/ragflow/pull/22891',
       },
+      {
+        title: "Resolve workflow embeddings in the shared dataset's tenant (#22968)",
+        note: '修复工作流已经获准访问团队共享数据集，却无法加载其向量模型配置的问题。检索节点和 Agent 检索工具在数据集所属租户解析模型，同时保留当前调用者的权限校验。PR 记录显示 4 项专项回归通过。',
+        url: 'https://github.com/infiniflow/ragflow/pull/22968',
+      },
+      {
+        title: 'Match NumPy’s float64 addition order in PairwiseSum (#23039)',
+        note: '将 Go 端的浮点累加顺序与 NumPy 2.4.0 的 float64 求和对齐，解决数值相消和舍入误差造成的结果差异。8 元素回归样例从错误的 0 恢复为 1，10 项专项用例通过。',
+        url: 'https://github.com/infiniflow/ragflow/pull/23039',
+      },
     ],
   },
   {
@@ -194,6 +204,19 @@ const repos = [
     ],
   },
   {
+    name: 'psf / black',
+    url: 'https://github.com/psf/black',
+    stars: '42k+',
+    desc: 'Python Software Foundation 旗下的自动代码格式化工具，用统一的代码风格减少团队评审中的格式差异。Django、pandas 和 Datadog Agent 集成项目均采用 Black，项目也列出 Dropbox、Lyft、Mozilla 和 Tesla 为使用方。PyPI 近 30 天下载超过 1.1 亿次。',
+    prs: [
+      {
+        title: 'Enable nested bracket hugging in preview mode (#5744)',
+        note: '将多行列表或字典作为唯一参数时的紧凑括号排版纳入预览模式，减少多余换行，同时保留默认模式的输出。更新样式文档和回归样例，PR 记录显示 702 项常规测试和 105 项 Jupyter 专项测试通过。',
+        url: 'https://github.com/psf/black/pull/5744',
+      },
+    ],
+  },
+  {
     name: 'volcengine / OpenViking',
     url: 'https://github.com/volcengine/OpenViking',
     stars: '42k+',
@@ -260,6 +283,19 @@ const repos = [
     ],
   },
   {
+    name: 'istio / istio',
+    url: 'https://github.com/istio/istio',
+    stars: '38.5k+',
+    desc: '由 Google、IBM 和 Lyft 的 Envoy 团队共同发起的服务网格，为 Kubernetes 应用提供流量管理、服务间安全和可观测性。2023 年成为 CNCF 毕业项目，毕业时已获得超过 20 家供应商的支持，Microsoft 也加入了 Istio 社区。',
+    prs: [
+      {
+        title: 'Refresh Gateway API status after revision tag changes (#62970)',
+        note: '修复 Istio 滚动升级中 revision tag 切换后，Gateway 和 ListenerSet 状态及关联路由数可能滞留在旧版本的问题。新接管的控制器会重新发布状态。覆盖 Istio Gateway 与 Agentgateway 两条路径，5 个相关 Go 包测试通过，专项回归连续运行 10 次通过。',
+        url: 'https://github.com/istio/istio/pull/62970',
+      },
+    ],
+  },
+  {
     name: 'Tencent / WeKnora',
     url: 'https://github.com/Tencent/WeKnora',
     stars: '38k+',
@@ -312,6 +348,11 @@ const repos = [
         title: 'fix: RecommendBestScore applies score_threshold in the wrong direction (#11350)',
         note: '推荐排序在欧氏距离下仍使用相似度的阈值方向，导致本应通过的结果被过滤。让比较方向取决于距离度量，并通过回归测试验证阈值边界。',
         url: 'https://github.com/qdrant/qdrant/pull/11350',
+      },
+      {
+        title: 'Align keyword payload block intervals to UTF-8 boundaries (#11788)',
+        note: '修复多字节关键词的公共前缀落在 UTF-8 字符内部时，索引块统计少算匹配记录的问题。统计前先对齐字符边界，使 HNSW 按实际命中量判断索引块大小。3 种存储场景的回归通过，映射索引模块共 49 项测试通过。',
+        url: 'https://github.com/qdrant/qdrant/pull/11788',
       },
     ],
   },
@@ -592,6 +633,11 @@ const repos = [
         title: 'fix(java): fall back to curl when Maven Wrapper wget fails (#5231)',
         note: '修复 Java Beta 发布任务在 Maven 缓存为空且 wget 下载失败时提前退出的问题。复用 curl 下载并保留归档校验与缓存逻辑。验证了冷缓存下的本地发布流程，40 项 CI 脚本测试和 37 项 Java 核心测试通过。',
         url: 'https://github.com/lancedb/lancedb/pull/5231',
+      },
+      {
+        title: 'fix(python): honor bad-vector policies for inferred vector columns (#5243)',
+        note: '让 Python SDK 对自动推断的向量列正确处理维度不一致和 NaN，在建表、追加和覆盖时应用报错、丢弃、填充或置空策略，同时保留显式变长列表的语义。PR 记录显示 28 项专项回归和 822 项受影响模块测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5243',
       },
     ],
   },

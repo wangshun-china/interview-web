@@ -542,6 +542,11 @@ const repos = [
         note: '将 Kubernetes Pod 中断原因传递到沙箱生命周期 API，并保留容器退出详情，使调用方能区分节点压力驱逐等基础设施中断与工作负载自身失败。PR 记录显示 4 项 HTTP 回归和 7 个控制器包的测试通过，服务端共 3,259 项测试通过，覆盖率为 87.37%。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3227',
       },
+      {
+        title: 'fix(egress): wait for proxy confirmation of Fast Sandbox Vault mutations (#3217)',
+        note: '让 Fast Sandbox Vault 的写入和删除在出站代理确认新策略生效后才返回成功，使调用方可以据此判断后续请求是否会使用更新后的策略。覆盖 v1 和 v2 两条路径，4 项专项回归通过，并连续 3 次通过 Go 竞态检测。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3217',
+      },
     ],
   },
   {
@@ -955,6 +960,11 @@ const repos = [
         note: '垃圾回收会重写内容未变的镜像索引，导致服务重启时重复解析仓库元数据。对比回收前后的清单描述符，仅在实际内容变化时写入索引，使启动时可复用已有元数据。用真实本地镜像存储验证重复回收和孤立 blob 清理，PR 记录的 Go 垃圾回收包语句覆盖率为 96.3%。',
         url: 'https://github.com/project-zot/zot/pull/4775',
       },
+      {
+        title: 'fix(sync): skip unchanged legacy Cosign signatures (#4796)',
+        note: '修复镜像仓库定时同步时误将镜像摘要与 Cosign 签名摘要比较的问题，避免重复传输未变化的签名和重写元数据。两个本地仓库的集成回归覆盖首次复制、未变化跳过和同标签签名更新 3 个阶段。',
+        url: 'https://github.com/project-zot/zot/pull/4796',
+      },
     ],
   },
   {
@@ -1048,6 +1058,11 @@ const repos = [
         title: 'Add completion-aware outcome guidance to coding plugins (#2863)',
         note: '为 Claude Code、Codex 和 OpenCode 三种插件补齐任务结果记录指引，在任务确实完成或明确中断时写入结果，支持后续经验提炼。为 OpenCode 补上原生工具，复用现有接口与权限规则，并更新集成文档和回归测试。',
         url: 'https://github.com/oceanbase/powercontext/pull/2863',
+      },
+      {
+        title: 'Restore copy and provenance in Desktop memory details (#2958)',
+        note: '为 OceanBase PowerContext 桌面端的记忆详情恢复正文复制和来源引用，支持查看精确修订版本并复制为 JSON，便于追溯 Agent 使用的记忆。复用现有桌面接口，无需迁移数据。PR 记录显示 87 项 Vitest 测试和 8 项 Node 测试通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/2958',
       },
     ],
   },

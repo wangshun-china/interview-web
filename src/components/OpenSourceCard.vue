@@ -560,6 +560,11 @@ const repos = [
         note: '让 Fast Sandbox Vault 的写入和删除在出站代理确认新策略生效后才返回成功，使调用方可以据此判断后续请求是否会使用更新后的策略。覆盖 v1 和 v2 两条路径，4 项专项回归通过，并连续 3 次通过 Go 竞态检测。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3217',
       },
+      {
+        title: 'fix(execd): apply QoS scheduler via raw syscall for musl builds (#3308)',
+        note: '修复静态 musl 构建中，沙箱命令和终端会话无法应用进程 QoS 调度策略的问题。启动器改用 Linux 系统调用，兼容 musl 和 glibc。PR 记录显示 2 个 Go 包的测试通过，并在 Alpine 静态构建中实测确认 SCHED_IDLE 生效。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3308',
+      },
     ],
   },
   {

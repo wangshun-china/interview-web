@@ -393,6 +393,19 @@ const repos = [
     ],
   },
   {
+    name: 'HKUDS / RAG-Anything',
+    url: 'https://github.com/HKUDS/RAG-Anything',
+    stars: '25k+',
+    desc: '香港大学数据科学团队开源的多模态 RAG 框架，基于 LightRAG 统一索引和检索文本、图片、表格与公式。支持 IBM Research 开源的 Docling 和 MinerU 作为解析器，官方示例接入 OpenAI 的视觉和向量模型。GitHub 已获超过 2.5 万 Star。',
+    prs: [
+      {
+        title: 'Honor multimodal KG skip mode during individual retries (#509)',
+        note: '修复多模态批量写入失败、回退为逐项重试时丢失知识图谱跳过设置的问题。让内置处理器在重试时继续跳过实体和关系抽取，并保留可检索的内容块。使用真实本地存储验证 4 项专项用例。',
+        url: 'https://github.com/HKUDS/RAG-Anything/pull/509',
+      },
+    ],
+  },
+  {
     name: 'apache / rocketmq',
     url: 'https://github.com/apache/rocketmq',
     stars: '22.6k+',
@@ -900,6 +913,31 @@ const repos = [
         title: 'fix(gh): keep OR searches scoped to the selected repository (#5410)',
         note: '修复 GitHub Issue 和 PR 列表中的 OR 搜索可能返回其他仓库结果的问题。将仓库筛选应用到整个搜索表达式，同时保留简单查询和已分组查询的行为。PR 记录显示 8 项专项回归通过。',
         url: 'https://github.com/gptme/gptme/pull/5410',
+      },
+      {
+        title: 'fix(commands): preserve literal conversation IDs in /delete (#5424)',
+        note: '修复删除会话时把 ID 中的空格或类似选项的文本误当成参数的问题，减少误删会话的风险。同步调整 CLI、终端界面和自动补全，PR 记录显示 576 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5424',
+      },
+      {
+        title: 'fix(server): replay missed conversation events on reconnect (#5487)',
+        note: '为 Web 对话的 SSE 重连加入会话游标，按顺序补发断线期间遗漏的文本和消息编辑。超出事件保留范围时回读完整持久化记录。PR 记录显示 805 项相关服务端测试、3,505 项 Web 测试和 2 项端到端测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5487',
+      },
+      {
+        title: 'fix(prompts): eliminate redundant instruction ownership scans (#5543)',
+        note: '减少启动、切换目录和按工具目标加载工作区指令时重复进行的文件归属检查。在 24 层目录的基准场景中，启动检查从 1,466 次降至 746 次，中位耗时从 122.07 毫秒降至 92.58 毫秒。PR 记录显示 403 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5543',
+      },
+      {
+        title: 'fix(llm): surface exhausted OpenAI billing quota immediately (#5340)',
+        note: '区分 OpenAI 的账单额度耗尽和临时限流，在额度耗尽时立即返回错误，并保留临时限流的重试。24 项专项回归和 521 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5340',
+      },
+      {
+        title: 'fix(server): compare authentication tokens as bytes (#5284)',
+        note: '统一服务端鉴权令牌的字节比较方式，修复非 ASCII 凭据触发服务端异常的问题。PR 记录显示 8 项专项回归和 182 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5284',
       },
     ],
   },

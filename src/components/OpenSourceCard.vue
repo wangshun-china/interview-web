@@ -944,6 +944,11 @@ const repos = [
         note: '统一服务端鉴权令牌的字节比较方式，修复非 ASCII 凭据触发服务端异常的问题。PR 记录显示 8 项专项回归和 182 项相关测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5284',
       },
+      {
+        title: 'fix(prompts): retain context command output and report silent failures (#5211)',
+        note: '修复工作区上下文命令输出含无效 UTF-8 字节时整段内容被丢弃的问题，保留仍可解码的输出。命令失败时即使没有错误输出也会显示退出码，便于定位上下文缺失原因。PR 记录显示 5 项专项回归和 154 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5211',
+      },
     ],
   },
   {

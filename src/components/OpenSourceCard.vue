@@ -17,7 +17,7 @@
           </div>
           <div class="oss-badge">
             <Star class="h-4 w-4" />
-            <span>已合并 {{ mergedCount }} · 覆盖 {{ starsCoverage }} ★</span>
+            <span :title="starsTooltip">已合并 {{ mergedCount }} · 覆盖 {{ starsCoverage }} ★</span>
           </div>
         </div>
         <p class="oss-subtitle">数据库 / 监控 / MCP 生态 / AI 基础设施 · 全部已被上游合并</p>
@@ -73,13 +73,13 @@
         </a>
       </section>
 
-      <p class="oss-footer">下载与拉取量为 2026 年 11 月查询快照。点击 PR 可查看 diff 与维护者讨论。</p>
+      <p class="oss-footer">Star 总数每小时从 GitHub 同步。下载与拉取量为 2026 年 11 月查询快照。点击 PR 可查看 diff 与维护者讨论。</p>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { GitPullRequest, Star } from 'lucide-vue-next'
 
 const repos = [
@@ -1349,12 +1349,44 @@ const mergedCount = computed(
   () => repos.reduce((sum, repo) => sum + repo.prs.length, 0)
 )
 
-const starsCoverage = computed(() => {
-  const total = repos.reduce((sum, repo) => {
-    const m = /([\d.]+)(k\+|\+)?/.exec(repo.stars)
-    return m ? sum + parseFloat(m[1]) * (m[2] === 'k+' ? 1000 : 1) : sum
-  }, 0)
-  return total >= 1000 ? Math.round(total / 1000) + 'k+' : Math.round(total) + '+'
+const repositoriesByName = new Map(repos.map(repo => [
+  new URL(repo.url).pathname.slice(1).toLowerCase(),
+  repo,
+]))
+const fallbackStars = [...repositoriesByName.values()].reduce((sum, repo) => {
+  const match = /^([\d.]+)(k)?\+?$/.exec(repo.stars)
+  return match ? sum + Math.round(Number(match[1]) * (match[2] ? 1000 : 1)) : sum
+}, 0)
+const starsSnapshot = ref<{ total: number; updatedAt: number }>()
+const starsCoverage = computed(() => starsSnapshot.value
+  ? starsSnapshot.value.total.toLocaleString('zh-CN')
+  : `${Math.floor(fallbackStars / 1000)}k+`)
+const starsTooltip = computed(() => starsSnapshot.value
+  ? `GitHub Star 总数 · 更新于 ${new Date(starsSnapshot.value.updatedAt).toLocaleString('zh-CN')}`
+  : 'GitHub Star 总数估算')
+
+async function loadStarsSnapshot(url: string) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(8000) })
+  if (!response.ok) return
+
+  const { updatedAt, stars } = await response.json()
+  const timestamp = Date.parse(updatedAt)
+  if (!Number.isFinite(timestamp) || timestamp <= (starsSnapshot.value?.updatedAt ?? 0)) return
+
+  let total = 0
+  for (const name of repositoriesByName.keys()) {
+    const count = stars?.[name]
+    if (!Number.isSafeInteger(count) || count < 0) return
+    total += count
+  }
+  starsSnapshot.value = { total, updatedAt: timestamp }
+}
+
+onMounted(() => {
+  void Promise.allSettled([
+    loadStarsSnapshot('/repository-stars.json'),
+    loadStarsSnapshot('https://raw.githubusercontent.com/wangshun-china/interview-web/portfolio-data/repository-stars.json'),
+  ])
 })
 </script>
 
@@ -1574,6 +1606,10 @@ const starsCoverage = computed(() => {
   .oss-mark {
     width: 3rem;
     height: 3rem;
+  }
+
+  .oss-title-row {
+    flex-wrap: wrap;
   }
 
   .oss-title-row h3 {

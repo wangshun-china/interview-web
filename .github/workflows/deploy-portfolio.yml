@@ -60,6 +60,11 @@ jobs:
 
       - name: Build Frontend
         run: |
+          if curl -fsSL --max-time 12 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/portfolio-data/repository-stars.json" \
+            -o "$RUNNER_TEMP/repository-stars.json"; then
+            cp "$RUNNER_TEMP/repository-stars.json" public/repository-stars.json
+          fi
           pnpm install
           pnpm build
 

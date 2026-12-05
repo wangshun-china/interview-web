@@ -276,6 +276,19 @@ const repos = [
     ],
   },
   {
+    name: 'milvus-io / milvus',
+    url: 'https://github.com/milvus-io/milvus',
+    stars: '46.8k+',
+    desc: '由 Zilliz 发起的开源向量数据库，已成为 Linux 基金会旗下 LF AI & Data 的毕业项目。支持向量相似度搜索与结构化过滤，可用于 RAG 检索和 Agent 记忆，支持 NVIDIA CAGRA GPU 索引。GitHub 已获超过 4.68 万 Star。',
+    prs: [
+      {
+        title: 'fix: compute fragment compaction row budgets exactly (#56213)',
+        note: '修复 Milvus 按数据片段大小折算压实任务的行数预算时，浮点舍入导致预算偏高的问题。改用宽整数乘法和整数除法，在避免中间值溢出的同时精确向下取整。专项回归覆盖 256 MiB 片段与接近 int64 上限的配置，提取出的行数计算函数语句覆盖率达 100%。',
+        url: 'https://github.com/milvus-io/milvus/pull/56213',
+      },
+    ],
+  },
+  {
     name: 'psf / black',
     url: 'https://github.com/psf/black',
     stars: '42k+',

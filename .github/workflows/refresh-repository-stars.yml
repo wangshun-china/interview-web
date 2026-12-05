@@ -1,0 +1,48 @@
+name: Refresh repository stars
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [master]
+    paths:
+      - 'src/components/OpenSourceCard.vue'
+      - 'scripts/collect-repository-stars.mjs'
+      - '.github/workflows/refresh-repository-stars.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-repository-stars
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Collect GitHub star counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/collect-repository-stars.mjs > "$RUNNER_TEMP/repository-stars.json"
+      - name: Publish snapshot
+        run: |
+          if git ls-remote --exit-code --heads origin portfolio-data; then
+            git fetch --depth 1 origin portfolio-data
+            git switch -c portfolio-data FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git switch --orphan portfolio-data
+          fi
+          cp "$RUNNER_TEMP/repository-stars.json" repository-stars.json
+          git add repository-stars.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh portfolio repository star counts'
+          git push origin HEAD:portfolio-data

@@ -68,6 +68,62 @@ import { GitPullRequest, Star } from 'lucide-vue-next'
 
 const repos = [
   {
+    name: 'github / spec-kit',
+    url: 'https://github.com/github/spec-kit',
+    stars: '153k+',
+    desc: 'GitHub 开源的规范驱动开发工具包，把需求规范、实现计划、任务拆分和验证串成可执行的 Agent 流程。官方文档列出 41 种开发 Agent 集成，包括 GitHub Copilot、OpenAI Codex 和 Google Gemini。GitHub 已获超过 15.3 万 Star。',
+    prs: [
+      {
+        title: 'Ignore HTML comment blocks during Markdown section replacement (#5683)',
+        note: '修复 Markdown 模板替换将 HTML 注释中的标题当作章节边界，导致替换提前结束或定位歧义的问题。统一预设解析和脚本路径的规则，16 项专项回归和 1,211 项相关测试通过。',
+        url: 'https://github.com/github/spec-kit/pull/5683',
+      },
+    ],
+  },
+  {
+    name: 'thedotmack / claude-mem',
+    url: 'https://github.com/thedotmack/claude-mem',
+    stars: '121k+',
+    desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
+    prs: [
+      {
+        title: 'Add readable warm and neutral theme palettes with appearance controls (#6765)',
+        note: '为记忆浏览器和 My Work 增加共享的外观设置，提供 5 套色板、4 类字体和 3 档阅读字号，并在首屏渲染前恢复偏好。206 项浏览器界面模块测试及 4 项外观浏览器测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6765',
+      },
+      {
+        title: 'Cache the Windows Bun path across hook processes (#6763)',
+        note: '在 Windows 的短生命周期 Hook 进程间缓存已找到的 Bun 路径，减少每次工具调用的同步命令查找，同时处理失效缓存。272 项相关 Bun 测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6763',
+      },
+      {
+        title: 'fix(work-view): size review questions to fit and fill reviewBasis from show (#6767)',
+        note: '按待评审内容体积和组数共同分批，默认最多 8 组并设置 600 KiB 内容预算，避免模型上下文溢出。复用已有详情填充评审依据，116 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6767',
+      },
+      {
+        title: 'Check existing Chroma IDs before adding to avoid rebuild replays (#6769)',
+        note: '让中断后恢复的 Chroma 索引重建先批量检查已有记录，只新增缺失 ID，原地更新已有内容，避免重复写入触发全库 ID 扫描。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6769',
+      },
+      {
+        title: 'Match skill port defaults to the Windows worker (#6726)',
+        note: '统一 5 个技能在 Windows 上查找后台 Worker 的默认端口计算，使时间线、周报和云同步等功能可连到已运行的 Worker，同时保留显式配置优先级。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6726',
+      },
+      {
+        title: 'Refresh installed OpenCode plugins during unconfigured updates (#6722)',
+        note: '修复从未保存 Agent 选择的安装升级时，OpenCode 仍加载旧插件的问题。检测已安装的插件并复用更新流程，使其与 CLI 一同更新。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6722',
+      },
+      {
+        title: 'Preserve the saved timeline when weekly digest fetches fail (#6727)',
+        note: '周报下载先写临时文件，成功后才替换既有时间线。下载失败时保留原数据并停止后续摘要任务，PR 记录显示 46 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6727',
+      },
+    ],
+  },
+  {
     name: 'infiniflow / ragflow',
     url: 'https://github.com/infiniflow/ragflow',
     stars: '94k+',
@@ -237,6 +293,16 @@ const repos = [
         note: 'Anthropic 流式工具参数包含非法 JSON 转义时，网关原先会中断整条响应。为网关托管的工具调用增加解析恢复，仍无法解析时将错误交回模型，并在既有工具调用限额内继续处理。',
         url: 'https://github.com/volcengine/OpenViking/pull/8142',
       },
+      {
+        title: 'fix(gateway): make token counting independent of session tool state (#8866)',
+        note: '将 Token 计数与会话工具状态隔离，避免 Claude Code 查询上下文时重复计入网关工具，并让带工具的计数与实际请求一致。PR 记录显示网关套件 1,525 项测试通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8866',
+      },
+      {
+        title: 'fix(session): schedule auto-commit when installing a policy after capture (#8888)',
+        note: '修复首批消息先于自动提交策略写入时，已达到阈值的会话仍漏掉提交的问题。策略安装后重新检查积压，并复用消息写入的调度逻辑，30 项策略相关单元测试通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8888',
+      },
     ],
   },
   {
@@ -353,6 +419,11 @@ const repos = [
         title: 'Align keyword payload block intervals to UTF-8 boundaries (#11788)',
         note: '修复多字节关键词的公共前缀落在 UTF-8 字符内部时，索引块统计少算匹配记录的问题。统计前先对齐字符边界，使 HNSW 按实际命中量判断索引块大小。3 种存储场景的回归通过，映射索引模块共 49 项测试通过。',
         url: 'https://github.com/qdrant/qdrant/pull/11788',
+      },
+      {
+        title: 'Fix missing geo index matches for wide antimeridian bounding boxes (#11927)',
+        note: '修复跨国际日期变更线的宽范围查询在粗粒度 Geohash 下漏掉地理索引命中的问题。无法完整覆盖时回退到下一档精度，地理索引模块 51 项测试和索引集成套件 8 项测试通过。',
+        url: 'https://github.com/qdrant/qdrant/pull/11927',
       },
     ],
   },
@@ -616,6 +687,11 @@ const repos = [
         note: '安装 PEP 723 脚本时，文件名可能生成 pip 和 uv 无法接受的包名。安装前校验应用名，并提示用 --app 显式指定合法名称，补齐测试和文档。',
         url: 'https://github.com/pypa/pipx/pull/2511',
       },
+      {
+        title: 'fix(expose): restore the required hooks check (#2657)',
+        note: '修复主分支必需的 Simplint 检查失败，将应用暴露校验合并到唯一调用处，保持 pipx 对非法应用名的拒绝逻辑和告警文案。',
+        url: 'https://github.com/pypa/pipx/pull/2657',
+      },
     ],
   },
   {
@@ -708,6 +784,16 @@ const repos = [
         note: '修复 Vertex AI Memory Bank 检索结果丢失作者和更新时间的问题，使预加载提示和结构化返回保留同一份元数据。3 个回归用例覆盖有时间、缺少时间和显式 Unix 纪元三种情况。',
         url: 'https://github.com/google/adk-go/pull/2577',
       },
+      {
+        title: 'fix(sqlitememory): normalize Python content during search (#2593)',
+        note: '修复 Google ADK Go 搜索 ADK Python 写入的 SQLite 记忆时丢失非文本内容的问题。兼容字段命名和字节编码差异，并保护工具数据原样往返，PR 记录验证了 5 个变异场景。',
+        url: 'https://github.com/google/adk-go/pull/2593',
+      },
+      {
+        title: 'fix(agentanalytics): keep a second worker under its launcher (#2552)',
+        note: '修复 Google ADK Go 中并发启动第二个 worker 时，分析追踪可能把它挂到第一个 worker 的子节点下的问题。保留实际启动者的父子关系，4 项专项用例通过。',
+        url: 'https://github.com/google/adk-go/pull/2552',
+      },
     ],
   },
   {
@@ -720,6 +806,11 @@ const repos = [
         title: 'fix: preflight JSON integer indentation allocations (#1367)',
         note: '修复 JSON 格式化的内存分配未受会话配额约束的问题，让超出预算的操作返回 MemoryError。子进程回归覆盖两种 JSON API，并验证错误后仍能复用工作进程。',
         url: 'https://github.com/pydantic/monty/pull/1367',
+      },
+      {
+        title: 'Preserve sandbox class identity across the host boundary (#1532)',
+        note: '统一导出沙箱类和实例时的类型表示，避免二者同时跨越宿主边界时破坏引用图。保留 Python 宿主回传后的类身份，并覆盖 Rust 和 JavaScript 表示。Python 套件 1,853 项测试通过。',
+        url: 'https://github.com/pydantic/monty/pull/1532',
       },
     ],
   },
@@ -948,6 +1039,76 @@ const repos = [
         title: 'fix(prompts): retain context command output and report silent failures (#5211)',
         note: '修复工作区上下文命令输出含无效 UTF-8 字节时整段内容被丢弃的问题，保留仍可解码的输出。命令失败时即使没有错误输出也会显示退出码，便于定位上下文缺失原因。PR 记录显示 5 项专项回归和 154 项相关测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5211',
+      },
+      {
+        title: 'fix(browser): reuse remote CDP default context (#5591)',
+        note: '连接远程 Chrome 时复用服务提供的默认 CDP 浏览器上下文，避免额外创建上下文导致页面读取超时，并保留本地会话隔离。PR 记录显示 517 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5591',
+      },
+      {
+        title: 'fix(mcp): bound server tool descriptions and parameter metadata (#5553)',
+        note: '为单个 MCP 服务的工具描述总量、参数说明和枚举增加上限，同时约束导入和模型请求序列化，控制每次请求的工具元数据体积。4 项专项回归通过。',
+        url: 'https://github.com/gptme/gptme/pull/5553',
+      },
+      {
+        title: 'fix: resolve startup tool companions across the allowlist (#5210)',
+        note: '按完整工具允许列表解析启动时的配套依赖，修复已允许的配套工具仍被判为缺失的问题。覆盖 CLI 显式选择、增量选择和环境变量配置，821 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5210',
+      },
+      {
+        title: 'fix(mcp): release stale load marks and import labels (#5598)',
+        note: '修复 MCP 配置替换或卸载后旧状态滞留，以及跨工作区同名服务被误标为导入的问题。按配置对象跟踪会话状态，PR 记录显示 1,340 项 MCP 相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5598',
+      },
+      {
+        title: 'fix(hashline): preserve explicit blank edit lines (#5264)',
+        note: '修复按行哈希编辑时，显式插入的空白行被当成删除或在替换结尾丢失的问题。验证实际落盘内容，6 项专项和 377 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5264',
+      },
+      {
+        title: 'fix: preserve MCP workspace settings when reconnecting (#5325)',
+        note: '让重连创建的 MCP 客户端在连接前继承工作区根目录和交互输入回调，避免首个请求使用空配置。2 项专项回归通过。',
+        url: 'https://github.com/gptme/gptme/pull/5325',
+      },
+      {
+        title: 'fix(guardrails): refuse piped code through additional shells and runners (#5603)',
+        note: '扩展命令安全策略对多种 Shell 与命令运行器的识别，阻止将管道输入当作代码执行，同时允许作为数据传递。1,889 项策略测试通过，包含 17 项新增解析用例。',
+        url: 'https://github.com/gptme/gptme/pull/5603',
+      },
+      {
+        title: 'fix(prompts): scope checkout trust to each conversation (#5545)',
+        note: '为每个对话保存启动时的工作区根目录和归属，恢复日志或重建提示词时继续使用该对话的信任判定，避免进程级缓存影响其他对话。',
+        url: 'https://github.com/gptme/gptme/pull/5545',
+      },
+      {
+        title: 'fix(server): wake idle conversations when background shell jobs finish (#5109)',
+        note: '后台命令完成后，按原会话和分支唤醒空闲对话，确保结果无需等待用户再次发送消息即可送达。沿用服务端调度规则，5 项专项用例通过。',
+        url: 'https://github.com/gptme/gptme/pull/5109',
+      },
+      {
+        title: 'fix(prompts): require user consent for external instruction symlinks (#5546)',
+        note: '为自动加载的工作区指令添加外部文件访问同意要求，统一启动、切换目录和工具访问时的校验，防止意外把工作区外的私有内容纳入提示。6 项专项回归通过。',
+        url: 'https://github.com/gptme/gptme/pull/5546',
+      },
+      {
+        title: 'fix(mcp): surface HTTP errors from tool calls (#5525)',
+        note: '修复远程 MCP 工具请求遇到 HTTP 错误后一直等待 JSON-RPC 响应的问题。将最终错误返回等待方，并避免自动重放结果未知的调用。480 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5525',
+      },
+      {
+        title: 'fix(mcp): load remote-only servers from the official registry (#5190)',
+        note: '支持从官方 MCP 注册表加载只有远程端点的服务，保留 Streamable HTTP 或 SSE 声明并应用到实际连接。兼容仅提供本地包的条目，312 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5190',
+      },
+      {
+        title: 'fix(prompts): preserve startup instruction deduplication across requests (#5544)',
+        note: '将启动时已加载指令的来源和内容哈希随对话记录保存，后续请求重建提示词时据此去重，避免切换目录触发重复注入。',
+        url: 'https://github.com/gptme/gptme/pull/5544',
+      },
+      {
+        title: 'fix: close MCP sessions during CLI and TUI shutdown (#5517)',
+        note: '在命令行和终端界面退出或重启交接前关闭已配置和动态加载的 MCP 会话，由建立连接的任务完成清理，及时回收子进程与 HTTP 会话。',
+        url: 'https://github.com/gptme/gptme/pull/5517',
       },
     ],
   },

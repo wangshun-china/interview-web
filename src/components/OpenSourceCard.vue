@@ -48,6 +48,11 @@
       <p class="oss-blurb">
         截至 2026 年 12 月 5 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 42 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
       </p>
+      <p class="oss-blurb">
+        gptme 由 Superuser Labs 创始人、Lovable 早期团队成员 Erik Bjäreholt 于 2023 年发起，从终端 AI 助手发展为可自托管的开源 Agent 框架。
+        它能读写项目文件、运行命令和浏览网页，并支持通过 MCP 接入外部工具，既可连接 OpenAI、Anthropic Claude 和 Google Gemini，也可通过 Ollama 运行本地模型。
+        发起人用它构建了自主贡献者 Bob（TimeToBuildBob）。项目在 GitHub 获得 4,500 余颗 Star，2026 年 12 月 4 日发布的项目统计记录了近 30 天 23,261 次 PyPI 下载。
+      </p>
 
       <section v-for="repo in repos" :key="repo.url" class="oss-repo">
         <div class="oss-repo-row">
@@ -929,8 +934,8 @@ const repos = [
   {
     name: 'gptme / gptme',
     url: 'https://github.com/gptme/gptme',
-    stars: '4.4k+',
-    desc: '开源终端 Agent 框架，支持代码编辑、命令执行和网页访问，并提供可配置的模型与工具评测。官方支持 OpenAI、Anthropic、Google Gemini 和 DeepSeek 等模型，评测工具还可对接 Claude Code。PyPI 近 30 天下载超 2.2 万次。',
+    stars: '4.5k+',
+    desc: '开源终端 Agent 框架，支持代码编辑、命令执行和网页访问，并提供可配置的模型与工具评测。官方支持 OpenAI、Anthropic、Google Gemini 和 DeepSeek 等模型，评测工具还可对接 Claude Code。项目公布的 PyPI 近 30 天下载超 2.3 万次。',
     prs: [
       {
         title: 'fix: constrain tools in Claude Code evaluations (#5286)',

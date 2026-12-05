@@ -47,6 +47,12 @@
       </p>
       <p class="oss-blurb">
         截至 2026 年 12 月 5 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 42 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        <a
+          class="oss-contributor-link"
+          href="https://github.com/gptme/gptme/graphs/contributors?all=1"
+          target="_blank"
+          rel="noopener"
+        >查看 GitHub 贡献者榜单</a>
       </p>
       <p class="oss-blurb">
         gptme 由 Superuser Labs 创始人、Lovable 早期团队成员 Erik Bjäreholt 于 2023 年发起，从终端 AI 助手发展为可自托管的开源 Agent 框架。

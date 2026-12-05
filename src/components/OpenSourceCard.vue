@@ -45,6 +45,9 @@
         让 OpenAI Codex、Anthropic Claude Code 和团队成员跨会话接手工作。OceanBase（海扬数据）由蚂蚁集团孵化，
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
+      <p class="oss-blurb">
+        截至 2026 年 12 月 5 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 42 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+      </p>
 
       <section v-for="repo in repos" :key="repo.url" class="oss-repo">
         <div class="oss-repo-row">

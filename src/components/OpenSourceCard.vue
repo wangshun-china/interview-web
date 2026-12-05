@@ -29,6 +29,22 @@
         已有 {{ mergedCount }} 个 PR 被上游合并。代表性贡献包括 ClickHouse 的 MySQL 协议包兼容修复、
         go-redis 的连接池与故障切换修复，以及 Wasmtime 的垃圾回收和内存转储修复。
       </p>
+      <p class="oss-blurb">
+        <strong>OceanBase PowerContext 官方收录贡献者 · No. 0194「网关会话接线师」</strong>。
+        项目官网为 GitHub 账号 xixi-box 建立了个人贡献者档案并展示专属徽记，公开记录 22 个 PR 和 23 次提交。
+        代表性贡献包括修复流式会话的记忆记录、为共享网关绑定项目记忆范围，以及为桌面端恢复记忆复制与来源追溯。
+        <a
+          class="oss-contributor-link"
+          href="https://powercontext.oceanbase.io/zh/contributor/xixi-box/"
+          target="_blank"
+          rel="noopener"
+        >查看官方贡献者档案</a>
+      </p>
+      <p class="oss-blurb">
+        PowerContext 是 OceanBase 开源的 Agent 长期记忆与任务交接服务，把项目决策、约束、验证证据和进度保存为可追溯的记录，
+        让 OpenAI Codex、Anthropic Claude Code 和团队成员跨会话接手工作。OceanBase（海扬数据）由蚂蚁集团孵化，
+        其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
+      </p>
 
       <section v-for="repo in repos" :key="repo.url" class="oss-repo">
         <div class="oss-repo-row">
@@ -1423,6 +1439,21 @@ const starsCoverage = computed(() => {
   color: var(--color-text-secondary);
   font-size: 0.95rem;
   line-height: 1.75;
+}
+
+.oss-blurb + .oss-blurb {
+  margin-top: 0.75rem;
+}
+
+.oss-blurb strong {
+  color: var(--color-text);
+}
+
+.oss-contributor-link {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .oss-repo {

@@ -389,6 +389,11 @@ const repos = [
         note: '修复文档入库时提前解码 HTML 实体、改变原始文本与 URL 参数的问题。统一直接文本、自定义分块和自定义知识图谱的文本清理规则，并验证入库后的内容。PR 记录显示 1,679 项相关离线测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/4786',
       },
+      {
+        title: 'Invalidate query-answer cache with a per-workspace corpus version (#4875)',
+        note: '修复知识库更新后仍可能返回旧答案的问题。为每个工作区维护语料版本，纳入查询答案缓存键，让文档增删和图谱更新后自动重新检索，无需在写入时扫描清理旧缓存。PR 记录显示 6 项专项回归和 1,389 项 LLM 模块测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4875',
+      },
     ],
   },
   {
@@ -678,6 +683,11 @@ const repos = [
         title: 'fix(execd): apply QoS scheduler via raw syscall for musl builds (#3308)',
         note: '修复静态 musl 构建中，沙箱命令和终端会话无法应用进程 QoS 调度策略的问题。启动器改用 Linux 系统调用，兼容 musl 和 glibc。PR 记录显示 2 个 Go 包的测试通过，并在 Alpine 静态构建中实测确认 SCHED_IDLE 生效。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3308',
+      },
+      {
+        title: 'fix(execd): batch cgroup QoS subtree setup writes (#3328)',
+        note: '降低批量创建沙箱时的 cgroup 初始化开销，将 CPU、内存和进程数控制器的写入由最多 3 次合并为 1 次，跳过已启用的控制器和无需执行的进程迁移。专项回归及 runtime、cgroupfs、isolation 三个 Go 包的测试通过。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3328',
       },
     ],
   },
@@ -1315,6 +1325,11 @@ const repos = [
         title: 'Restore copy and provenance in Desktop memory details (#2958)',
         note: '为 OceanBase PowerContext 桌面端的记忆详情恢复正文复制和来源引用，支持查看精确修订版本并复制为 JSON，便于追溯 Agent 使用的记忆。复用现有桌面接口，无需迁移数据。PR 记录显示 87 项 Vitest 测试和 8 项 Node 测试通过。',
         url: 'https://github.com/oceanbase/powercontext/pull/2958',
+      },
+      {
+        title: 'fix(runtime): isolate spawned artifact worker waits (#2962)',
+        note: '修复慢速制品处理子进程占用服务端共享线程池，导致其他后台任务无法及时启动的问题。每个子进程由 1 条专用线程负责回收，结果通过可取消的异步 I/O 读取。端到端回归验证原子记忆等待模型时，用户画像任务仍能发布新版本，Python 3.14 相关套件 112 项测试通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/2962',
       },
     ],
   },

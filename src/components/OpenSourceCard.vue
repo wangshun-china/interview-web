@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 5 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 42 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 6 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 43 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -1163,6 +1163,11 @@ const repos = [
         note: '在命令行和终端界面退出或重启交接前关闭已配置和动态加载的 MCP 会话，由建立连接的任务完成清理，及时回收子进程与 HTTP 会话。',
         url: 'https://github.com/gptme/gptme/pull/5517',
       },
+      {
+        title: 'fix(mcp): carry registry remote headers and resolved URL variables (#5661)',
+        note: '修复从官方 MCP 注册表加载远程服务时遗漏请求头和地址变量的问题。使用注册信息中的默认值补全配置，并在缺少必填项时提示用户补充。PR 记录显示 4 项专项回归和 442 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5661',
+      },
     ],
   },
   {
@@ -1227,6 +1232,11 @@ const repos = [
         note: '修复镜像仓库定时同步时误将镜像摘要与 Cosign 签名摘要比较的问题，避免重复传输未变化的签名和重写元数据。两个本地仓库的集成回归覆盖首次复制、未变化跳过和同标签签名更新 3 个阶段。',
         url: 'https://github.com/project-zot/zot/pull/4796',
       },
+      {
+        title: 'fix(log): always write audit entries regardless of main log level (#4823)',
+        note: '将容器镜像仓库的审计日志与主日志级别分开，确保开启审计后仍会记录写入等关键操作。专项回归覆盖 warn 和 error 两级配置，Go API 模块测试和日志专项测试通过。',
+        url: 'https://github.com/project-zot/zot/pull/4823',
+      },
     ],
   },
   {
@@ -1259,7 +1269,7 @@ const repos = [
     name: 'oceanbase / powercontext',
     url: 'https://github.com/oceanbase/powercontext',
     stars: '1.7k+',
-    desc: 'OceanBase 开源的 Agent 长期记忆与上下文交接框架，可在不同会话和工具间保留项目进度、决策与验证记录。OceanBase 数据库最早在阿里巴巴旗下淘宝上线，研发团队于 2014 年转入蚂蚁集团。PowerContext 主分支文档列出 9 种 Agent 宿主适配，包括 OpenAI Codex 和 Anthropic Claude Code。在项目公布的 LoCoMo 基准中，1,540 道计分题的准确率为 90.78%，完整上下文重放基线为 52.9%。',
+    desc: 'OceanBase 开源的 Agent 长期记忆与上下文交接框架，可在不同会话和工具间保留项目进度、决策与验证记录。OceanBase 数据库最早在阿里巴巴旗下淘宝上线，研发团队于 2014 年转入蚂蚁集团。PowerContext 支持 OpenAI Codex、Anthropic Claude Code 和 Google Antigravity 等 Agent 宿主。在项目公布的 LoCoMo 基准中，1,540 道计分题的准确率为 90.78%，完整上下文重放基线为 52.9%。',
     prs: [
       {
         title: 'fix(gateway): preserve distinct terminal turn captures (#2717)',
@@ -1330,6 +1340,11 @@ const repos = [
         title: 'fix(runtime): isolate spawned artifact worker waits (#2962)',
         note: '修复慢速制品处理子进程占用服务端共享线程池，导致其他后台任务无法及时启动的问题。每个子进程由 1 条专用线程负责回收，结果通过可取消的异步 I/O 读取。端到端回归验证原子记忆等待模型时，用户画像任务仍能发布新版本，Python 3.14 相关套件 112 项测试通过。',
         url: 'https://github.com/oceanbase/powercontext/pull/2962',
+      },
+      {
+        title: 'Install and configure PowerContext for Antigravity (#2872)',
+        note: '为 Google Antigravity 新增原生 PowerContext 插件，支持通过 CLI 安装、更新连接和诊断。通过 MCP 和生命周期钩子把项目记忆带入会话，并支持按需记录提示词。139 项相关测试通过，另在 Antigravity 1.5.18 与真实 PowerContext Server 上验证插件发现及记忆召回。',
+        url: 'https://github.com/oceanbase/powercontext/pull/2872',
       },
     ],
   },

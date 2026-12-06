@@ -1346,6 +1346,11 @@ const repos = [
         note: '为 Google Antigravity 新增原生 PowerContext 插件，支持通过 CLI 安装、更新连接和诊断。通过 MCP 和生命周期钩子把项目记忆带入会话，并支持按需记录提示词。139 项相关测试通过，另在 Antigravity 1.5.18 与真实 PowerContext Server 上验证插件发现及记忆召回。',
         url: 'https://github.com/oceanbase/powercontext/pull/2872',
       },
+      {
+        title: 'fix(desktop): protect Memory drafts during service switches (#2954)',
+        note: '修复 PowerContext 桌面端切换服务时可能写入旧工作空间或丢失未保存记忆草稿的问题。仅在新工作空间验证成功后切换，并为后台连接失败提供重试入口、关闭草稿时提供确认。合并结果通过 102 项界面测试和 Chromium 冒烟验证，覆盖 Esc、关闭按钮和取消三个入口。',
+        url: 'https://github.com/oceanbase/powercontext/pull/2954',
+      },
     ],
   },
   {

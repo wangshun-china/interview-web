@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 6 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 43 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 7 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 44 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -188,6 +188,16 @@ const repos = [
         title: 'Match NumPy’s float64 addition order in PairwiseSum (#23039)',
         note: '将 Go 端的浮点累加顺序与 NumPy 2.4.0 的 float64 求和对齐，解决数值相消和舍入误差造成的结果差异。8 元素回归样例从错误的 0 恢复为 1，10 项专项用例通过。',
         url: 'https://github.com/infiniflow/ragflow/pull/23039',
+      },
+      {
+        title: 'docs: drop stale Python tree references from Go comments (#23300)',
+        note: '清理 Go 代码中指向已删除 Python 目录的 82 处注释，方便维护者追溯当前实现。增加构建检查扫描生产和测试代码的注释，防止旧引用再次引入。',
+        url: 'https://github.com/infiniflow/ragflow/pull/23300',
+      },
+      {
+        title: 'Require tenant context for canvas dataset retrieval (#22815)',
+        note: '修复工作流画布未提供租户时的数据集检索问题。按画布状态或权限上下文确定租户，缺失时在查询数据集前返回。覆盖 Agent 搜索、数据集导航和 Wiki 查询，3 项专项回归通过。',
+        url: 'https://github.com/infiniflow/ragflow/pull/22815',
       },
     ],
   },
@@ -345,6 +355,11 @@ const repos = [
         title: 'fix(session): schedule auto-commit when installing a policy after capture (#8888)',
         note: '修复首批消息先于自动提交策略写入时，已达到阈值的会话仍漏掉提交的问题。策略安装后重新检查积压，并复用消息写入的调度逻辑，30 项策略相关单元测试通过。',
         url: 'https://github.com/volcengine/OpenViking/pull/8888',
+      },
+      {
+        title: 'dsh-memory-plugin: make bundled-skill test compatible with DSH 0.2.3 (#8965)',
+        note: '修复火山引擎 OpenViking 的记忆插件在 DeepSeek Harness 0.2.3-alpha.4 上的技能发现测试失败。更新测试夹具以支持新版宿主接口，在新版通过 6 项专项测试，旧版依赖下 63 项插件测试通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8965',
       },
     ],
   },
@@ -689,6 +704,11 @@ const repos = [
         note: '降低批量创建沙箱时的 cgroup 初始化开销，将 CPU、内存和进程数控制器的写入由最多 3 次合并为 1 次，跳过已启用的控制器和无需执行的进程迁移。专项回归及 runtime、cgroupfs、isolation 三个 Go 包的测试通过。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3328',
       },
+      {
+        title: 'fix(server): persist Compose server state across container recreation (#3350)',
+        note: '为 Docker Compose 示例的服务端状态目录增加持久卷，避免容器重建后丢失沙箱续期和元数据修改。覆盖状态挂载、沙箱续期和元数据更新，PR 记录显示 48 项相关测试和 3,510 项服务端测试通过。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3350',
+      },
     ],
   },
   {
@@ -791,6 +811,11 @@ const repos = [
         note: '让 Python SDK 对自动推断的向量列正确处理维度不一致和 NaN，在建表、追加和覆盖时应用报错、丢弃、填充或置空策略，同时保留显式变长列表的语义。PR 记录显示 28 项专项回归和 822 项受影响模块测试通过。',
         url: 'https://github.com/lancedb/lancedb/pull/5243',
       },
+      {
+        title: 'fix(java): fall back to installed Maven when wrapper download fails (#5471)',
+        note: '修复 LanceDB Java 发布任务在 wget 和 curl 均无法下载 Maven 时提前退出的问题。优先保留锁定版本，下载或解包失败后使用环境中已安装的 Maven。49 项 CI 测试和 38 项 Java 核心测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5471',
+      },
     ],
   },
   {
@@ -813,6 +838,11 @@ const repos = [
         title: 'fix(server): consume JSON-RPC null results without replying (#1393)',
         note: '修复 MCP 服务端把结果显式为 null 的 JSON-RPC 响应误判成请求并返回错误的问题。同步调整分发模板与生成代码，保留正常 Ping 请求的响应行为，PR 记录显示根模块全量测试在 Go 竞态检测下通过。',
         url: 'https://github.com/mark3labs/mcp-go/pull/1393',
+      },
+      {
+        title: 'fix(server): close GET stream when DELETE terminates a session (#1441)',
+        note: '让 MCP 服务端关闭会话时同步结束仍打开的 GET SSE 流，避免客户端继续等待或服务端停机超时。覆盖会话删除和停机两项专项回归，服务端 Go 竞态测试与根模块全量测试通过。',
+        url: 'https://github.com/mark3labs/mcp-go/pull/1441',
       },
     ],
   },
@@ -877,6 +907,19 @@ const repos = [
         title: 'app: outlast Prometheus client idle connections (#5744)',
         note: '告警每 90 秒重发一次时，恰好撞上服务端原有的 90 秒空闲超时，告警 POST 可能出现 EOF。将服务端超时调至 6 分钟，晚于客户端的 5 分钟，并验证两个监听器的超时设置。',
         url: 'https://github.com/prometheus/alertmanager/pull/5744',
+      },
+    ],
+  },
+  {
+    name: 'oomol-lab / open-connector',
+    url: 'https://github.com/oomol-lab/open-connector',
+    stars: '6.3k+',
+    desc: 'OOMOL Lab 开源的 SaaS 授权与连接网关，面向 AI Agent 统一管理 OAuth 授权和工具调用。项目资料列出 1,700 多个 SaaS 服务，通过 SDK、CLI、MCP、HTTP 和 OpenAPI 接入，目录覆盖 GitHub、Google Gmail、BigQuery 和 Notion，并支持部署到 Cloudflare Workers。',
+    prs: [
+      {
+        title: 'fix(sunsama_mcp): include client_name in OAuth client registration setup (#1034)',
+        note: '更新 Sunsama 的 OAuth 动态客户端注册指引，补齐服务端要求的应用名称，恢复管理员获取客户端 ID 的配置流程。42 项相关 Vitest 测试和 23,107 项目录示例检查通过。',
+        url: 'https://github.com/oomol-lab/open-connector/pull/1034',
       },
     ],
   },
@@ -1168,6 +1211,11 @@ const repos = [
         note: '修复从官方 MCP 注册表加载远程服务时遗漏请求头和地址变量的问题。使用注册信息中的默认值补全配置，并在缺少必填项时提示用户补充。PR 记录显示 4 项专项回归和 442 项相关测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5661',
       },
+      {
+        title: 'fix(server): initialize conversation tools before parsing /rerun messages (#5713)',
+        note: '修复服务端重跑历史助手消息时无法识别有效 Markdown 工具调用的问题。解析前按该会话的配置初始化可用工具，使预览和执行使用同一套允许列表。重跑端点 18 项测试及相关套件 307 项测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5713',
+      },
     ],
   },
   {
@@ -1350,6 +1398,11 @@ const repos = [
         title: 'fix(desktop): protect Memory drafts during service switches (#2954)',
         note: '修复 PowerContext 桌面端切换服务时可能写入旧工作空间或丢失未保存记忆草稿的问题。仅在新工作空间验证成功后切换，并为后台连接失败提供重试入口、关闭草稿时提供确认。合并结果通过 102 项界面测试和 Chromium 冒烟验证，覆盖 Esc、关闭按钮和取消三个入口。',
         url: 'https://github.com/oceanbase/powercontext/pull/2954',
+      },
+      {
+        title: 'docs(website): shorten homepage CTA label to Quickstart (#3031)',
+        note: '将 PowerContext 中英文官网首页的主按钮分别精简为「快速开始」和 Quickstart，沿用原有安装入口。PR 记录显示网站套件 57 项测试通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/3031',
       },
     ],
   },

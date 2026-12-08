@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 7 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 44 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 8 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 46 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -151,6 +151,16 @@ const repos = [
         note: '周报下载先写临时文件，成功后才替换既有时间线。下载失败时保留原数据并停止后续摘要任务，PR 记录显示 46 项相关测试通过。',
         url: 'https://github.com/thedotmack/claude-mem/pull/6727',
       },
+      {
+        title: 'Add tunable observation-fact granularity for Chroma indexing (#6819)',
+        note: '为 Chroma 观察事实索引增加逐条写入、合并写入和关闭事实索引 3 种模式。原问题报告中，事实文档占索引条目的 75.7%。大历史库可通过合并减少文档数量，相关套件 547 项测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6819',
+      },
+      {
+        title: 'Install missing plugin dependencies from the SessionStart self-heal (#6777)',
+        note: '修复 Anthropic Claude Code 市场自动更新插件后，新版本缺少依赖导致记忆钩子无法运行的问题。会话启动时复用现有安装脚本补齐依赖并重新检查，启动器套件 117 项测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6777',
+      },
     ],
   },
   {
@@ -198,6 +208,11 @@ const repos = [
         title: 'Require tenant context for canvas dataset retrieval (#22815)',
         note: '修复工作流画布未提供租户时的数据集检索问题。按画布状态或权限上下文确定租户，缺失时在查询数据集前返回。覆盖 Agent 搜索、数据集导航和 Wiki 查询，3 项专项回归通过。',
         url: 'https://github.com/infiniflow/ragflow/pull/22815',
+      },
+      {
+        title: 'Fix OpenDataLoader nested table parsing and duplicate cell text (#23221)',
+        note: '修复 Go 版 PDF 解析器忽略 OpenDataLoader 的嵌套表格和重复输出单元格文字的问题。按行列坐标恢复表格结构与合并单元格，4 项专项回归和解析器模块测试通过。',
+        url: 'https://github.com/infiniflow/ragflow/pull/23221',
       },
     ],
   },
@@ -360,6 +375,11 @@ const repos = [
         title: 'dsh-memory-plugin: make bundled-skill test compatible with DSH 0.2.3 (#8965)',
         note: '修复火山引擎 OpenViking 的记忆插件在 DeepSeek Harness 0.2.3-alpha.4 上的技能发现测试失败。更新测试夹具以支持新版宿主接口，在新版通过 6 项专项测试，旧版依赖下 63 项插件测试通过。',
         url: 'https://github.com/volcengine/OpenViking/pull/8965',
+      },
+      {
+        title: 'fix(compile): publish cache shards with Windows extended-length paths (#8858)',
+        note: '修复 Windows 路径超过 260 字符时，模型已有输出但编译无法发布缓存分片的问题。让缓存和本地沙箱文件操作支持 Windows 长路径，覆盖读写与列举，2 项专项回归和 113 项相关测试通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8858',
       },
     ],
   },
@@ -1216,6 +1236,16 @@ const repos = [
         note: '修复服务端重跑历史助手消息时无法识别有效 Markdown 工具调用的问题。解析前按该会话的配置初始化可用工具，使预览和执行使用同一套允许列表。重跑端点 18 项测试及相关套件 307 项测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5713',
       },
+      {
+        title: 'fix(webui): show the inherited model on the new-chat picker (#5209)',
+        note: '修复新建对话在模型列表尚未加载时短暂显示错误模型的问题。先显示服务端默认选项，解析后再展示具体模型。8 项浏览器测试和 3,222 项 Web 单元测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5209',
+      },
+      {
+        title: 'docs(server): document saved approval self-grant boundary (#5725)',
+        note: '明确 gptme 会话审批记录的隔离边界和部署前提，区分防止配置误改与隔离本机进程的两类保护。补充面向运维的说明与文档回归检查，审批策略套件 24 项测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5725',
+      },
     ],
   },
   {
@@ -1429,6 +1459,19 @@ const repos = [
         title: 'Warn on the deprecated single-key get/add of spend stores (#747)',
         note: '为内存和 Redis 用量存储中的旧单键接口补上弃用告警，明确批量接口和移除版本，并迁移内部调用点。应用可在升级前发现仍需迁移的调用。',
         url: 'https://github.com/pydantic/pydantic-ai-harness/pull/747',
+      },
+    ],
+  },
+  {
+    name: 'quarkiverse / quarkus-mcp-server',
+    url: 'https://github.com/quarkiverse/quarkus-mcp-server',
+    stars: '200+',
+    desc: 'Quarkiverse 社区维护的 Java MCP 服务端扩展，依托源自 Red Hat、现由 Commonhaus Foundation 托管的 Quarkus。提供声明式与编程式 API，可用 STDIO、HTTP/SSE 和 Streamable HTTP 三种传输发布工具、资源和提示词。GitHub 已获超过 200 Star。',
+    prs: [
+      {
+        title: 'Apply resource filters to subscription updates and unsubscription cleanup (#1192)',
+        note: '让 MCP 资源订阅在发送更新通知前重新校验资源可见性，同时确保取消订阅可清理本地状态。覆盖有状态和无状态两种订阅方式，18 项 HTTP 测试及 12 项核心运行时测试通过。',
+        url: 'https://github.com/quarkiverse/quarkus-mcp-server/pull/1192',
       },
     ],
   },

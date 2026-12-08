@@ -381,6 +381,11 @@ const repos = [
         note: '修复 Windows 路径超过 260 字符时，模型已有输出但编译无法发布缓存分片的问题。让缓存和本地沙箱文件操作支持 Windows 长路径，覆盖读写与列举，2 项专项回归和 113 项相关测试通过。',
         url: 'https://github.com/volcengine/OpenViking/pull/8858',
       },
+      {
+        title: 'fix(ragfs): keep path lock heartbeats running across stalled owners (#8422)',
+        note: '修复 RAGFS 中一个路径锁持有者阻塞时，其他持有者的租约也无法续期的问题。按租约独立调度续期和过期清理，保留锁互斥保障。真实文件系统回归通过，RAGFS 另有 491 项库测试和 25 项集成测试通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8422',
+      },
     ],
   },
   {
@@ -428,6 +433,11 @@ const repos = [
         title: 'Invalidate query-answer cache with a per-workspace corpus version (#4875)',
         note: '修复知识库更新后仍可能返回旧答案的问题。为每个工作区维护语料版本，纳入查询答案缓存键，让文档增删和图谱更新后自动重新检索，无需在写入时扫描清理旧缓存。PR 记录显示 6 项专项回归和 1,389 项 LLM 模块测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/4875',
+      },
+      {
+        title: 'Add paired comparison for exported RAGAS evaluation runs (#4994)',
+        note: '为 LightRAG 增加离线 RAGAS 评测对比工具，按用例 ID 或原始问题匹配两轮结果，报告逐题分数变化、新增失败和未匹配样本。支持在 CI 中设置指标下降与新增失败阈值，无需重新调用模型。评测套件 43 项测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4994',
       },
     ],
   },

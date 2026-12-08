@@ -951,6 +951,19 @@ const repos = [
     ],
   },
   {
+    name: 'woodpecker-ci / woodpecker',
+    url: 'https://github.com/woodpecker-ci/woodpecker',
+    stars: '8.3k+',
+    desc: '社区维护的开源 CI/CD 系统，源自 Drone CI 0.8，Drone 现由 Harness 维护。Woodpecker 可接入 GitHub、GitHub Enterprise 和 Atlassian Bitbucket Cloud，支持 Docker、Kubernetes 和本地执行三种后端。GitHub 已获超过 8,300 Star。',
+    prs: [
+      {
+        title: 'Fix kubernetes init containers to avoid slow permission init container startup (#7709)',
+        note: '优化 Kubernetes 构建 Pod 的权限初始化容器。问题报告中，旧配置会让每个工作流的首个 Pod 多等约 10 秒。将 CPU 上限从 5m 调至 100m，保留 5m 的请求量，并复用节点已有镜像、明确临时存储配额。2 项专项回归和 Kubernetes 后端 Go 测试通过。',
+        url: 'https://github.com/woodpecker-ci/woodpecker/pull/7709',
+      },
+    ],
+  },
+  {
     name: 'oomol-lab / open-connector',
     url: 'https://github.com/oomol-lab/open-connector',
     stars: '6.3k+',

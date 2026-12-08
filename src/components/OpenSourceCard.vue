@@ -281,6 +281,11 @@ const repos = [
         note: '修复 PDF 后端提前结束时漏页却报告成功的问题。逐页报告缺失页，保留已完成页面及其原始页码和来源信息，零页时让 CLI 返回失败且不写输出。回归覆盖完整、部分和零页三种交付情况，并验证 CLI 的 HTML 输出和退出码。',
         url: 'https://github.com/docling-project/docling/pull/5554',
       },
+      {
+        title: 'fix(office): emit math-mode LaTeX for OMML symbols (#5667)',
+        note: '修复 IBM Research 开源的 Docling 转换 Word 和 PowerPoint 公式时，将箭头等数学符号错误导出为文本模式命令、导致 KaTeX 渲染失败的问题。统一两种格式的数学符号转换，并验证 Markdown 导出。PR 记录显示 14 项专项回归和 311 项本地相关测试通过。',
+        url: 'https://github.com/docling-project/docling/pull/5667',
+      },
     ],
   },
   {
@@ -438,6 +443,11 @@ const repos = [
         title: 'Add paired comparison for exported RAGAS evaluation runs (#4994)',
         note: '为 LightRAG 增加离线 RAGAS 评测对比工具，按用例 ID 或原始问题匹配两轮结果，报告逐题分数变化、新增失败和未匹配样本。支持在 CI 中设置指标下降与新增失败阈值，无需重新调用模型。评测套件 43 项测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/4994',
+      },
+      {
+        title: 'fix(docx): nest numbered families under outlined unnumbered headings (#5008)',
+        note: '修复 LightRAG 解析 Word 时把无编号标题和其编号子章节识别成同级的问题。按文档大纲还原连续编号章节的父子关系，让分块保留完整的章节路径，同时保留显式大纲和已有的内部层级。9 项专项回归和 1,220 项 DOCX 解析测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5008',
       },
     ],
   },

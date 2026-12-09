@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 8 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 46 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 9 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 50 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -527,6 +527,11 @@ const repos = [
         title: 'Fix missing geo index matches for wide antimeridian bounding boxes (#11927)',
         note: '修复跨国际日期变更线的宽范围查询在粗粒度 Geohash 下漏掉地理索引命中的问题。无法完整覆盖时回退到下一档精度，地理索引模块 51 项测试和索引集成套件 8 项测试通过。',
         url: 'https://github.com/qdrant/qdrant/pull/11927',
+      },
+      {
+        title: 'test: allow more time for shard transfer failure reporting on Windows CI (#11982)',
+        note: '将 Windows CI 中分片传输失败报告的测试等待时间从 10 秒延长到 30 秒，为退避重试预留时间，减少偶发超时。原有中止信号和集合状态断言继续执行，修改后的 4 项相关集成测试在 Linux WSL 通过。',
+        url: 'https://github.com/qdrant/qdrant/pull/11982',
       },
     ],
   },
@@ -1278,6 +1283,26 @@ const repos = [
         title: 'docs(server): document saved approval self-grant boundary (#5725)',
         note: '明确 gptme 会话审批记录的隔离边界和部署前提，区分防止配置误改与隔离本机进程的两类保护。补充面向运维的说明与文档回归检查，审批策略套件 24 项测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5725',
+      },
+      {
+        title: 'fix(init): preserve existing files when template copy fails (#5833)',
+        note: '修复强制应用项目模板时，复制失败可能造成原文件丢失的问题。先将新文件写入临时目录，成功后再原子替换目标。2 项专项回归和 146 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5833',
+      },
+      {
+        title: 'fix(config): reject padded or relative XDG_CONFIG_HOME (#5831)',
+        note: '修复无效的 XDG_CONFIG_HOME 会将用户配置读写到当前项目目录的问题。统一用户配置与凭据目录的路径校验，发现无效路径时回退到用户主目录下的默认位置。3 项专项回归和 268 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5831',
+      },
+      {
+        title: 'fix(config): warn and default on scalar hooks/context/plugins sections (#5834)',
+        note: '修复 hooks、context 或 plugins 配置段被误写成标量时导致 CLI 无法启动的问题。对 3 个配置段发出明确告警并回退到默认值，方便用户进入向导或诊断流程。363 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5834',
+      },
+      {
+        title: 'fix(rag): only delete conversation exports that gptme wrote (#5812)',
+        note: '收紧 RAG 会话导出的清理范围，避免处理空会话时误删目录中的同名用户文件，同时保留旧导出文件的清理能力。RAG 工具套件 53 项测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5812',
       },
     ],
   },

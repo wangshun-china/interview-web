@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 9 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 50 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 9 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 53 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -979,6 +979,16 @@ const repos = [
         note: '更新 Sunsama 的 OAuth 动态客户端注册指引，补齐服务端要求的应用名称，恢复管理员获取客户端 ID 的配置流程。42 项相关 Vitest 测试和 23,107 项目录示例检查通过。',
         url: 'https://github.com/oomol-lab/open-connector/pull/1034',
       },
+      {
+        title: 'figma: migrate project actions to v2 folder endpoints (#1060)',
+        note: '将 OpenConnector 的 3 项 Figma 项目读取操作迁移到 v2 文件夹接口，适配新版令牌权限和响应结构，并保留旧接口回退以兼容已有连接。6 项专项回归通过，涉及供应商集成的完整套件共 2,840 项测试通过。',
+        url: 'https://github.com/oomol-lab/open-connector/pull/1060',
+      },
+      {
+        title: 'fix(slack): stop requesting restricted search scopes by default (#1055)',
+        note: '缩小 Slack 用户 OAuth 的默认授权范围，让新连接按需显式申请消息搜索权限。更新中英文授权说明，区分普通消息搜索和上下文搜索。59 项 OAuth 测试和 23,190 项目录示例检查通过。',
+        url: 'https://github.com/oomol-lab/open-connector/pull/1055',
+      },
     ],
   },
   {
@@ -1304,6 +1314,21 @@ const repos = [
         note: '收紧 RAG 会话导出的清理范围，避免处理空会话时误删目录中的同名用户文件，同时保留旧导出文件的清理能力。RAG 工具套件 53 项测试通过。',
         url: 'https://github.com/gptme/gptme/pull/5812',
       },
+      {
+        title: 'fix(server): carry completed cwd and harden handoff follow-ups (#5839)',
+        note: '让服务端在请求之间保留已经完成的工作目录变更，并在回滚失败时按最后一次确认的目录重建 Shell，避免后续工具继承错误状态。13 项专项测试覆盖跨请求执行、回滚和工作进程清理。',
+        url: 'https://github.com/gptme/gptme/pull/5839',
+      },
+      {
+        title: 'fix(config): ignore unknown saved [chat] keys when loading a conversation (#5832)',
+        note: '修复恢复旧会话时遇到新版配置字段便中止的问题。读取存档时提示并跳过未知键，保留其余设置及 API 输入的严格校验。19 项会话配置测试和 353 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5832',
+      },
+      {
+        title: 'fix(init): write scaffold files atomically so interrupts preserve existing content (#5835)',
+        note: '将脚手架生成和模板个性化的写入改为先落盘再原子替换，避免进程中断留下空文件或半成品。覆盖 gptme.toml、AGENTS.md 和 README.md，4 项专项回归及 37 项初始化相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5835',
+      },
     ],
   },
   {
@@ -1491,6 +1516,11 @@ const repos = [
         title: 'docs(website): shorten homepage CTA label to Quickstart (#3031)',
         note: '将 PowerContext 中英文官网首页的主按钮分别精简为「快速开始」和 Quickstart，沿用原有安装入口。PR 记录显示网站套件 57 项测试通过。',
         url: 'https://github.com/oceanbase/powercontext/pull/3031',
+      },
+      {
+        title: 'docs(knowledge-base): make plugin install instructions repeatable (#3121)',
+        note: '修正 PowerContext 知识库插件的安装说明，使重复安装能够更新目标目录中的文件，避免把源目录再嵌套一层。同步维护中英文工作流指南和插件 README，用实际文档命令验证了 3 条安装流程，包括隐藏文件复制。',
+        url: 'https://github.com/oceanbase/powercontext/pull/3121',
       },
     ],
   },

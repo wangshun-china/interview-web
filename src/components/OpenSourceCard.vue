@@ -406,6 +406,11 @@ const repos = [
         note: '修复 RAGFS 中一个路径锁持有者阻塞时，其他持有者的租约也无法续期的问题。按租约独立调度续期和过期清理，保留锁互斥保障。真实文件系统回归通过，RAGFS 另有 491 项库测试和 25 项集成测试通过。',
         url: 'https://github.com/volcengine/OpenViking/pull/8422',
       },
+      {
+        title: 'fix(magpie): ignore Codex runtime items in Responses turn detection (#9041)',
+        note: '修复 OpenViking 的 Magpie 插件将 OpenAI Codex 的运行时上下文和设置更新误判为用户轮次的问题。模型请求保留这些信息，记忆注入与采集只定位真实提问。202 项相关测试通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/9041',
+      },
     ],
   },
   {
@@ -463,6 +468,21 @@ const repos = [
         title: 'fix(docx): nest numbered families under outlined unnumbered headings (#5008)',
         note: '修复 LightRAG 解析 Word 时把无编号标题和其编号子章节识别成同级的问题。按文档大纲还原连续编号章节的父子关系，让分块保留完整的章节路径，同时保留显式大纲和已有的内部层级。9 项专项回归和 1,220 项 DOCX 解析测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/5008',
+      },
+      {
+        title: 'Fix native Markdown table header loss when </thead> is omitted (#5104)',
+        note: '修复原生 Markdown 解析遇到合法省略表头结束标签的 HTML 表格时丢失表头的问题，确保分块可继续复用原表头。11 项专项回归和 2,374 项解析及分块测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5104',
+      },
+      {
+        title: 'Use short explicit IDs for Markdown image scanner stress cases (#5107)',
+        note: '为 Markdown 图片扫描的长输入压力测试配置短 ID，避免 Windows 测试进程的环境变量长度限制使测试无法启动。保留内存断言，10 项专项检查和 336 项 Markdown 解析测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5107',
+      },
+      {
+        title: 'Add optional source-document coverage metrics to RAGAS evaluation (#4998)',
+        note: '为离线 RAGAS 评测补充来源文档覆盖指标，按文档去重后统计召回率、必需来源命中和可选精确率，便于定位检索漏掉的来源。无需调用模型，评测与文档检查套件共 52 项通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/4998',
       },
     ],
   },
@@ -547,6 +567,19 @@ const repos = [
         title: 'test: allow more time for shard transfer failure reporting on Windows CI (#11982)',
         note: '将 Windows CI 中分片传输失败报告的测试等待时间从 10 秒延长到 30 秒，为退避重试预留时间，减少偶发超时。原有中止信号和集合状态断言继续执行，修改后的 4 项相关集成测试在 Linux WSL 通过。',
         url: 'https://github.com/qdrant/qdrant/pull/11982',
+      },
+    ],
+  },
+  {
+    name: 'promptfoo / promptfoo',
+    url: 'https://github.com/promptfoo/promptfoo',
+    stars: '28.2k+',
+    desc: '已加入 OpenAI 的开源 LLM 评测工具，支持在本地和 CI 中用同一组用例比较模型、提示词与 Agent 输出。OpenAI 官方迁移指南将其推荐为原 Evals 工作流的替代工具，并披露超过 25% 的《财富》美国 500 强企业使用 Promptfoo。',
+    prs: [
+      {
+        title: 'fix: select-best criteria are not rendered with test vars (#12079)',
+        note: '修复 select-best 比较评测时将未渲染的模板变量交给裁判模型的问题，使模型按当前用例的实际条件评选输出。覆盖比较断言的运行时回归，并同步更新评测配置文档。',
+        url: 'https://github.com/promptfoo/promptfoo/pull/12079',
       },
     ],
   },
@@ -974,6 +1007,11 @@ const repos = [
         title: 'Pin ZIP entry timestamps when packaging typeshed (#1563)',
         note: '为 Monty 打包 typeshed 的 ZIP 条目固定时间戳，避免构建时间改变归档字节，提高构建可复现性。验证启用 ZIP 时间特性后仍使用固定值，4 项单元测试和 1 项文档测试通过。',
         url: 'https://github.com/pydantic/monty/pull/1563',
+      },
+      {
+        title: 'Dispatch call-only methods through builtin types (#1561)',
+        note: '修复 Monty 沙箱通过 int、slice 等内置类型直接调用方法时误报属性不存在的问题，补齐内置分发和接收者类型校验。Monty 与 CPython 的专项对比测试通过。',
+        url: 'https://github.com/pydantic/monty/pull/1561',
       },
     ],
   },
@@ -1561,6 +1599,11 @@ const repos = [
         title: 'Expose Rust Gateway telemetry in the reference stack (#2843)',
         note: '为 OceanBase PowerContext 的 Rust 模型网关接入 Prometheus 指标、可选 OTLP 链路追踪及 Grafana 仪表盘。记录调用耗时和供应商报告的用量，支持从指标跳转 Tempo 追踪。指标不包含请求正文，Rust 网关工作区 326 项测试通过。',
         url: 'https://github.com/oceanbase/powercontext/pull/2843',
+      },
+      {
+        title: 'fix(desktop): distinguish readiness 503 overload from invalid response (#3148)',
+        note: '让 PowerContext 桌面端区分服务尚未就绪、请求过载和响应格式异常，避免将可诊断的过载误报为无效响应。API、传输与服务发现三套 Rust 测试共 40 项通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/3148',
       },
     ],
   },

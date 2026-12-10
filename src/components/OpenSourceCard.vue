@@ -411,6 +411,16 @@ const repos = [
         note: '修复 OpenViking 的 Magpie 插件将 OpenAI Codex 的运行时上下文和设置更新误判为用户轮次的问题。模型请求保留这些信息，记忆注入与采集只定位真实提问。202 项相关测试通过。',
         url: 'https://github.com/volcengine/OpenViking/pull/9041',
       },
+      {
+        title: 'fix(dsh-memory-plugin): keep test home helper inside the plugin (#9180)',
+        note: '修复 OpenViking 的 DeepSeek Harness 记忆插件被复制到独立目录测试时，4 个测试入口因依赖仓库外部文件而无法启动的问题。将测试辅助文件随插件打包，并增加检查防止再次引入外部相对依赖。独立环境通过 59 项兼容性测试，插件套件 64 项通过。',
+        url: 'https://github.com/volcengine/OpenViking/pull/9180',
+      },
+      {
+        title: 'fix(retrieval): count recall requests for dedup cooldown (#8925)',
+        note: '修复一次用户交互产生多条工具消息时，记忆召回去重窗口提前到期的问题。改按召回请求计数，确保已返回的记忆在配置的 N 次召回内不重复出现。使用真实 AGFS 存储验证了 1 次和 5 次窗口，以及到期后恢复召回。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8925',
+      },
     ],
   },
   {

@@ -1671,7 +1671,7 @@ async function loadStarsSnapshot(url: string) {
 onMounted(() => {
   void Promise.allSettled([
     loadStarsSnapshot('/repository-stars.json'),
-    loadStarsSnapshot('https://raw.githubusercontent.com/wangshun-china/interview-web/portfolio-data/repository-stars.json'),
+    loadStarsSnapshot('https://raw.githubusercontent.com/wangshun-china/interview-web/refs/heads/portfolio-data/repository-stars.json'),
   ])
 })
 </script>

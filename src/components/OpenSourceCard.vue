@@ -494,6 +494,11 @@ const repos = [
         note: '为离线 RAGAS 评测补充来源文档覆盖指标，按文档去重后统计召回率、必需来源命中和可选精确率，便于定位检索漏掉的来源。无需调用模型，评测与文档检查套件共 52 项通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/4998',
       },
+      {
+        title: 'Keep final HTML table row when its optional end tag is omitted (#5105)',
+        note: '修复 LightRAG 对大表格分块时，末行合法省略 HTML 行结束标签便被丢弃的问题，避免合计等关键数据在入库时遗漏。3 项专项回归覆盖不同的表体结束方式，分块与多模态处理相关套件共 589 项测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5105',
+      },
     ],
   },
   {

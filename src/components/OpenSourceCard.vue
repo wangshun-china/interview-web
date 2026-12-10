@@ -108,6 +108,11 @@ const repos = [
         note: '修复 Markdown 模板替换将 HTML 注释中的标题当作章节边界，导致替换提前结束或定位歧义的问题。统一预设解析和脚本路径的规则，16 项专项回归和 1,211 项相关测试通过。',
         url: 'https://github.com/github/spec-kit/pull/5683',
       },
+      {
+        title: 'Treat trailing-whitespace YAML opening delimiters as front matter in replace-section (#5779)',
+        note: '修复 YAML 前置区的起始标记带空格或制表符时，章节替换可能误改元数据的问题。统一起止标记的识别并兼容不同换行符。20 项专项用例和 200 项模板解析一致性测试通过。',
+        url: 'https://github.com/github/spec-kit/pull/5779',
+      },
     ],
   },
   {
@@ -160,6 +165,11 @@ const repos = [
         title: 'Install missing plugin dependencies from the SessionStart self-heal (#6777)',
         note: '修复 Anthropic Claude Code 市场自动更新插件后，新版本缺少依赖导致记忆钩子无法运行的问题。会话启动时复用现有安装脚本补齐依赖并重新检查，启动器套件 117 项测试通过。',
         url: 'https://github.com/thedotmack/claude-mem/pull/6777',
+      },
+      {
+        title: 'Auto-resolve concurrent copy and story heads in Shared My Work (#6953)',
+        note: '修复两个同步设备同时更新自动生成的文案和构建叙述时，冲突会阻塞后续写入的问题。确定性选择展示版本，并允许新版本覆盖并发版本。保留人工决策记录的显式冲突处理，559 项 My Work 测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6953',
       },
     ],
   },
@@ -342,6 +352,11 @@ const repos = [
         title: 'Enable nested bracket hugging in preview mode (#5744)',
         note: '将多行列表或字典作为唯一参数时的紧凑括号排版纳入预览模式，减少多余换行，同时保留默认模式的输出。更新样式文档和回归样例，PR 记录显示 702 项常规测试和 105 项 Jupyter 专项测试通过。',
         url: 'https://github.com/psf/black/pull/5744',
+      },
+      {
+        title: 'Keep bracket hugging consistent with nested magic trailing commas (#5837)',
+        note: '修复列表或字典内的尾随逗号已经要求换行时，压平宽度判断仍阻止紧凑括号排版的问题。让嵌套结构遵循同一排版规则，361 项格式化测试通过。',
+        url: 'https://github.com/psf/black/pull/5837',
       },
     ],
   },
@@ -810,6 +825,11 @@ const repos = [
         note: '修复主分支必需的 Simplint 检查失败，将应用暴露校验合并到唯一调用处，保持 pipx 对非法应用名的拒绝逻辑和告警文案。',
         url: 'https://github.com/pypa/pipx/pull/2657',
       },
+      {
+        title: 'fix(upgrade-all): show progress while checking for updates (#2735)',
+        note: '为 pipx 批量升级的版本检查加入进度反馈，即使所有应用都已是最新版，也能看出命令正在检查。终端显示进度动画，重定向或详细输出时改用文本，静默及 JSON 模式保持可脚本化。',
+        url: 'https://github.com/pypa/pipx/pull/2735',
+      },
     ],
   },
   {
@@ -860,6 +880,11 @@ const repos = [
         title: 'fix(java): fall back to installed Maven when wrapper download fails (#5471)',
         note: '修复 LanceDB Java 发布任务在 wget 和 curl 均无法下载 Maven 时提前退出的问题。优先保留锁定版本，下载或解包失败后使用环境中已安装的 Maven。49 项 CI 测试和 38 项 Java 核心测试通过。',
         url: 'https://github.com/lancedb/lancedb/pull/5471',
+      },
+      {
+        title: 'fix: release timed-out query streams (#5531)',
+        note: '修复全文查询超时后仍持有索引加载资源，导致同一会话的后续查询长时间等待的问题。超时时立即释放底层执行流，在 Node.js 仍持有读取器时也能继续查询。专项回归和 36 项查询模块测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5531',
       },
     ],
   },
@@ -939,6 +964,16 @@ const repos = [
         title: 'Preserve sandbox class identity across the host boundary (#1532)',
         note: '统一导出沙箱类和实例时的类型表示，避免二者同时跨越宿主边界时破坏引用图。保留 Python 宿主回传后的类身份，并覆盖 Rust 和 JavaScript 表示。Python 套件 1,853 项测试通过。',
         url: 'https://github.com/pydantic/monty/pull/1532',
+      },
+      {
+        title: 'Implement date.isocalendar() and document its named-tuple result (#1555)',
+        note: '为 Monty Python 沙箱实现 date.isocalendar()，datetime 也可继承使用。返回支持属性访问和索引的年、周、星期三字段命名元组，并记录与 CPython 类型身份的差异。Monty 与 CPython 两套专项用例通过。',
+        url: 'https://github.com/pydantic/monty/pull/1555',
+      },
+      {
+        title: 'Pin ZIP entry timestamps when packaging typeshed (#1563)',
+        note: '为 Monty 打包 typeshed 的 ZIP 条目固定时间戳，避免构建时间改变归档字节，提高构建可复现性。验证启用 ZIP 时间特性后仍使用固定值，4 项单元测试和 1 项文档测试通过。',
+        url: 'https://github.com/pydantic/monty/pull/1563',
       },
     ],
   },
@@ -1522,6 +1557,11 @@ const repos = [
         note: '修正 PowerContext 知识库插件的安装说明，使重复安装能够更新目标目录中的文件，避免把源目录再嵌套一层。同步维护中英文工作流指南和插件 README，用实际文档命令验证了 3 条安装流程，包括隐藏文件复制。',
         url: 'https://github.com/oceanbase/powercontext/pull/3121',
       },
+      {
+        title: 'Expose Rust Gateway telemetry in the reference stack (#2843)',
+        note: '为 OceanBase PowerContext 的 Rust 模型网关接入 Prometheus 指标、可选 OTLP 链路追踪及 Grafana 仪表盘。记录调用耗时和供应商报告的用量，支持从指标跳转 Tempo 追踪。指标不包含请求正文，Rust 网关工作区 326 项测试通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/2843',
+      },
     ],
   },
   {
@@ -1534,6 +1574,19 @@ const repos = [
         title: 'Make client request handler results covariant (#770)',
         note: 'PHPStan 在最高检查级别会拒绝将交互请求、模型采样和根目录三类内置处理器注册到客户端。将仅用于返回值的泛型声明为协变，使具体结果类型符合客户端构建器的约束，保留现有运行时行为。补齐静态分析回归，PR 记录显示相关单元与集成测试共 1,459 项通过。',
         url: 'https://github.com/modelcontextprotocol/php-sdk/pull/770',
+      },
+    ],
+  },
+  {
+    name: 'modelcontextprotocol / ruby-sdk',
+    url: 'https://github.com/modelcontextprotocol/ruby-sdk',
+    stars: '970+',
+    desc: 'Anthropic 发起的 Model Context Protocol 的官方 Ruby SDK，提供客户端、服务端、Rails 集成和 OAuth 支持。2026 年 10 月进入 MCP SDK 最高的 Tier 1，在官方两个计分规范版本的兼容性测试中均实现 100% 通过率。',
+    prs: [
+      {
+        title: 'Support scp claim in OAuth token verifiers (#778)',
+        note: '兼容 Okta 等授权服务用 scp 字段传递作用域的权限声明，避免有效令牌被误判为权限不足。JWT 和内省验证器均支持数组及空格分隔格式，4 项专项回归通过，OAuth 套件运行 186 项测试，其中 3 项跳过、0 项失败。',
+        url: 'https://github.com/modelcontextprotocol/ruby-sdk/pull/778',
       },
     ],
   },

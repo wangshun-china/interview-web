@@ -499,6 +499,11 @@ const repos = [
         note: '修复 LightRAG 对大表格分块时，末行合法省略 HTML 行结束标签便被丢弃的问题，避免合计等关键数据在入库时遗漏。3 项专项回归覆盖不同的表体结束方式，分块与多模态处理相关套件共 589 项测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/5105',
       },
+      {
+        title: 'Fix blank HTML table header detection with quoted > in attributes (#5110)',
+        note: '修复 LightRAG 将带有大于号属性值的空白 HTML 表头误判为有内容的问题。改用 HTML 解析器提取可见文本，保留表格结构，避免分块重复插入空表头。2 项专项回归和 495 项解析相关测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5110',
+      },
     ],
   },
   {

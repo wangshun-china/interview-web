@@ -171,6 +171,61 @@ const repos = [
         note: '修复两个同步设备同时更新自动生成的文案和构建叙述时，冲突会阻塞后续写入的问题。确定性选择展示版本，并允许新版本覆盖并发版本。保留人工决策记录的显式冲突处理，559 项 My Work 测试通过。',
         url: 'https://github.com/thedotmack/claude-mem/pull/6953',
       },
+      {
+        title: 'Scope Claude quota cooldowns by the active credential identity (#7062)',
+        note: '按当前 Claude 凭据区分配额冷却状态，避免更换账号或密钥后仍沿用旧暂停状态。6 项专项回归及 387 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7062',
+      },
+      {
+        title: 'fix(launcher): fall back to Node when Windows App Control blocks the compiled launcher (#7063)',
+        note: '改善 Windows 应用控制环境下的安装兼容性，原生启动器无法运行时使用受签名的 Node 运行时，并把启动模式纳入诊断。366 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7063',
+      },
+      {
+        title: 'fix(codex): publish a copy-mode auth refresh before the private home is removed (#7046)',
+        note: '修复 Windows 上 Codex 的隔离工作目录采用复制模式时，登录刷新无法同步的问题。优先保留较新的登录状态，并在清理临时目录前完成同步。158 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7046',
+      },
+      {
+        title: 'Stop scheduled My Work refreshes after repeated agent failures (#6993)',
+        note: '为 My Work 定时刷新增加失败上限，连续 3 次失败后暂停自动运行，并保留手动重试入口，减少持续失败带来的模型调用开销。124 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6993',
+      },
+      {
+        title: 'Exempt Code Mode REPL inner reads from the File Read Gate (#7048)',
+        note: '修复 Claude Code 的 Code Mode 编辑流程中，内部读取被误判为普通模型读取而中断的问题，并改进读取限制的提示文案。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7048',
+      },
+      {
+        title: 'Route observer billing to each session\'s Claude account (#6997)',
+        note: '为多人共用主机的 Claude Code 场景增加按会话选择观察任务账号的选项，使模型用量和配额暂停按会话对应的账号管理。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6997',
+      },
+      {
+        title: 'Anchor observer framing in the Claude SDK system prompt and isolate observed text in summaries (#7042)',
+        note: '把观察任务说明放入 Claude SDK 的系统提示，将待总结的会话文本作为独立输入，减少模型将原始对话误认成操作指令、导致摘要被丢弃的问题。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7042',
+      },
+      {
+        title: 'feat(integrations): add Amp MCP recall client (#7011)',
+        note: '为 Amp CLI 增加 MCP 记忆集成，支持主动保存、搜索和回看已有记忆。覆盖 Windows、macOS 和 Linux 的配置路径，Windows 路径通过模拟用例验证。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7011',
+      },
+      {
+        title: 'test(work-view): regression test that the due-work check keeps the event loop free (#7003)',
+        note: '为 My Work 后台到期检查补上事件循环回归，确保大规模 SQLite 读取期间服务仍可响应健康检查。该 PR 补齐回归验证，524 项 My Work 测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7004',
+      },
+      {
+        title: 'test(search): cover /api/context/semantic keyword leg on the context reader (#7023)',
+        note: '为语义搜索接口补上路由回归，验证关键词检索走独立读取线程，避免长提示词使健康检查无响应。327 项搜索相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7023',
+      },
+      {
+        title: 'fix(work-view): fall back when a gateway rejects response_schema (#6995)',
+        note: '修复接入 Google Gemini 的 OpenAI 兼容网关拒绝结构化响应参数时，My Work 没有使用现有 JSON 回退的问题。123 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/6995',
+      },
     ],
   },
   {
@@ -503,6 +558,11 @@ const repos = [
         title: 'Fix blank HTML table header detection with quoted > in attributes (#5110)',
         note: '修复 LightRAG 将带有大于号属性值的空白 HTML 表头误判为有内容的问题。改用 HTML 解析器提取可见文本，保留表格结构，避免分块重复插入空表头。2 项专项回归和 495 项解析相关测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/5110',
+      },
+      {
+        title: 'Fix HTML table row count for rows covered entirely by rowspans (#5112)',
+        note: '修复 HTML 表格中整行都由上方跨行单元格占据时，解析结果少算行数的问题。原生 Markdown 和 MinerU 共用的解析器均受益，14 项专项回归和 2,310 项解析测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5112',
       },
     ],
   },
@@ -939,6 +999,11 @@ const repos = [
         note: '修复全文查询超时后仍持有索引加载资源，导致同一会话的后续查询长时间等待的问题。超时时立即释放底层执行流，在 Node.js 仍持有读取器时也能继续查询。专项回归和 36 项查询模块测试通过。',
         url: 'https://github.com/lancedb/lancedb/pull/5531',
       },
+      {
+        title: 'fix(python): lazily import namespace client on lancedb import (#5569)',
+        note: '让 LanceDB Python 包仅在需要命名空间客户端时才加载其依赖，缩短嵌入式使用场景的导入路径。PR 分析显示该客户端原先约占一半导入耗时，专项回归通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5569',
+      },
     ],
   },
   {
@@ -1099,6 +1164,19 @@ const repos = [
         title: "fix: resolve the user's home directory on Windows (#4264)",
         note: 'Windows 上沿用 Unix 的 HOME 查找方式会让默认配置文件无法定位。按平台选择主目录来源并跳过空值，用户可直接使用默认的配置发现流程。',
         url: 'https://github.com/agentgateway/agentgateway/pull/4264',
+      },
+    ],
+  },
+  {
+    name: 'kgateway-dev / kgateway',
+    url: 'https://github.com/kgateway-dev/kgateway',
+    stars: '5.7k+',
+    desc: '由 Solo.io 发起、前身为 Gloo 的 Kubernetes 原生 API 网关，基于 Envoy 和 Kubernetes Gateway API 提供路由与流量治理。项目进入 CNCF Sandbox，GitHub 已获超过 5,700 Star。',
+    prs: [
+      {
+        title: 'Include the final DATA frame in buffered transformations (#15118)',
+        note: '修复 Envoy 缓冲模式转换请求和响应时可能漏掉最后一个 DATA 帧的问题，避免正文截断和长度不一致。覆盖分帧与共享缓冲区场景，2 项专项回归和 80 项 Rust 工作区测试通过。',
+        url: 'https://github.com/kgateway-dev/kgateway/pull/15118',
       },
     ],
   },

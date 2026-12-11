@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 9 日，按 GitHub 贡献者提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 53 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 11 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 58 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -350,6 +350,11 @@ const repos = [
     desc: 'IBM Research 开源的文档解析框架，可从 PDF、Word、PowerPoint 等文件提取版面与表格结构，供检索和模型训练使用。IBM 与 Red Hat 的 InstructLab 团队曾用它提取训练资料，IBM 还披露了 Red Hat OpenShift 和 IBM Granite 相关集成。2026 年 9 月 20 日登顶 GitHub Trending 日榜，PyPI 近 30 天下载超 430 万次。',
     prs: [
       {
+        title: 'fix(latex): drop index entries and resolve glossary macros (#5750)',
+        note: '修复 LaTeX 索引参数混入正文、术语引用被输出成内部键名的问题。解析时跳过索引标记，并将术语和缩写引用替换为定义文本。20 项专项回归和 254 项 LaTeX 测试通过。',
+        url: 'https://github.com/docling-project/docling/pull/5750',
+      },
+      {
         title: 'fix: avoid OpenCV FIPS aborts with Databricks opt-out setting (#5430)',
         note: 'Databricks Serverless 将 FIPS 设为明确关闭时，OpenCV 的底层依赖仍可能在 OCR 注册阶段触发 SIGABRT，连关闭 OCR 的任务也受影响。仅在原生依赖加载前处理显式关闭值，并添加进程级回归验证。',
         url: 'https://github.com/docling-project/docling/pull/5430',
@@ -443,6 +448,11 @@ const repos = [
       links: [{ label: 'v0.5.6 发布说明', url: 'https://github.com/volcengine/OpenViking/releases/tag/v0.5.6' }],
     },
     prs: [
+      {
+        title: 'fix(memory): keep migrated profile events free of unrelated chat logs (#8670)',
+        note: '修复历史用户资料迁移为记忆事件时，误存当前会话聊天记录的问题。标记缺少原始会话来源的事件，仅保存摘要。554 项相关测试通过。上游 PR 标注为 AI Agent 全自动生成。',
+        url: 'https://github.com/volcengine/OpenViking/pull/8670',
+      },
       {
         title: 'fix(vlm): inherit configured reasoning effort in LiteLLM requests (#7703)',
         note: 'VLM 调用经 LiteLLM 发出时，缺省请求参数会让已配置的推理强度失效，模型转而使用自己的默认值。在共享请求构造逻辑中补齐配置继承，并保留调用方显式覆盖的优先级。',
@@ -611,6 +621,11 @@ const repos = [
       links: [{ label: 'v0.9.1 发布说明', url: 'https://github.com/Tencent/WeKnora/releases/tag/v0.9.1' }],
     },
     prs: [
+      {
+        title: 'fix(wiki): restore Chinese keyword search and drop unused indexes (#6901)',
+        note: '修复 PostgreSQL 全文检索无法匹配连续中文子串的问题。Wiki 标题、内容和别名改用子串匹配，保留标题的三元组索引，移除 5 个无效或冗余索引。已验证中文检索、索引命中和迁移回滚。',
+        url: 'https://github.com/Tencent/WeKnora/pull/6901',
+      },
       {
         title: 'fix: stream TOS files without unsupported seeking (+85/-1)',
         note: '对象存储 SDK 声明了 Seek，但底层响应流不能跳转，文件预览因而返回 HTTP 500。接入既有流式响应路径，保留校验和资源清理，并用实际 SDK 验证预览和下载行为。',
@@ -1269,6 +1284,31 @@ const repos = [
     stars: '4.5k+',
     desc: '开源终端 Agent 框架，支持代码编辑、命令执行和网页访问，并提供可配置的模型与工具评测。官方支持 OpenAI、Anthropic、Google Gemini 和 DeepSeek 等模型，评测工具还可对接 Claude Code。项目公布的 PyPI 近 30 天下载超 2.3 万次。',
     prs: [
+      {
+        title: 'fix(review-watch): retry failed comment fetches instead of dropping comments (#5904)',
+        note: '修复轮询把评论抓取失败当成无新评论、推进游标后漏掉评论的问题。失败时保留游标，下轮重试。62 项相关测试通过。上游 PR 标注由 AI Agent 编写。',
+        url: 'https://github.com/gptme/gptme/pull/5904',
+      },
+      {
+        title: 'fix(eval): preserve real results after future drain timeout (#5914)',
+        note: '修复并行评测在等待超时后把仍在运行的任务提前标记为失败的问题。等待执行池收尾后保留已运行任务的实际结果，未开始且取消的任务仍记为超时。43 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5914',
+      },
+      {
+        title: 'fix(llm): restore canonical tool names in non-streaming Responses (#5924)',
+        note: '修复非流式 OpenAI Responses 只输出供应商侧工具别名、导致框架无法找到已注册工具的问题。将别名映射回原工具名称，与流式路径保持一致。403 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5924',
+      },
+      {
+        title: 'fix(llm): retry transient openai-subscription token refresh failures (#5925)',
+        note: '修复 OpenAI 订阅登录刷新令牌时，临时网络错误会中断交互会话的问题。将传输失败纳入已有重试预算，保留无效凭据的错误处理。206 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5925',
+      },
+      {
+        title: 'fix(telemetry): price custom-provider models under their own namespace (#5927)',
+        note: '修复自定义模型的遥测成本误用 OpenAI 价格的问题。按自定义供应商命名空间查询价格，未定价模型的记录成本归零。回归样例从错误计入约 0.53 美元恢复为 0，159 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5927',
+      },
       {
         title: 'fix: constrain tools in Claude Code evaluations (#5286)',
         note: '修复 Claude Code 评测中工具清单未正确约束实际可用工具的问题。统一两个启动路径的工具映射，让默认隔离评测按指定工具集运行，减少宿主设置对评分的影响。PR 记录显示相关测试有 121 项通过。',

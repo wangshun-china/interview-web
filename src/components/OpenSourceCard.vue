@@ -1077,6 +1077,11 @@ const repos = [
         note: '让 MCP 服务端关闭会话时同步结束仍打开的 GET SSE 流，避免客户端继续等待或服务端停机超时。覆盖会话删除和停机两项专项回归，服务端 Go 竞态测试与根模块全量测试通过。',
         url: 'https://github.com/mark3labs/mcp-go/pull/1441',
       },
+      {
+        title: 'fix(mcp): preserve large integer progress tokens during JSON decoding (#1470)',
+        note: '修复 MCP 进度令牌经 JSON 解码后被浮点数舍入的问题，避免大整数令牌失真而无法关联请求与进度通知。在 4 条解码路径保留原始数值，兼容字符串和小整数令牌。专项回归和 MCP 包的竞态检测通过。',
+        url: 'https://github.com/mark3labs/mcp-go/pull/1470',
+      },
     ],
   },
   {

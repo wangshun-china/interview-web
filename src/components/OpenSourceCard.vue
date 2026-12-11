@@ -1708,6 +1708,11 @@ const repos = [
         url: 'https://github.com/oceanbase/powercontext/pull/2962',
       },
       {
+        title: 'fix(runtime): reap artifact workers when initializer cleanup fails (#3133)',
+        note: '修复初始化器退出失败后，产物处理子进程和接收套接字可能泄漏的问题。启动器在交接前负责终止并回收子进程、关闭套接字，清理完成后再传递调用方的取消信号。上游最终复审记录显示 152 项相关测试通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/3133',
+      },
+      {
         title: 'Install and configure PowerContext for Antigravity (#2872)',
         note: '为 Google Antigravity 新增原生 PowerContext 插件，支持通过 CLI 安装、更新连接和诊断。通过 MCP 和生命周期钩子把项目记忆带入会话，并支持按需记录提示词。139 项相关测试通过，另在 Antigravity 1.5.18 与真实 PowerContext Server 上验证插件发现及记忆召回。',
         url: 'https://github.com/oceanbase/powercontext/pull/2872',

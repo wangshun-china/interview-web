@@ -71,6 +71,17 @@
           </span>
         </div>
         <p class="oss-repo-desc">{{ repo.desc }}</p>
+        <p v-if="repo.recognition" class="oss-repo-desc">
+          {{ repo.recognition.text }}
+          <a
+            v-for="link in repo.recognition.links"
+            :key="link.url"
+            class="oss-contributor-link"
+            :href="link.url"
+            target="_blank"
+            rel="noopener"
+          >{{ link.label }}</a>
+        </p>
         <a
           v-for="pr in repo.prs"
           :key="pr.url"
@@ -120,6 +131,13 @@ const repos = [
     url: 'https://github.com/thedotmack/claude-mem',
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
+    recognition: {
+      text: '项目在两个版本的发布说明中点名感谢 xixi-box，分别记录了后台刷新连续失败 3 次后暂停，以及 Windows 应用控制阻止启动器运行时回退到 Node.js 的修复。',
+      links: [
+        { label: 'v17.3.3', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.3' },
+        { label: 'v17.3.4', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.4' },
+      ],
+    },
     prs: [
       {
         title: 'Add readable warm and neutral theme palettes with appearance controls (#6765)',
@@ -420,6 +438,10 @@ const repos = [
     url: 'https://github.com/volcengine/OpenViking',
     stars: '42k+',
     desc: '由字节跳动火山引擎 Viking 团队发起并维护的 Agent 上下文数据库，统一管理记忆、知识和技能，并提供火山引擎托管接入。2026 年 3 月 14 日登顶 GitHub Trending 日榜。项目的 LoCoMo 基准中，Anthropic Claude Code 接入 OpenViking 后的准确率从 57.21% 升至 80.32%。',
+    recognition: {
+      text: '火山引擎在 v0.5.6 发布说明中将 xixi-box 列入首次贡献者名单，并列出两项已合并的贡献。',
+      links: [{ label: 'v0.5.6 发布说明', url: 'https://github.com/volcengine/OpenViking/releases/tag/v0.5.6' }],
+    },
     prs: [
       {
         title: 'fix(vlm): inherit configured reasoning effort in LiteLLM requests (#7703)',
@@ -584,6 +606,10 @@ const repos = [
     url: 'https://github.com/Tencent/WeKnora',
     stars: '38k+',
     desc: '腾讯开源的 LLM 知识库平台，涵盖文档入库、检索问答、Agent 和 Wiki，可接入企业微信、腾讯云 COS、阿里云 OSS、AWS S3 与火山引擎 TOS。v0.5.2 的 Wiki 入库支持 4 万份文档规模的知识库。2025 年 11 月 1 日登顶 GitHub Trending 日榜。',
+    recognition: {
+      text: '修复火山引擎 TOS 文件流式读取失败的问题，腾讯在 v0.9.1 发布说明中将 xixi-box 列入首次贡献者名单。',
+      links: [{ label: 'v0.9.1 发布说明', url: 'https://github.com/Tencent/WeKnora/releases/tag/v0.9.1' }],
+    },
     prs: [
       {
         title: 'fix: stream TOS files without unsupported seeking (+85/-1)',
@@ -796,6 +822,10 @@ const repos = [
     url: 'https://github.com/opensandbox-group/OpenSandbox',
     stars: '17k+',
     desc: '阿里巴巴发起并捐献给 Linux Foundation 旗下 AAIF 的 Agent 隔离执行平台，支持 Docker 和 Kubernetes，提供 Python、TypeScript、Java、Go 等 SDK。官方在阿里云 ACK 双节点环境进行串行验证，103 次运行时创建的中位耗时为 39.43 ms。',
+    recognition: {
+      text: 'xixi-box 被列入阿里巴巴发起的 OpenSandbox 1.3.0 正式版贡献者名单。',
+      links: [{ label: '1.3.0 发布说明', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.0' }],
+    },
     prs: [
       {
         title: 'fix(python-sdk): normalize legacy SSE streams in linear time (#2845)',
@@ -1039,6 +1069,10 @@ const repos = [
     url: 'https://github.com/google/adk-go',
     stars: '9k+',
     desc: 'Google 开源的 Go 版 Agent Development Kit，用于开发、评估与部署多 Agent 应用，可组合串行、并行和循环工作流。可接入 Google Gemini 和 Vertex AI，也提供 OpenAI 模型适配器。Go 版于 2026 年发布 1.0，GitHub 已获超过 9,000 Star。',
+    recognition: {
+      text: 'Google 在 ADK Go v2.9.0 发布说明中将 xixi-box 列入首次贡献者名单。',
+      links: [{ label: 'v2.9.0 发布说明', url: 'https://github.com/google/adk-go/releases/tag/v2.9.0' }],
+    },
     prs: [
       {
         title: 'fix(agenttool): keep code artifacts out of structured replies (#2468)',
@@ -1762,10 +1796,14 @@ const repos = [
     url: 'https://github.com/sparklyi/SOJ',
     stars: '8',
     desc: '可单机部署的 Go 在线评测系统后端，通过 REST API 接收代码提交，由异步判题流水线处理执行、结果回传和重判，适合自建在线编程题评测服务。',
+    recognition: {
+      text: '受项目维护者 @sparklyi 邀请补充判题回归测试。维护者合并时公开致谢，并邀请 xixi-box 继续补充测试用例缓存的故障恢复测试。',
+      links: [{ label: '维护者留言', url: 'https://github.com/sparklyi/SOJ/pull/278#issuecomment-7127121760' }],
+    },
     prs: [
       {
         title: 'test(submission): cover rejudge reason byte limits (#278)',
-        note: '受项目维护者 @sparklyi 邀请参与贡献，为创建和取消重判补充 Go 回归测试。验证去除首尾空白后，恰好 500 字节的 UTF-8 理由可传给持久化层，501 字节会在写入前被拒绝，并覆盖取消理由只含空白的情况。',
+        note: '为创建和取消重判补充 Go 回归测试。验证去除首尾空白后，恰好 500 字节的 UTF-8 理由可传给持久化层，501 字节会在写入前被拒绝，并覆盖取消理由只含空白的情况。',
         url: 'https://github.com/sparklyi/SOJ/pull/278',
       },
     ],
@@ -1926,6 +1964,10 @@ onMounted(() => {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+.oss-contributor-link + .oss-contributor-link {
+  margin-inline-start: 0.5rem;
 }
 
 .oss-repo {

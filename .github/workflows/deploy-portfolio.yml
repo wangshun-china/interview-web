@@ -27,6 +27,10 @@ on:
           - aliyun
           - wsl
 
+concurrency:
+  group: interview-portfolio-image
+  queue: max
+
 permissions:
   contents: read
 
@@ -163,4 +167,20 @@ jobs:
           export PORTFOLIO_LATEST="${ALIYUN_ACR_REGISTRY}/${INTERVIEW_IMAGE_NAME}:latest"
           export GATEWAY_LATEST="${ALIYUN_ACR_REGISTRY}/${GATEWAY_IMAGE_NAME}:latest"
           bash deploy/deploy-gateway.sh
-          docker image prune -f
+          IMAGE="$ALIYUN_ACR_REGISTRY/$INTERVIEW_IMAGE_NAME"
+          protected_ids="$(docker image inspect --format '{{.Id}}' "$IMAGE:${{ github.sha }}")"
+          container_ids="$(docker container ls -aq)"
+          if [[ -n "$container_ids" ]]; then
+            mapfile -t containers <<< "$container_ids"
+            protected_ids+=$'\n'"$(docker container inspect --format '{{.Image}}' "${containers[@]}")"
+          fi
+          project_images="$(docker image ls "$IMAGE" --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}')"
+          while read -r ref id; do
+            [[ "${ref%:*}" == "$IMAGE" && "${ref##*:}" =~ ^([0-9a-f]{40}|latest)$ ]] || continue
+            grep -Fxq -- "$id" <<< "$protected_ids" && continue
+            docker image rm "$ref"
+          done <<< "$project_images"
+          docker image prune -f \
+            --filter "label=org.opencontainers.image.source=https://github.com/${{ github.repository }}"
+          ALIYUN_ACR_IMAGE_NAME="$INTERVIEW_IMAGE_NAME" IMAGE_TAG="$GITHUB_SHA" ACR_TAG_PREFIXES='[""]' \
+            python3 deploy/acr-retention.py

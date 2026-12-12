@@ -31,7 +31,7 @@
       </p>
       <p class="oss-blurb">
         <strong>OceanBase PowerContext 官方收录贡献者 · No. 0194「网关会话接线师」</strong>。
-        项目官网为 GitHub 账号 xixi-box 建立了个人贡献者档案并展示专属徽记，公开记录 22 个 PR 和 23 次提交。
+        项目官网为 GitHub 账号 xixi-box 建立了个人贡献者档案并展示专属徽记，公开记录 34 个 PR 和 30 次提交。
         代表性贡献包括修复流式会话的记忆记录、为共享网关绑定项目记忆范围，以及为桌面端恢复记忆复制与来源追溯。
         <a
           class="oss-contributor-link"
@@ -73,14 +73,16 @@
         <p class="oss-repo-desc">{{ repo.desc }}</p>
         <p v-if="repo.recognition" class="oss-repo-desc">
           {{ repo.recognition.text }}
-          <a
-            v-for="link in repo.recognition.links"
-            :key="link.url"
-            class="oss-contributor-link"
-            :href="link.url"
-            target="_blank"
-            rel="noopener"
-          >{{ link.label }}</a>
+          <span class="oss-recognition-links">
+            <a
+              v-for="link in repo.recognition.links"
+              :key="link.url"
+              class="oss-contributor-link"
+              :href="link.url"
+              target="_blank"
+              rel="noopener"
+            >{{ link.label }}</a>
+          </span>
         </p>
         <a
           v-for="pr in repo.prs"
@@ -132,13 +134,15 @@ const repos = [
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
     recognition: {
-      text: 'claude-mem 在 5 个正式版本的发布说明中点名感谢 xixi-box，累计列出 15 个 PR，涵盖启动时自动补齐插件依赖、多设备云同步、Windows 启动器兼容和观察器 OAuth 登录修复。其中 v17.3.3 收录了 9 个 PR。',
+      text: '在 5 个正式版本的发布说明中点名感谢 xixi-box，累计列出 15 个 PR，其中 v17.3.3 收录 9 个。项目维护者 thedotmack 也在合并外观设置和观察器 OAuth 修复时点名致谢。',
       links: [
         { label: 'v17.2.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6' },
         { label: 'v17.3.2', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2' },
         { label: 'v17.3.3', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.3' },
         { label: 'v17.3.4', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.4' },
         { label: 'v17.3.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.6' },
+        { label: '维护者致谢 #6765', url: 'https://github.com/thedotmack/claude-mem/pull/6765#issuecomment-7419410442' },
+        { label: '维护者致谢 #7099', url: 'https://github.com/thedotmack/claude-mem/pull/7099#issuecomment-7629185230' },
       ],
     },
     prs: [
@@ -259,6 +263,12 @@ const repos = [
     url: 'https://github.com/infiniflow/ragflow',
     stars: '94k+',
     desc: 'InfiniFlow 开源的 RAG 引擎，负责文档解析、索引和带引用的检索，可同步 Atlassian Confluence、Microsoft SharePoint、Google Drive，也支持 Amazon S3 和 Google Cloud Storage 等数据源。2025 年 1 月 24 日登顶 GitHub Trending 日榜，项目统计的 Docker 镜像累计拉取超过 400 万次。',
+    recognition: {
+      text: 'v1.1.0 正式版将 xixi-box 列入首次贡献者名单，并为 8 个 PR 署名，涉及文档同步、DOCX 解析和工作流检索。',
+      links: [
+        { label: 'v1.1.0', url: 'https://github.com/infiniflow/ragflow/releases/tag/v1.1.0' },
+      ],
+    },
     prs: [
       {
         title: 'Preserve UTF-8 when truncating synced filenames (+73/-11)',
@@ -312,6 +322,12 @@ const repos = [
     url: 'https://github.com/bytedance/deer-flow',
     stars: '85k+',
     desc: '字节跳动开源的长程 Agent 框架，通过沙箱、记忆、工具和子 Agent 执行研究、编程与内容生成任务，可接入字节跳动火山引擎豆包、阿里云百炼 Qwen、OpenAI 和 Anthropic 等模型。2026 年 2 月 26 日登顶 GitHub Trending 日榜。',
+    recognition: {
+      text: '项目协作者 Huixin615 在 PR #7822 的公开复审中点名感谢 xixi-box。',
+      links: [
+        { label: '协作者复审 #7822', url: 'https://github.com/bytedance/deer-flow/pull/7822#pullrequestreview-5739552105' },
+      ],
+    },
     prs: [
       {
         title: 'fix(agents): pair tool results with malformed IDs when a sibling shares the name (#7822)',
@@ -343,6 +359,12 @@ const repos = [
     url: 'https://github.com/nestjs/nest',
     stars: '77k+',
     desc: '面向 Node.js 的 TypeScript 后端框架，通过模块、依赖注入和装饰器组织服务，支持 Express 与 Fastify。adidas、Roche Diagnostics 和 Capgemini 的开发者曾在项目的公开讨论中披露实际采用。核心包 @nestjs/common 在 npm 近 30 天下载超 1 亿次。',
+    recognition: {
+      text: 'v12.6.2 正式版将 xixi-box 列入 8 位版本提交者名单，并为恢复 applyDecorators 装饰器类型签名的修复署名。',
+      links: [
+        { label: 'v12.6.2', url: 'https://github.com/nestjs/nest/releases/tag/v12.6.2' },
+      ],
+    },
     prs: [
       {
         title: 'fix(common): restore decorator signatures for applyDecorators (#18710)',
@@ -356,6 +378,12 @@ const repos = [
     url: 'https://github.com/docling-project/docling',
     stars: '70k+',
     desc: 'IBM Research 开源的文档解析框架，可从 PDF、Word、PowerPoint 等文件提取版面与表格结构，供检索和模型训练使用。IBM 与 Red Hat 的 InstructLab 团队曾用它提取训练资料，IBM 还披露了 Red Hat OpenShift 和 IBM Granite 相关集成。2026 年 9 月 20 日登顶 GitHub Trending 日榜，PyPI 近 30 天下载超 430 万次。',
+    recognition: {
+      text: '项目成员 DanielNg0729 在 PDF 缺页报告修复的复审中点名致谢，确认新增回归测试在主分支失败、在修复后通过，并实测了提前中止 PDF 流的行为。',
+      links: [
+        { label: '项目成员复审 #5554', url: 'https://github.com/docling-project/docling/pull/5554#pullrequestreview-6039422163' },
+      ],
+    },
     prs: [
       {
         title: 'fix(latex): drop index entries and resolve glossary macros (#5750)',
@@ -389,6 +417,12 @@ const repos = [
     url: 'https://github.com/prometheus/prometheus',
     stars: '67k+',
     desc: '源于 SoundCloud 的时序监控和告警项目，2018 年成为继 Kubernetes 之后第二个从 CNCF 毕业的项目。CNCF 公布的采用者包括 DigitalOcean 与 Uber，AWS 也提供兼容 PromQL 的托管服务。CNCF 2025 年度调查中，77% 的相关受访者已在生产环境使用 Prometheus。',
+    recognition: {
+      text: 'v3.17.0 正式版将 xixi-box 列入 71 位获致谢的贡献者和 36 位首次贡献者名单。',
+      links: [
+        { label: 'v3.17.0', url: 'https://github.com/prometheus/prometheus/releases/tag/v3.17.0' },
+      ],
+    },
     prs: [
       {
         title: 'web: ui: align literal and duration keyword parsing with PromQL (#20456)',
@@ -452,8 +486,11 @@ const repos = [
     stars: '42k+',
     desc: '由字节跳动火山引擎 Viking 团队发起并维护的 Agent 上下文数据库，统一管理记忆、知识和技能，并提供火山引擎托管接入。2026 年 3 月 14 日登顶 GitHub Trending 日榜。项目的 LoCoMo 基准中，Anthropic Claude Code 接入 OpenViking 后的准确率从 57.21% 升至 80.32%。',
     recognition: {
-      text: '火山引擎在 v0.5.6 发布说明中将 xixi-box 列入首次贡献者名单，并列出两项已合并的贡献。',
-      links: [{ label: 'v0.5.6 发布说明', url: 'https://github.com/volcengine/OpenViking/releases/tag/v0.5.6' }],
+      text: '火山引擎在 v0.5.6 正式版把 xixi-box 列入首次贡献者名单，并列出 2 个 PR。协作者另在 #8858 的合并讨论中感谢这项修复，并确认 113 项相关测试通过。',
+      links: [
+        { label: 'v0.5.6', url: 'https://github.com/volcengine/OpenViking/releases/tag/v0.5.6' },
+        { label: '协作者验证 #8858', url: 'https://github.com/volcengine/OpenViking/pull/8858#issuecomment-7478453643' },
+      ],
     },
     prs: [
       {
@@ -523,6 +560,16 @@ const repos = [
     url: 'https://github.com/HKUDS/LightRAG',
     stars: '40k+',
     desc: '结合知识图谱与向量检索的 RAG 框架，既能匹配语义相近的文本，也可沿实体关系检索，对应论文收录于 Findings of EMNLP 2025。官方实现支持 OpenAI、Microsoft Azure OpenAI、Google Gemini 和 AWS Bedrock 接入。2025 年 4 月 8 日位列 GitHub Trending 日榜第 2，PyPI 近 30 天下载超 16 万次。',
+    recognition: {
+      text: 'v1.5.8 正式版列入首次贡献者名单，并为 2 个 PR 署名。之后两个 v1.5.9 候选版另为 8 个 PR 署名。项目协作者 danielaskdd 在至少 9 个 PR 的公开留言里点名致谢，包括配对 RAGAS 评测和 Bedrock 嵌入模型接入。',
+      links: [
+        { label: 'v1.5.8', url: 'https://github.com/HKUDS/LightRAG/releases/tag/v1.5.8' },
+        { label: 'v1.5.9rc1', url: 'https://github.com/HKUDS/LightRAG/releases/tag/v1.5.9rc1' },
+        { label: 'v1.5.9rc2', url: 'https://github.com/HKUDS/LightRAG/releases/tag/v1.5.9rc2' },
+        { label: '协作者致谢 #4994', url: 'https://github.com/HKUDS/LightRAG/pull/4994#issuecomment-7516079105' },
+        { label: '协作者致谢 #4728', url: 'https://github.com/HKUDS/LightRAG/pull/4728#issuecomment-7260732170' },
+      ],
+    },
     prs: [
       {
         title: 'Install the observability extra in the official Docker images (#5140)',
@@ -630,8 +677,10 @@ const repos = [
     stars: '38k+',
     desc: '腾讯开源的 LLM 知识库平台，涵盖文档入库、检索问答、Agent 和 Wiki，可接入企业微信、腾讯云 COS、阿里云 OSS、AWS S3 与火山引擎 TOS。v0.5.2 的 Wiki 入库支持 4 万份文档规模的知识库。2025 年 11 月 1 日登顶 GitHub Trending 日榜。',
     recognition: {
-      text: '修复火山引擎 TOS 文件流式读取失败的问题，腾讯在 v0.9.1 发布说明中将 xixi-box 列入首次贡献者名单。',
-      links: [{ label: 'v0.9.1 发布说明', url: 'https://github.com/Tencent/WeKnora/releases/tag/v0.9.1' }],
+      text: '腾讯在 v0.9.1 正式版把 xixi-box 列入首次贡献者名单，并为火山引擎 TOS 文件流式读取修复署名。',
+      links: [
+        { label: 'v0.9.1', url: 'https://github.com/Tencent/WeKnora/releases/tag/v0.9.1' },
+      ],
     },
     prs: [
       {
@@ -722,6 +771,13 @@ const repos = [
     url: 'https://github.com/PrefectHQ/fastmcp',
     stars: '28k+',
     desc: 'Prefect 维护的 Python MCP 框架，可将 Python 函数和 OpenAPI 描述转为 MCP 工具，也支持发布资源与提示模板。Anthropic 将 FastMCP 1.0 纳入官方 MCP Python SDK。2026 年 7 月 20 日位列 GitHub Trending 日榜第 8，PyPI 近 30 天下载超 6,800 万次。',
+    recognition: {
+      text: 'v4.2.0 正式版将 xixi-box 列入首次贡献者名单。v4.2.0 和 v4.2.5 合计为 2 个 PR 署名，分别涉及 MCP 资源注册和 OpenAPI Cookie 参数序列化。',
+      links: [
+        { label: 'v4.2.0', url: 'https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.0' },
+        { label: 'v4.2.5', url: 'https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.5' },
+      ],
+    },
     prs: [
       {
         title: 'fix: `session: UserSession` on a resource or resource template fails at registration (#6198)',
@@ -740,6 +796,15 @@ const repos = [
     url: 'https://github.com/rollup/rollup',
     stars: '26k+',
     desc: '面向 JavaScript ES 模块的打包器，提供摇树优化、代码分割和多格式输出。Vite 7 使用 Rollup 进行生产构建，Google 开源的 Web Components 库 Lit 也在构建配置中使用 Rollup。npm 的 rollup 包近 30 天下载超 7.1 亿次。',
+    recognition: {
+      text: 'v4.68.9 和 v4.69.0 两个正式版本共为 2 个 PR 署名，分别修复分块哈希的依赖顺序和 API 加载配置时的环境变量。项目成员 lukastaegert 在两次复审中确认修复并致谢。',
+      links: [
+        { label: 'v4.68.9', url: 'https://github.com/rollup/rollup/releases/tag/v4.68.9' },
+        { label: 'v4.69.0', url: 'https://github.com/rollup/rollup/releases/tag/v4.69.0' },
+        { label: '复审 #6686', url: 'https://github.com/rollup/rollup/pull/6686#pullrequestreview-6052279669' },
+        { label: '复审 #6690', url: 'https://github.com/rollup/rollup/pull/6690#pullrequestreview-6101962837' },
+      ],
+    },
     prs: [
       {
         title: 'Preserve dependency reference order in chunk hashes (#6686)',
@@ -784,6 +849,15 @@ const repos = [
     url: 'https://github.com/redis/go-redis',
     stars: '22k+',
     desc: 'Redis 官方支持的 Go 客户端，支持 Cluster、Sentinel、流水线和发布订阅。CNCF 的持续交付项目 Argo CD 在源码中直接使用 go-redis v9。Go Packages 收录的 v9 主包导入记录超过 1.6 万条。',
+    recognition: {
+      text: 'v9.24.0 和 v9.24.1 两个正式版本共为 8 个 PR 署名。v9.24.0 报告，默认配置下连接被拒绝时的报错等待从约 1.7 秒降至 0.4 秒。项目成员 ndyakov 在至少 5 个 PR 的复审中点名致谢，包括连接重试和游标迭代修复。',
+      links: [
+        { label: 'v9.24.0', url: 'https://github.com/redis/go-redis/releases/tag/v9.24.0' },
+        { label: 'v9.24.1', url: 'https://github.com/redis/go-redis/releases/tag/v9.24.1' },
+        { label: '复审致谢 #4331', url: 'https://github.com/redis/go-redis/pull/4331#pullrequestreview-5957763323' },
+        { label: '复审致谢 #4428', url: 'https://github.com/redis/go-redis/pull/4428#pullrequestreview-6074462160' },
+      ],
+    },
     prs: [
       {
         title: 'fix: proto — no nesting depth limit when reading RESP3 replies (#4296)',
@@ -851,8 +925,17 @@ const repos = [
     stars: '17k+',
     desc: '阿里巴巴发起并捐献给 Linux Foundation 旗下 AAIF 的 Agent 隔离执行平台，支持 Docker 和 Kubernetes，提供 Python、TypeScript、Java、Go 等 SDK。官方在阿里云 ACK 双节点环境进行串行验证，103 次运行时创建的中位耗时为 39.43 ms。',
     recognition: {
-      text: 'xixi-box 被列入阿里巴巴发起的 OpenSandbox 1.3.0 正式版贡献者名单。',
-      links: [{ label: '1.3.0 发布说明', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.0' }],
+      text: 'xixi-box 被列入 1.3.0 正式版和 6 个候选版本的贡献者名单。项目协作者 Pangjiping 也在 #2869 的合并讨论中感谢提交，并肯定了暂停状态的处理方式。',
+      links: [
+        { label: '1.3.0', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.0' },
+        { label: '1.3.0-rc.1', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.0-rc.1' },
+        { label: '1.3.0-rc.3', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.0-rc.3' },
+        { label: '1.3.0-rc.4', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.0-rc.4' },
+        { label: '1.3.1-rc.1', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.1-rc.1' },
+        { label: '1.3.1-rc.2', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.1-rc.2' },
+        { label: '1.3.1-rc.3', url: 'https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.1-rc.3' },
+        { label: '协作者留言 #2869', url: 'https://github.com/opensandbox-group/OpenSandbox/pull/2869#issuecomment-6948037476' },
+      ],
     },
     prs: [
       {
@@ -947,6 +1030,14 @@ const repos = [
     url: 'https://github.com/The-PR-Agent/pr-agent',
     stars: '16k+',
     desc: 'Qodo 发起的开源 AI 代码评审工具，根据代码变更与关联工单生成 PR 描述和审查建议。支持 Microsoft 旗下 GitHub、Azure DevOps，以及 GitLab、Atlassian Bitbucket 和 AWS CodeCommit。PyPI 的 pr-agent 包近 30 天下载超 9 万次。',
+    recognition: {
+      text: 'v0.51.0 正式版为 4 个 PR 署名。协作者 IsmaelMartinez 在 #4932 的两轮复审中点名致谢，并记录了新增的 21 个回归用例能在主分支重现问题。',
+      links: [
+        { label: 'v0.51.0', url: 'https://github.com/The-PR-Agent/pr-agent/releases/tag/v0.51.0' },
+        { label: '第一轮致谢 #4932', url: 'https://github.com/The-PR-Agent/pr-agent/pull/4932#pullrequestreview-5905947751' },
+        { label: '复审致谢 #4932', url: 'https://github.com/The-PR-Agent/pr-agent/pull/4932#pullrequestreview-5910074666' },
+      ],
+    },
     prs: [
       {
         title: 'fix: guard GitLab ticket context with project issue visibility (#4932)',
@@ -975,6 +1066,12 @@ const repos = [
     url: 'https://github.com/neuml/txtai',
     stars: '13.8k+',
     desc: 'NeuML 开源的语义搜索和 LLM 工作流框架，结合稀疏和稠密向量索引、图网络及关系数据库，支持混合检索和 RAG。稠密向量检索默认使用 Meta 开源的 Faiss，GitHub 已获超过 1.38 万 Star。',
+    recognition: {
+      text: '项目成员 David Mezzetti 在 Faiss 查询边界修复的合并讨论中认可改动并致谢。',
+      links: [
+        { label: '项目成员留言 #1842', url: 'https://github.com/neuml/txtai/pull/1842#issuecomment-7626165460' },
+      ],
+    },
     prs: [
       {
         title: 'Clamp Faiss search results to the index count (#1842)',
@@ -988,6 +1085,18 @@ const repos = [
     url: 'https://github.com/pypa/pipx',
     stars: '13k+',
     desc: 'PyPA 维护的 Python CLI 安装器，为不同工具创建独立虚拟环境，避免命令行应用依赖互相干扰。Canonical 的 Ubuntu 24.04 软件仓库提供 pipx，Poetry 官方文档也列出 pipx 安装方式。PyPI 近 30 天下载超 420 万次。',
+    recognition: {
+      text: '从 1.18.17 到 1.21.1，有 6 个正式版本分别为 6 个 PR 署名。1.18.17 同时将 xixi-box 列入首次贡献者名单。',
+      links: [
+        { label: '1.18.17', url: 'https://github.com/pypa/pipx/releases/tag/1.18.17' },
+        { label: '1.19.0', url: 'https://github.com/pypa/pipx/releases/tag/1.19.0' },
+        { label: '1.19.2', url: 'https://github.com/pypa/pipx/releases/tag/1.19.2' },
+        { label: '1.20.0', url: 'https://github.com/pypa/pipx/releases/tag/1.20.0' },
+        { label: '1.21.0', url: 'https://github.com/pypa/pipx/releases/tag/1.21.0' },
+        { label: '1.21.1', url: 'https://github.com/pypa/pipx/releases/tag/1.21.1' },
+        { label: '官方更新日志', url: 'https://pipx.pypa.io/latest/changelog.html' },
+      ],
+    },
     prs: [
       {
         title: '✨ feat(reinstall): confirm missing preinstall history (#2746)',
@@ -1031,6 +1140,12 @@ const repos = [
     url: 'https://github.com/Arize-ai/phoenix',
     stars: '12.3k+',
     desc: 'Arize AI 开源的 LLM 与 Agent 可观测性及评估平台，基于 OpenTelemetry 与 OpenInference 采集调用链，可追踪模型、检索与工具调用。官方提供 OpenAI、Anthropic、Google Vertex AI、Amazon Bedrock 及 Vercel AI SDK 等集成。PyPI 近 30 天下载超 58 万次。',
+    recognition: {
+      text: '项目协作者 mikeldking 在 #16545 的公开讨论中点名感谢 xixi-box 跟进复审意见。',
+      links: [
+        { label: '协作者留言 #16545', url: 'https://github.com/Arize-ai/phoenix/pull/16545#issuecomment-6115572192' },
+      ],
+    },
     prs: [
       {
         title: 'fix: make playground task timeout configurable (#16545)',
@@ -1044,6 +1159,19 @@ const repos = [
     url: 'https://github.com/lancedb/lancedb',
     stars: '12k+',
     desc: '面向图像、视频和文本等多模态数据的检索库，支持向量和全文检索。LanceDB 披露其商业平台客户包括 Netflix、Microsoft AI 和 Midjourney，开源库截至 2026 年 11 月累计下载超 1.2 亿次，PyPI 近 30 天下载超 650 万次。',
+    recognition: {
+      text: '6 个 Beta 版本的发布说明为 8 个 PR 署名。项目成员 Xuanwo 在标量索引兼容修复的复审中点名感谢，并在另一项向量列修复中给出具体复审意见。',
+      links: [
+        { label: 'v0.42.0-beta.26', url: 'https://github.com/lancedb/lancedb/releases/tag/v0.42.0-beta.26' },
+        { label: 'v0.43.0-beta.0', url: 'https://github.com/lancedb/lancedb/releases/tag/v0.43.0-beta.0' },
+        { label: 'v0.43.0-beta.1', url: 'https://github.com/lancedb/lancedb/releases/tag/v0.43.0-beta.1' },
+        { label: 'v0.43.0-beta.6', url: 'https://github.com/lancedb/lancedb/releases/tag/v0.43.0-beta.6' },
+        { label: 'v0.43.0-beta.8', url: 'https://github.com/lancedb/lancedb/releases/tag/v0.43.0-beta.8' },
+        { label: 'v0.43.0-beta.10', url: 'https://github.com/lancedb/lancedb/releases/tag/v0.43.0-beta.10' },
+        { label: '复审致谢 #5147', url: 'https://github.com/lancedb/lancedb/pull/5147#pullrequestreview-6050841905' },
+        { label: '复审 #5243', url: 'https://github.com/lancedb/lancedb/pull/5243#pullrequestreview-6082771882' },
+      ],
+    },
     prs: [
       {
         title: 'fix(java): keep Maven coordinates in sync with release tags (+104/-28)',
@@ -1092,6 +1220,13 @@ const repos = [
     url: 'https://github.com/mark3labs/mcp-go',
     stars: '9.2k+',
     desc: 'MCP 的 Go 实现，支持 stdio、SSE 和 Streamable HTTP，提供客户端与服务端能力。Grafana Labs 的分布式追踪项目 Tempo 在公开依赖清单中引用 mcp-go。Go Packages 记录其 server 包被超过 2,800 个 Go 模块引用。',
+    recognition: {
+      text: 'v1.7.0 和 v1.8.0 两个正式版共为 4 个 PR 署名，涉及 Streamable HTTP 传输和 JSON-RPC 消息处理。',
+      links: [
+        { label: 'v1.7.0', url: 'https://github.com/mark3labs/mcp-go/releases/tag/v1.7.0' },
+        { label: 'v1.8.0', url: 'https://github.com/mark3labs/mcp-go/releases/tag/v1.8.0' },
+      ],
+    },
     prs: [
       {
         title: 'Isolate stateless Streamable HTTP GET streams (+129/-9)',
@@ -1126,8 +1261,10 @@ const repos = [
     stars: '9k+',
     desc: 'Google 开源的 Go 版 Agent Development Kit，用于开发、评估与部署多 Agent 应用，可组合串行、并行和循环工作流。可接入 Google Gemini 和 Vertex AI，也提供 OpenAI 模型适配器。Go 版于 2026 年发布 1.0，GitHub 已获超过 9,000 Star。',
     recognition: {
-      text: 'Google 在 ADK Go v2.9.0 发布说明中将 xixi-box 列入首次贡献者名单。',
-      links: [{ label: 'v2.9.0 发布说明', url: 'https://github.com/google/adk-go/releases/tag/v2.9.0' }],
+      text: 'Google 在 ADK Go v2.9.0 正式版将 xixi-box 列入首次贡献者名单，记录的首次贡献是子 Agent 结构化回复修复 #2468。',
+      links: [
+        { label: 'v2.9.0', url: 'https://github.com/google/adk-go/releases/tag/v2.9.0' },
+      ],
     },
     prs: [
       {
@@ -1162,6 +1299,12 @@ const repos = [
     url: 'https://github.com/pydantic/monty',
     stars: '8.9k+',
     desc: 'Pydantic 用 Rust 开发的 Python 沙箱，为 Agent 执行生成代码提供会话级资源限制。Pydantic AI Harness 的 CodeMode 用 Monty 运行代理脚本，官方示例展示了 Anthropic Claude 的接入。官方基准中，从预热池获取开源沙箱并运行 10 条 REPL 命令约需 1.2 ms。',
+    recognition: {
+      text: 'v1.7.0 正式版将 xixi-box 列入首次贡献者名单，并为 JSON 整数缩进的内存分配修复署名。',
+      links: [
+        { label: 'v1.7.0', url: 'https://github.com/pydantic/monty/releases/tag/v1.7.0' },
+      ],
+    },
     prs: [
       {
         title: 'fix: preflight JSON integer indentation allocations (#1367)',
@@ -1244,6 +1387,12 @@ const repos = [
     url: 'https://github.com/agentgateway/agentgateway',
     stars: '6k+',
     desc: '由 Solo.io 发起、现为 Linux Foundation 旗下 AAIF 项目的 Rust 网关，统一代理 MCP 与 A2A 流量，集中处理鉴权、限流和可观测性，并支持接入 AWS Bedrock、Google Vertex AI、Microsoft Azure 和 Anthropic Claude。官方在 8 个 vLLM 后端的路由测试中，将首个 Token 的 p90 延迟从普通 Kubernetes Service 的 135.6 秒降至 0.2 秒。',
+    recognition: {
+      text: 'v1.8.0 正式版将 xixi-box 列入首次贡献者名单，并为 2 个 Windows CLI 修复署名，涉及用户目录定位和版本号显示。',
+      links: [
+        { label: 'v1.8.0', url: 'https://github.com/agentgateway/agentgateway/releases/tag/v1.8.0' },
+      ],
+    },
     prs: [
       {
         title: 'fix: Windows CLI shows version as True (#4276)',
@@ -1306,6 +1455,12 @@ const repos = [
     url: 'https://github.com/pydantic/logfire',
     stars: '4.5k+',
     desc: 'Pydantic 的 OpenTelemetry 可观测性平台，为应用与 Agent 记录日志、追踪与用量。官方提供 Google ADK 等集成，其 AI Gateway 可接入 OpenAI、Anthropic、Google 与 Amazon Bedrock。Pydantic 公布的 AutonomyAI 生产案例中，Logfire 在 3 周内接收超过 3,500 万条 Span。',
+    recognition: {
+      text: 'v6.1.0 正式版为 xixi-box 的 2 个 PR 署名，其中包括修复控制台对非对象序列化结果的展示。',
+      links: [
+        { label: 'v6.1.0', url: 'https://github.com/pydantic/logfire/releases/tag/v6.1.0' },
+      ],
+    },
     prs: [
       {
         title: 'Render non-object model serializer output in the verbose console (#2870)',
@@ -1324,6 +1479,15 @@ const repos = [
     url: 'https://github.com/gptme/gptme',
     stars: '4.5k+',
     desc: '开源终端 Agent 框架，支持代码编辑、命令执行和网页访问，并提供可配置的模型与工具评测。官方支持 OpenAI、Anthropic、Google Gemini 和 DeepSeek 等模型，评测工具还可对接 Claude Code。项目公布的 PyPI 近 30 天下载超 2.3 万次。',
+    recognition: {
+      text: 'v0.38.0 和 v0.39.0 两个正式版本的贡献者致谢均点名 xixi-box，另有 2 个开发预发布版致谢。',
+      links: [
+        { label: 'v0.38.0', url: 'https://github.com/gptme/gptme/releases/tag/v0.38.0' },
+        { label: 'v0.39.0', url: 'https://github.com/gptme/gptme/releases/tag/v0.39.0' },
+        { label: 'v0.38.1.dev20261201', url: 'https://github.com/gptme/gptme/releases/tag/v0.38.1.dev20261201' },
+        { label: 'v0.39.1.dev20261204', url: 'https://github.com/gptme/gptme/releases/tag/v0.39.1.dev20261204' },
+      ],
+    },
     prs: [
       {
         title: 'fix(webui): ignore stale cross-tab storage events for composer drafts (#5955)',
@@ -1655,6 +1819,13 @@ const repos = [
     url: 'https://github.com/tox-dev/tox',
     stars: '3.9k+',
     desc: 'Python 测试与任务自动化工具，为不同 Python 版本创建隔离环境，安装依赖并运行测试。Django 和 Sentry 的 Python SDK 仓库均提供 tox 测试配置，JetBrains PyCharm 提供专门的 tox 运行配置。PyPI 近 30 天下载超 1,800 万次。',
+    recognition: {
+      text: '4.67.16 和 4.67.18 两个正式版的发布说明为 xixi-box 的 4 个 PR 署名。4.67.16 同时列入首次贡献者名单，首次贡献是支持大小写混用的依赖哈希。',
+      links: [
+        { label: '4.67.16', url: 'https://github.com/tox-dev/tox/releases/tag/4.67.16' },
+        { label: '4.67.18', url: 'https://github.com/tox-dev/tox/releases/tag/4.67.18' },
+      ],
+    },
     prs: [
       {
         title: 'fix(install): accept uppercase hash digests (#4463)',
@@ -1678,6 +1849,12 @@ const repos = [
     url: 'https://github.com/project-zot/zot',
     stars: '3k+',
     desc: '遵循 OCI Distribution 规范的容器镜像和制品仓库，支持复制、保留策略和垃圾回收。项目官网列出 Cisco Systems 为赞助方，2022 年加入 CNCF Sandbox，GitHub 已获超过 3,000 Star。',
+    recognition: {
+      text: 'v2.1.24 正式版将 xixi-box 列入首次贡献者名单，并为 4 个 PR 署名，涉及镜像标签保护、垃圾回收、签名同步和审计日志。',
+      links: [
+        { label: 'v2.1.24', url: 'https://github.com/project-zot/zot/releases/tag/v2.1.24' },
+      ],
+    },
     prs: [
       {
         title: 'fix: protect recovered tags during the pull retention window (#4757)',
@@ -1719,6 +1896,12 @@ const repos = [
     url: 'https://github.com/bytecodealliance/wasm-tools',
     stars: '1.8k+',
     desc: 'Bytecode Alliance 维护的 WebAssembly 工具集，覆盖模块与组件的解析、校验、文本和二进制转换，以及测试用变体生成。联盟由 Mozilla、Fastly、Intel 和 Red Hat 共同发起。crates.io 上的 wasm-tools 包累计下载超 65 万次。',
+    recognition: {
+      text: 'v1.264.0 正式版把 xixi-box 列入首次贡献者名单，并为消除代码移动变换中重复克隆语法树的修复署名。',
+      links: [
+        { label: 'v1.264.0', url: 'https://github.com/bytecodealliance/wasm-tools/releases/tag/v1.264.0' },
+      ],
+    },
     prs: [
       {
         title: 'fix: Code-motion mutation retains a full syntax-tree clone at every nesting level (#2825)',
@@ -1732,6 +1915,15 @@ const repos = [
     url: 'https://github.com/oceanbase/powercontext',
     stars: '1.7k+',
     desc: 'OceanBase 开源的 Agent 长期记忆与上下文交接框架，可在不同会话和工具间保留项目进度、决策与验证记录。OceanBase 数据库最早在阿里巴巴旗下淘宝上线，研发团队于 2014 年转入蚂蚁集团。PowerContext 支持 OpenAI Codex、Anthropic Claude Code 和 Google Antigravity 等 Agent 宿主。在项目公布的 LoCoMo 基准中，1,540 道计分题的准确率为 90.78%，完整上下文重放基线为 52.9%。',
+    recognition: {
+      text: '项目官网为 xixi-box 建立了 No. 0194「网关会话接线师」贡献者档案。v1.6.1 和 v1.6.2 两个正式版共为 16 个 PR 署名，v1.6.2 另有点名致谢。协作者 Fengzdadi 在子进程清理修复的最终复审中感谢跟进，并记录了 152 项相关测试通过。',
+      links: [
+        { label: 'v1.6.1', url: 'https://github.com/oceanbase/powercontext/releases/tag/powercontext-v1.6.1' },
+        { label: 'v1.6.2', url: 'https://github.com/oceanbase/powercontext/releases/tag/powercontext-v1.6.2' },
+        { label: '协作者复审 #3133', url: 'https://github.com/oceanbase/powercontext/pull/3133#pullrequestreview-6291927621' },
+        { label: '官方贡献者档案', url: 'https://powercontext.oceanbase.io/zh/contributor/xixi-box/' },
+      ],
+    },
     prs: [
       {
         title: 'fix(gateway): preserve distinct terminal turn captures (#2717)',
@@ -1871,6 +2063,12 @@ const repos = [
     url: 'https://github.com/pydantic/pydantic-ai-harness',
     stars: '900+',
     desc: 'Pydantic AI 的 Agent 执行扩展，提供工作区、工具、记忆、子 Agent、代码执行和预算管理，继承 OpenAI、Anthropic、Google Gemini 和 Amazon Bedrock 等模型接入。Pydantic 公开了使用 CodeMode 对 8 个模型的内部对照评测，共 5,276 次评分运行。',
+    recognition: {
+      text: 'v0.32.0 正式版将 xixi-box 列入首次贡献者名单，并为预算存储接口的弃用提示署名。',
+      links: [
+        { label: 'v0.32.0', url: 'https://github.com/pydantic/pydantic-ai-harness/releases/tag/v0.32.0' },
+      ],
+    },
     prs: [
       {
         title: 'Warn on the deprecated single-key get/add of spend stores (#747)',
@@ -1898,8 +2096,11 @@ const repos = [
     stars: '8',
     desc: '可单机部署的 Go 在线评测系统后端，通过 REST API 接收代码提交，由异步判题流水线处理执行、结果回传和重判，适合自建在线编程题评测服务。',
     recognition: {
-      text: '受项目维护者 @sparklyi 邀请补充判题回归测试。维护者合并时公开致谢，并邀请 xixi-box 继续补充测试用例缓存的故障恢复测试。',
-      links: [{ label: '维护者留言', url: 'https://github.com/sparklyi/SOJ/pull/278#issuecomment-7127121760' }],
+      text: '受维护者 sparklyi 邀请补充判题回归测试。维护者合并时公开点名致谢，并邀请继续补充测试用例缓存的故障恢复测试。v1.6.1 正式版为这项测试贡献署名，并列入首次贡献者名单。',
+      links: [
+        { label: 'v1.6.1', url: 'https://github.com/sparklyi/SOJ/releases/tag/v1.6.1' },
+        { label: '维护者致谢 #278', url: 'https://github.com/sparklyi/SOJ/pull/278#issuecomment-7127121760' },
+      ],
     },
     prs: [
       {
@@ -2067,8 +2268,11 @@ onMounted(() => {
   text-underline-offset: 0.18em;
 }
 
-.oss-contributor-link + .oss-contributor-link {
-  margin-inline-start: 0.5rem;
+.oss-recognition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  margin-top: 0.2rem;
 }
 
 .oss-repo {

@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 11 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 58 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 12 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 61 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -139,6 +139,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'Fix observer auth gap with transcript-only Claude config dir (#7099)',
+        note: '修复 Claude 观察器使用仅存会话记录的配置目录时，OAuth 令牌临近过期便无法登录的问题。仅在 CLI 能访问凭据目录时才交由它刷新，否则传入仍有效的令牌。139 项相关测试通过。上游 PR 披露使用 AI 辅助，未声明人工审阅。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7099',
+      },
       {
         title: 'Add readable warm and neutral theme palettes with appearance controls (#6765)',
         note: '为记忆浏览器和 My Work 增加共享的外观设置，提供 5 套色板、4 类字体和 3 档阅读字号，并在首屏渲染前恢复偏好。206 项浏览器界面模块测试及 4 项外观浏览器测试通过。',
@@ -516,6 +521,11 @@ const repos = [
     stars: '40k+',
     desc: '结合知识图谱与向量检索的 RAG 框架，既能匹配语义相近的文本，也可沿实体关系检索，对应论文收录于 Findings of EMNLP 2025。官方实现支持 OpenAI、Microsoft Azure OpenAI、Google Gemini 和 AWS Bedrock 接入。2025 年 4 月 8 日位列 GitHub Trending 日榜第 2，PyPI 近 30 天下载超 16 万次。',
     prs: [
+      {
+        title: 'Install the observability extra in the official Docker images (#5140)',
+        note: '为标准和精简两套官方 Docker 构建配置加入 Langfuse 客户端，方便部署后启用追踪。凭据已配置但客户端缺失时，给出可见告警。119 项相关测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5140',
+      },
       {
         title: 'fix(chunker): verify token-window positions before attaching provenance (#4463)',
         note: '固定 token 窗口跨越 UTF-8 边界时，重复文本可能让来源标记指向错误位置。先校验窗口的解码锚点和映射，再写入溯源区间，无法可靠定位时省略区间。',
@@ -958,11 +968,34 @@ const repos = [
     ],
   },
   {
+    name: 'neuml / txtai',
+    url: 'https://github.com/neuml/txtai',
+    stars: '13.8k+',
+    desc: 'NeuML 开源的语义搜索和 LLM 工作流框架，结合稀疏和稠密向量索引、图网络及关系数据库，支持混合检索和 RAG。稠密向量检索默认使用 Meta 开源的 Faiss，GitHub 已获超过 1.38 万 Star。',
+    prs: [
+      {
+        title: 'Clamp Faiss search results to the index count (#1842)',
+        note: '将 Faiss 查询上限限制在实际索引条数，避免返回不存在的结果，并让非正数上限返回空列表。覆盖 6 类查询边界，18 项相关测试通过。上游 PR 标注由自动化编码 Agent 准备。',
+        url: 'https://github.com/neuml/txtai/pull/1842',
+      },
+    ],
+  },
+  {
     name: 'pypa / pipx',
     url: 'https://github.com/pypa/pipx',
     stars: '13k+',
     desc: 'PyPA 维护的 Python CLI 安装器，为不同工具创建独立虚拟环境，避免命令行应用依赖互相干扰。Canonical 的 Ubuntu 24.04 软件仓库提供 pipx，Poetry 官方文档也列出 pipx 安装方式。PyPI 近 30 天下载超 420 万次。',
     prs: [
+      {
+        title: '✨ feat(reinstall): confirm missing preinstall history (#2746)',
+        note: '为单个和批量重装加入显式确认选项。旧版本缺少预装历史时，确认原环境没有预装依赖即可在升级 Python 后重建，已记录的依赖仍按原配置恢复。',
+        url: 'https://github.com/pypa/pipx/pull/2746',
+      },
+      {
+        title: '🐛 fix(venv): explain why pipx refuses an interpreter (#2750)',
+        note: '改进 pipx 拒绝使用 Python 解释器时的诊断，指出具体路径和触发检查的写权限。路径归其他账号所有时显示所有者 ID，并建议改用可信解释器重装。',
+        url: 'https://github.com/pypa/pipx/pull/2750',
+      },
       {
         title: 'docs(environment): explain what --value prints for unset variables (#2450)',
         note: '完善 CLI 帮助和文档，说明 --value 何时读取原始环境变量、何时返回推导值。用户排查配置时可以区分空输出与 pipx 实际采用的默认行为。',
@@ -1289,6 +1322,21 @@ const repos = [
     stars: '4.5k+',
     desc: '开源终端 Agent 框架，支持代码编辑、命令执行和网页访问，并提供可配置的模型与工具评测。官方支持 OpenAI、Anthropic、Google Gemini 和 DeepSeek 等模型，评测工具还可对接 Claude Code。项目公布的 PyPI 近 30 天下载超 2.3 万次。',
     prs: [
+      {
+        title: 'fix(webui): ignore stale cross-tab storage events for composer drafts (#5955)',
+        note: '修复旧的跨标签页事件清除新草稿的来源信息、导致已发送文字重新出现的问题。用共享版本号识别过期事件，保留旧草稿格式。41 项草稿逻辑测试通过。上游 PR 标注由 AI Agent 编写，未声明人工审阅。',
+        url: 'https://github.com/gptme/gptme/pull/5955',
+      },
+      {
+        title: 'fix(cli): keep gptme-util sound help in sync with lazy help (#5959)',
+        note: '修复 Click 8.4 因缩写中的句点截断 sound 命令简短帮助的问题。统一延迟加载与实际命令的帮助文案，覆盖最低支持版本。44 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5959',
+      },
+      {
+        title: 'fix(webui): validate draft ownership before persisting loaded text (#5965)',
+        note: '修复页面中的旧草稿可能覆盖其他标签页新保存内容的问题。写入前检查草稿文本和版本归属，保护未发送内容。51 项草稿模块测试和 97 项界面测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5965',
+      },
       {
         title: 'fix(review-watch): retry failed comment fetches instead of dropping comments (#5904)',
         note: '修复轮询把评论抓取失败当成无新评论、推进游标后漏掉评论的问题。失败时保留游标，下轮重试。62 项相关测试通过。上游 PR 标注由 AI Agent 编写。',

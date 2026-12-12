@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 12 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 61 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 12 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 62 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -917,6 +917,11 @@ const repos = [
     },
     prs: [
       {
+        title: 'kubernetes: preserve live Pod after a failed pause (#3514)',
+        note: '修复 Kubernetes 池化沙箱暂停失败后，旧的调度状态仍把运行中的 Pod 标记为可释放、导致其被误删的问题。快照失败后重建调度状态，并补回归测试验证 Pod 保留。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3514',
+      },
+      {
         title: 'fix(python-sdk): normalize legacy SSE streams in linear time (#2845)',
         note: '旧版 SSE 事件分块到达时，SDK 会反复扫描或复制已有缓冲区，大事件的 CPU 开销随长度呈二次增长。用扫描游标和批量清理改为线性处理，并测试跨块边界和 CPU 增长。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/2845',
@@ -1327,6 +1332,11 @@ const repos = [
     desc: 'OOMOL Lab 开源的 SaaS 授权与连接网关，面向 AI Agent 统一管理 OAuth 授权和工具调用。项目资料列出 1,700 多个 SaaS 服务，通过 SDK、CLI、MCP、HTTP 和 OpenAPI 接入，目录覆盖 GitHub、Google Gmail、BigQuery 和 Notion，并支持部署到 Cloudflare Workers。',
     prs: [
       {
+        title: 'feat(custom-mcp): expose read-only MCP resources through /mcp (#1082)',
+        note: '让自定义 MCP 连接通过统一入口列出资源、列出资源模板和读取内容。资源路由沿用现有连接授权规则，上游 PR 报告 92 项相关测试通过。',
+        url: 'https://github.com/oomol-lab/open-connector/pull/1082',
+      },
+      {
         title: 'fix(sunsama_mcp): include client_name in OAuth client registration setup (#1034)',
         note: '更新 Sunsama 的 OAuth 动态客户端注册指引，补齐服务端要求的应用名称，恢复管理员获取客户端 ID 的配置流程。42 项相关 Vitest 测试和 23,107 项目录示例检查通过。',
         url: 'https://github.com/oomol-lab/open-connector/pull/1034',
@@ -1450,6 +1460,21 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'fix(memory): ignore unusable CLAUDE_CONFIG_DIR values for the CC memory root (#5813)',
+        note: '修复相对路径和仅含空白的配置值把 Claude Code 记忆写入当前工作目录的问题。无效路径回退到默认目录，304 项相关记忆测试通过。上游 PR 标注由 AI Agent 编写，未声明人工审阅。',
+        url: 'https://github.com/gptme/gptme/pull/5813',
+      },
+      {
+        title: 'fix(eval): kill timed-out check process group (#5906)',
+        note: '修复本地评测超时后子进程仍占用输出管道、导致检查继续阻塞的问题。超时后回收整个进程组，回归用例从等待约 50 秒恢复为约 30 秒的设定时限，54 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5906',
+      },
+      {
+        title: 'fix(llm): detect truncated non-stream replies and native compaction usage (#5930)',
+        note: '识别 Anthropic 和 OpenAI 的非流式截断回复，避免把不完整内容用于文件重写和摘要。补齐 Anthropic 原生上下文压缩的用量与成本统计，548 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5930',
+      },
       {
         title: 'fix(webui): ignore stale cross-tab storage events for composer drafts (#5955)',
         note: '修复旧的跨标签页事件清除新草稿的来源信息、导致已发送文字重新出现的问题。用共享版本号识别过期事件，保留旧草稿格式。41 项草稿逻辑测试通过。上游 PR 标注由 AI Agent 编写，未声明人工审阅。',

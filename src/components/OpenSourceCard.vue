@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 12 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 62 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 13 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 66 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -1460,6 +1460,16 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'fix(prompts): skip non-regular user-level agent files (#6113)',
+        note: '修复加载用户级 Agent 指令时被异常文件阻塞的问题，并确保只有成功读取的文件才会进入指令上下文。上游 PR 报告 196 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6113',
+      },
+      {
+        title: 'fix(server): re-sort conversation cache after in-place updates (#5921)',
+        note: '修复已有会话收到新消息后缓存顺序没有刷新、导致最近更新的会话最多约 30 秒无法出现在限量列表的问题。更新后按修改时间重新排序，上游 PR 报告 148 项服务端相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/5921',
+      },
       {
         title: 'fix(memory): ignore unusable CLAUDE_CONFIG_DIR values for the CC memory root (#5813)',
         note: '修复相对路径和仅含空白的配置值把 Claude Code 记忆写入当前工作目录的问题。无效路径回退到默认目录，304 项相关记忆测试通过。上游 PR 标注由 AI Agent 编写，未声明人工审阅。',

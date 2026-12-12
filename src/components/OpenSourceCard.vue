@@ -132,10 +132,13 @@ const repos = [
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
     recognition: {
-      text: '项目在两个版本的发布说明中点名感谢 xixi-box，分别记录了后台刷新连续失败 3 次后暂停，以及 Windows 应用控制阻止启动器运行时回退到 Node.js 的修复。',
+      text: 'claude-mem 在 5 个正式版本的发布说明中点名感谢 xixi-box，累计列出 15 个 PR，涵盖启动时自动补齐插件依赖、多设备云同步、Windows 启动器兼容和观察器 OAuth 登录修复。其中 v17.3.3 收录了 9 个 PR。',
       links: [
+        { label: 'v17.2.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6' },
+        { label: 'v17.3.2', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2' },
         { label: 'v17.3.3', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.3' },
         { label: 'v17.3.4', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.4' },
+        { label: 'v17.3.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.6' },
       ],
     },
     prs: [

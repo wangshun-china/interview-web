@@ -1478,6 +1478,16 @@ const repos = [
     },
     prs: [
       {
+        title: 'fix(subagent): report timeout and cancel agents in capped parallel runs (#6186)',
+        note: '修复并发数受限时，超过总时限的子 Agent 仍被返回为运行中、继续占用执行资源的问题。到期后明确标记超时并取消仍在运行的子任务，上游 PR 报告 71 项并发、预算及取消相关测试通过。上游 PR 披露由自动化编码 Agent 编写。',
+        url: 'https://github.com/gptme/gptme/pull/6186',
+      },
+      {
+        title: 'fix(webui): queue rapid sends instead of dropping the middle message (#6200)',
+        note: '修复前一条请求尚未完成时，连续发送三条消息会静默丢失中间一条的问题。普通消息按发送顺序排队并持久化，上游 PR 报告会话模块 204 项测试通过。上游 PR 披露使用自主 Agent 辅助。',
+        url: 'https://github.com/gptme/gptme/pull/6200',
+      },
+      {
         title: 'fix(server): clear stale sibling interrupts when resuming a conversation (#6215)',
         note: '修复跨标签页恢复会话后，其他会话实例仍沿用旧中断标记、导致来自其他 Agent 的消息一直排队的问题。恢复时同步清除同一会话的中断状态，上游 PR 报告 307 项会话测试通过。',
         url: 'https://github.com/gptme/gptme/pull/6215',

@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 13 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 66 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 13 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 69 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -134,16 +134,33 @@ const repos = [
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
     recognition: {
-      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。',
+      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。',
       links: [
         { label: 'v17.2.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6' },
         { label: 'v17.3.2', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2' },
         { label: 'v17.3.3', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.3' },
         { label: 'v17.3.4', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.4' },
         { label: 'v17.3.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.6' },
+        { label: 'v17.3.8', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.8' },
+        { label: 'v17.4.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.4.0' },
       ],
     },
     prs: [
+      {
+        title: 'feat: add opt-in preview for large Claude Code Bash results (#7148)',
+        note: '为 Claude Code 的大型 Bash 输出增加可选预览，保留关键失败、警告和退出状态，并提供回查完整输出的入口。上游 PR 报告 76 项相关测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7148',
+      },
+      {
+        title: 'Add opt-in post-compaction note about the active thread (#7147)',
+        note: '为上下文压缩后的会话增加可选提示，恢复当前线程的用户请求和已记录的工作状态，帮助 Agent 接续原任务。上游 PR 报告 61 个文件中的 393 项上下文测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7147',
+      },
+      {
+        title: 'fix(work-view): reuse the scheduled refresh reader thread (#7140)',
+        note: '让 My Work 定时刷新复用数据库读取线程。v17.3.8 点名致谢 xixi-box 和共同作者 LuckVd。官方记录，在 macOS 和 Bun 1.3.14 上连续读取 200 次，旧版进程内存从 48 MB 升到 259 MB，修复后稳定在约 50 MB。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7140',
+      },
       {
         title: 'Fix observer auth gap with transcript-only Claude config dir (#7099)',
         note: '修复 Claude 观察器使用仅存会话记录的配置目录时，OAuth 令牌临近过期便无法登录的问题。仅在 CLI 能访问凭据目录时才交由它刷新，否则传入仍有效的令牌。139 项相关测试通过。上游 PR 披露使用 AI 辅助，未声明人工审阅。',
@@ -1460,6 +1477,21 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'feat(server): add explicit public URL for A2A discovery (#6143)',
+        note: '为 A2A Agent 发现增加显式公网地址配置，让 HTTPS 反向代理后的服务发布正确的 HTTPS 端点，并在启动时校验地址。上游 PR 报告 112 项代理相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6143',
+      },
+      {
+        title: 'fix(webui): collapse provider credit-limit dumps into actionable errors (#6136)',
+        note: '把模型供应商余额不足时的大段原始响应改为简明提示，提供切换模型、供应商或充值的处理选项，并保留可展开的诊断详情。上游 PR 报告 205 项相关界面测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6136',
+      },
+      {
+        title: 'fix(eval): keep CLI logging off discarded capture streams (#6128)',
+        note: '修复评测 CLI 嵌入其他工具后，临时输出流被回收导致警告和错误日志丢失的问题。保留宿主程序的日志配置，上游 PR 报告 64 项评测测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6128',
+      },
       {
         title: 'fix(prompts): skip non-regular user-level agent files (#6113)',
         note: '修复加载用户级 Agent 指令时被异常文件阻塞的问题，并确保只有成功读取的文件才会进入指令上下文。上游 PR 报告 196 项相关测试通过。',

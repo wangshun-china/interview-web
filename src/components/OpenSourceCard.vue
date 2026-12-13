@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 13 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 69 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 13 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 75 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -1477,6 +1477,36 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'fix(server): clear stale sibling interrupts when resuming a conversation (#6215)',
+        note: '修复跨标签页恢复会话后，其他会话实例仍沿用旧中断标记、导致来自其他 Agent 的消息一直排队的问题。恢复时同步清除同一会话的中断状态，上游 PR 报告 307 项会话测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6215',
+      },
+      {
+        title: 'fix(subagent): reject unknown IDs in subagent_wait_any (#6202)',
+        note: '在并行等待前校验子 Agent ID，避免拼错的 ID 被当作最先完成的任务，导致仍在运行的子 Agent 被误取消。上游 PR 报告 595 项非慢速相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6202',
+      },
+      {
+        title: 'fix(hashline_edit): preserve trailing whitespace on final content line (#6196)',
+        note: '修复按行编辑时末行的有效空格被删除的问题，保留字符串中的尾部空格和 Markdown 硬换行。上游 PR 报告 326 项编辑工具测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6196',
+      },
+      {
+        title: 'fix(computer): pass macOS cliclick typing text unquoted (#6188)',
+        note: '修复 macOS 模拟键入时多出的引号，保留含空格、标点或分段输入的原始文本。上游 PR 报告 178 项桌面操作和传输相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6188',
+      },
+      {
+        title: 'fix(logmanager): keep undone history when retrying a failed transcript write (#6118)',
+        note: '修复会话记录写入失败后重试可能恢复已撤销消息的问题。重试以磁盘上的最新会话记录为准，并跳过已经写入的消息。上游 PR 报告 243 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6118',
+      },
+      {
+        title: 'fix(webui): ignore stale chat config loads across conversation switches (#6180)',
+        note: '修复切换会话时旧设置请求覆盖新会话状态的问题，确保新会话能重新加载自己的设置。上游 PR 报告 18 组 Hook 测试共 422 项通过。',
+        url: 'https://github.com/gptme/gptme/pull/6180',
+      },
       {
         title: 'feat(server): add explicit public URL for A2A discovery (#6143)',
         note: '为 A2A Agent 发现增加显式公网地址配置，让 HTTPS 反向代理后的服务发布正确的 HTTPS 端点，并在启动时校验地址。上游 PR 报告 112 项代理相关测试通过。',

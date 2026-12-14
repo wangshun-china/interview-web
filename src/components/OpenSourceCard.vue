@@ -46,7 +46,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 13 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 75 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 14 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 85 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -110,6 +110,19 @@ import { computed, onMounted, ref } from 'vue'
 import { GitPullRequest, Star } from 'lucide-vue-next'
 
 const repos = [
+  {
+    name: 'puppeteer / puppeteer',
+    url: 'https://github.com/puppeteer/puppeteer',
+    stars: '95k+',
+    desc: 'Google Chrome 浏览器自动化团队维护的 JavaScript 库，通过 Chrome DevTools Protocol 和 WebDriver BiDi 自动化 Chrome 与 Firefox，常用于端到端测试和浏览器调试。GitHub 已获超过 9.5 万 Star。',
+    prs: [
+      {
+        title: 'fix: reject clicks intercepted by an ancestor (#15927)',
+        note: '修复祖先元素的遮罩截获点击时，Puppeteer 仍报告点击成功的问题。目标被遮挡时沿用滚动和重试机制，仍被遮挡则返回失败。上游 PR 报告无头 Chrome 的 157 项和无头 Firefox 的 153 项相关测试通过。',
+        url: 'https://github.com/puppeteer/puppeteer/pull/15927',
+      },
+    ],
+  },
   {
     name: 'github / spec-kit',
     url: 'https://github.com/github/spec-kit',
@@ -727,6 +740,11 @@ const repos = [
     desc: 'Rust 编写的分布式向量数据库，支持混合检索、过滤和分组。HubSpot 使用 Qdrant 执行语义搜索，其检索平台承载逾 200 亿条向量，服务 38 个以上团队。Qdrant 官方公布的生产使用方还包括 Canva、博世和罗氏。',
     prs: [
       {
+        title: 'Fix cosine normalization overflow for large query vectors (#12099)',
+        note: '修复超大查询向量做余弦归一化时浮点溢出、导致相似度评分全部变为零的问题。溢出时切换到双精度计算，覆盖 4、16 和 32 维回归用例，33 项相关单元测试通过。',
+        url: 'https://github.com/qdrant/qdrant/pull/12099',
+      },
+      {
         title: 'fix: group-by silently returns empty results (#11370)',
         note: '遇到不支持的 payload 值时，分组检索可能耗尽候选预算并返回空结果，调用方会误以为没有命中。定位候选处理的失败分支，补上修复前失败、修复后通过的回归用例。',
         url: 'https://github.com/qdrant/qdrant/pull/11370',
@@ -1336,6 +1354,11 @@ const repos = [
     desc: '社区维护的开源 CI/CD 系统，源自 Drone CI 0.8，Drone 现由 Harness 维护。Woodpecker 可接入 GitHub、GitHub Enterprise 和 Atlassian Bitbucket Cloud，支持 Docker、Kubernetes 和本地执行三种后端。GitHub 已获超过 8,300 Star。',
     prs: [
       {
+        title: 'Document initial Woodpecker admins in the Compose quickstart (#7662)',
+        note: '补齐当前版和 v3.21 的 Docker Compose 快速入门，说明怎样显式指定首批管理员。示例默认不向任何账号授予管理员权限，两个文档回归用例通过。',
+        url: 'https://github.com/woodpecker-ci/woodpecker/pull/7662',
+      },
+      {
         title: 'Fix kubernetes init containers to avoid slow permission init container startup (#7709)',
         note: '优化 Kubernetes 构建 Pod 的权限初始化容器。问题报告中，旧配置会让每个工作流的首个 Pod 多等约 10 秒。将 CPU 上限从 5m 调至 100m，保留 5m 的请求量，并复用节点已有镜像、明确临时存储配额。2 项专项回归和 Kubernetes 后端 Go 测试通过。',
         url: 'https://github.com/woodpecker-ci/woodpecker/pull/7709',
@@ -1477,6 +1500,46 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'fix(server): revoke pending tool approvals when editing or deleting messages (#6213)',
+        note: '编辑或删除消息后撤销已失效的工具审批，并同步更新各客户端的审批状态，避免已经移出会话的工具调用继续执行。上游 PR 报告 458 项服务端相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6213',
+      },
+      {
+        title: 'fix(browser): return only images produced by the current PDF conversion (#6201)',
+        note: '修复复用输出目录时混入旧 PDF 页图的问题。回归用例覆盖 12 页文件转换后再处理 3 页文件的情况，上游 PR 报告 129 项浏览器工具测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6201',
+      },
+      {
+        title: 'fix(config): validate chat.tool_format at the API boundary (#6220)',
+        note: '在会话配置写入前校验工具调用格式，向客户端返回明确的配置错误，避免无效配置持久化并影响后续操作。上游 PR 报告 418 项 v2 服务端测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6220',
+      },
+      {
+        title: 'fix(server): reject NUL bytes in avatar and gptodo path parameters (#6221)',
+        note: '为头像和任务接口补齐路径输入校验，对无效路径返回客户端错误，避免触发服务端异常。上游 PR 报告 156 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6221',
+      },
+      {
+        title: 'fix(subagent): stop pipeline stages after overall timeout (#6205)',
+        note: '让子 Agent 流水线在总时限到达后停止启动新阶段并取消仍在运行的阶段，减少多余的模型调用和预算消耗。上游 PR 报告 141 项工具测试和 376 项子 Agent 单元测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6205',
+      },
+      {
+        title: 'fix(shell): preserve earlier background jobs on ordinary timeout (#6207)',
+        note: '修复 Unix 持久 Shell 中前台命令超时误终止此前后台任务的问题。常规超时优先清理当前命令，Shell 卡住时仍可执行有时限的恢复。上游 PR 报告 267 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6207',
+      },
+      {
+        title: 'fix(hashline_edit): leave a truly empty file when all lines are cut (#6212)',
+        note: '修复移除文件全部内容后仍残留一个换行符的问题，使编辑工具能生成真正的零字节文件。上游 PR 报告 327 项编辑工具测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6212',
+      },
+      {
+        title: 'fix(save): separate append content for non-UTF-8 files and preserve CRLF (#6204)',
+        note: '修复向非 UTF-8 文件追加内容时新旧行黏连、以及 CRLF 文件混入 LF 的问题，保留原编码和换行格式。上游 PR 报告 121 项相关测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6204',
+      },
       {
         title: 'fix(subagent): report timeout and cancel agents in capped parallel runs (#6186)',
         note: '修复并发数受限时，超过总时限的子 Agent 仍被返回为运行中、继续占用执行资源的问题。到期后明确标记超时并取消仍在运行的子任务，上游 PR 报告 71 项并发、预算及取消相关测试通过。上游 PR 披露由自动化编码 Agent 编写。',

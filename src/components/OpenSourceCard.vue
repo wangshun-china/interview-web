@@ -60,14 +60,14 @@
         发起人用它构建了自主贡献者 Bob（TimeToBuildBob）。项目在 GitHub 获得 4,500 余颗 Star，2026 年 12 月 4 日发布的项目统计记录了近 30 天 23,261 次 PyPI 下载。
       </p>
 
-      <section v-for="repo in repos" :key="repo.url" class="oss-repo">
+      <section v-for="{ repo, starLabel } in rankedRepos" :key="repo.url" class="oss-repo">
         <div class="oss-repo-row">
           <a class="oss-repo-name" :href="repo.url" target="_blank" rel="noopener">
             {{ repo.name }}
           </a>
           <span class="oss-stars">
             <Star class="h-3.5 w-3.5" />
-            {{ repo.stars }}
+            {{ starLabel }}
           </span>
         </div>
         <p class="oss-repo-desc">{{ repo.desc }}</p>
@@ -2363,11 +2363,24 @@ const repositoriesByName = new Map(repos.map(repo => [
   new URL(repo.url).pathname.slice(1).toLowerCase(),
   repo,
 ]))
-const fallbackStars = [...repositoriesByName.values()].reduce((sum, repo) => {
-  const match = /^([\d.]+)(k)?\+?$/.exec(repo.stars)
-  return match ? sum + Math.round(Number(match[1]) * (match[2] ? 1000 : 1)) : sum
-}, 0)
-const starsSnapshot = ref<{ total: number; updatedAt: number }>()
+function estimatedStars(label: string) {
+  const match = /^([\d.]+)(k)?\+?$/.exec(label)
+  return match ? Math.round(Number(match[1]) * (match[2] ? 1000 : 1)) : 0
+}
+
+const fallbackStars = [...repositoriesByName.values()]
+  .reduce((sum, repo) => sum + estimatedStars(repo.stars), 0)
+const starsSnapshot = ref<{ total: number; updatedAt: number; byRepository: Map<string, number> }>()
+const rankedRepos = computed(() => [...repositoriesByName]
+  .map(([name, repo]) => {
+    const count = starsSnapshot.value?.byRepository.get(name)
+    return {
+      repo,
+      count: count ?? estimatedStars(repo.stars),
+      starLabel: count?.toLocaleString('zh-CN') ?? repo.stars,
+    }
+  })
+  .sort((left, right) => right.count - left.count))
 const starsCoverage = computed(() => starsSnapshot.value
   ? starsSnapshot.value.total.toLocaleString('zh-CN')
   : `${Math.floor(fallbackStars / 1000)}k+`)
@@ -2383,13 +2396,15 @@ async function loadStarsSnapshot(url: string) {
   const timestamp = Date.parse(updatedAt)
   if (!Number.isFinite(timestamp) || timestamp <= (starsSnapshot.value?.updatedAt ?? 0)) return
 
+  const byRepository = new Map<string, number>()
   let total = 0
   for (const name of repositoriesByName.keys()) {
     const count = stars?.[name]
     if (!Number.isSafeInteger(count) || count < 0) return
+    byRepository.set(name, count)
     total += count
   }
-  starsSnapshot.value = { total, updatedAt: timestamp }
+  starsSnapshot.value = { total, updatedAt: timestamp, byRepository }
 }
 
 onMounted(() => {

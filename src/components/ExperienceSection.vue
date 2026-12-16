@@ -14,53 +14,102 @@
       </div>
 
       <div class="duo-grid">
-        <article class="experience-card card card-elevated">
-        <header class="experience-header">
-          <div class="company-mark">
-            <Building2 class="h-7 w-7" />
-          </div>
-          <div class="experience-heading">
-            <div class="experience-title-row">
-              <div>
-                <h3>北京大学上海临港国际科技创新中心</h3>
-                <p class="role">助理工程师</p>
+        <div class="min-w-0 space-y-5">
+          <article class="experience-card card card-elevated">
+            <header class="experience-header">
+              <div class="company-mark">
+                <Building2 class="h-7 w-7" />
               </div>
-              <div class="period">
-                <CalendarDays class="h-4 w-4" />
-                <span>2026.05 - 2026.10</span>
+              <div class="experience-heading">
+                <div class="experience-title-row">
+                  <div>
+                    <h3>北京大学上海临港国际科技创新中心</h3>
+                    <p class="role">助理工程师</p>
+                  </div>
+                  <div class="period">
+                    <CalendarDays class="h-4 w-4" />
+                    <span>2026.05 - 2026.10</span>
+                  </div>
+                </div>
+                <div class="project-name">
+                  <BriefcaseBusiness class="h-4 w-4" />
+                  <span>CAD Spatial Agent · 建筑图纸智能解析与自动化处理系统</span>
+                </div>
               </div>
-            </div>
-            <div class="project-name">
-              <BriefcaseBusiness class="h-4 w-4" />
-              <span>CAD Spatial Agent · 建筑图纸智能解析与自动化处理系统</span>
-            </div>
-          </div>
-        </header>
+            </header>
 
-        <div class="experience-body">
-          <div class="experience-summary">
-            <p>
-              分两阶段设计并交付建筑图纸智能解析系统：第一阶段完成 DWG/DXF 到标准 GIS
-              矢量数据的纯 Python 识别管线，并以桌面端 / Web / ArcGIS Pro 工具箱三种形态交付；
-              第二阶段引入 LLM 受限意图编排、人在回路审核、持久化任务队列、人工修正回流与
-              评测发布门禁，形成从自然语言操作到可靠执行、复核和持续迭代的数据闭环。
-            </p>
-            <div class="tech-tags">
-              <span v-for="tech in technologies" :key="tech" class="tag">{{ tech }}</span>
-            </div>
-          </div>
+            <div class="experience-body">
+              <div class="experience-summary">
+                <p>
+                  分两阶段设计并交付建筑图纸智能解析系统：第一阶段完成 DWG/DXF 到标准 GIS
+                  矢量数据的纯 Python 识别管线，并以桌面端 / Web / ArcGIS Pro 工具箱三种形态交付；
+                  第二阶段引入 LLM 受限意图编排、人在回路审核、持久化任务队列、人工修正回流与
+                  评测发布门禁，形成从自然语言操作到可靠执行、复核和持续迭代的数据闭环。
+                </p>
+                <div class="tech-tags">
+                  <span v-for="tech in technologies" :key="tech" class="tag">{{ tech }}</span>
+                </div>
+              </div>
 
-          <div class="achievement-grid">
-            <div v-for="item in achievements" :key="item.title" class="achievement-item">
-              <component :is="item.icon" class="h-5 w-5" />
-              <div>
-                <h4>{{ item.title }}</h4>
-                <p>{{ item.detail }}</p>
+              <div class="achievement-grid">
+                <div v-for="item in achievements" :key="item.title" class="achievement-item">
+                  <component :is="item.icon" class="h-5 w-5" />
+                  <div>
+                    <h4>{{ item.title }}</h4>
+                    <p>{{ item.detail }}</p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </article>
+
+          <article class="experience-card card card-elevated">
+            <header class="experience-header">
+              <div class="company-mark">
+                <Building2 class="h-7 w-7" />
+              </div>
+              <div class="experience-heading">
+                <div class="experience-title-row">
+                  <div>
+                    <h3>DeepOptica</h3>
+                    <p class="role">AI 应用开发实习生</p>
+                  </div>
+                  <div class="period">
+                    <CalendarDays class="h-4 w-4" />
+                    <span>2026.10 - 2027.01（预计）</span>
+                  </div>
+                </div>
+                <div class="project-name">
+                  <BriefcaseBusiness class="h-4 w-4" />
+                  <span>SkillsMaster-dev · Agent 运行时与技能复用</span>
+                </div>
+              </div>
+            </header>
+
+            <div class="experience-body">
+              <div class="experience-summary">
+                <p>
+                  参与开发将自然语言任务转成可执行流程的 Agent 系统。系统可拆分子任务、调用本地工具，
+                  并把执行中沉淀的 Skill 保存下来供后续任务复用。我负责工作流编排、运行时恢复、
+                  Web 客户端和模型接入相关开发。
+                </p>
+                <div class="tech-tags">
+                  <span v-for="tech in skillsMasterTechnologies" :key="tech" class="tag">{{ tech }}</span>
+                </div>
+              </div>
+
+              <div class="achievement-grid">
+                <div v-for="item in skillsMasterAchievements" :key="item.title" class="achievement-item">
+                  <component :is="item.icon" class="h-5 w-5" />
+                  <div>
+                    <h4>{{ item.title }}</h4>
+                    <p>{{ item.detail }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-        </article>
 
         <OpenSourceCard />
       </div>
@@ -107,6 +156,29 @@ const achievements = [
     detail:
       '将名称、楼层、高度、几何和删除等人工修正按前后快照与规则版本结构化留存；以属性完整度、几何有效性和高度合理性计算可解释置信度，生成低置信样本复核队列；建立固定评测集、防退化门禁、规则包版本化、任务级灰度发布、一键回滚与指标看板，为后续规则和模型迭代沉淀可追溯数据。',
     icon: RefreshCcw,
+  },
+]
+
+const skillsMasterTechnologies = ['Python', 'FastAPI', 'SQLite', 'DeepSeek', 'JSON Schema']
+
+const skillsMasterAchievements = [
+  {
+    title: '子任务编排与断点恢复',
+    detail:
+      '实现依赖驱动的子任务调度、并发限制和失败重试。将运行调度、工具执行和检查点恢复接入持久化层，支持任务暂停、恢复与诊断。一轮工作流回归通过 204 项测试。',
+    icon: Layers3,
+  },
+  {
+    title: 'Web 客户端与会话自愈',
+    detail:
+      '基于 FastAPI 接入本地服务，交付流式进度、历史回放、人工审批及暂停恢复界面。完善保活和重连流程，修复短时断连后残留会话占用工作区的问题。',
+    icon: Gauge,
+  },
+  {
+    title: '模型接入与结构化输出',
+    detail:
+      '适配 DeepSeek 原生搜索和 Responses API，保留 Chat Completions 兼容路径。完善自然语言到 JSON 的结构校验和修复，处理模型响应解码与任务恢复卡死。',
+    icon: Bot,
   },
 ]
 </script>

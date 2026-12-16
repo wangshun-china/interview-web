@@ -23,7 +23,14 @@
               <div class="experience-heading">
                 <div class="experience-title-row">
                   <div>
-                    <h3>北京大学上海临港国际科技创新中心</h3>
+                    <h3>
+                      <a
+                        class="underline decoration-[var(--color-border)] underline-offset-4 hover:decoration-current"
+                        href="https://iicsh.pku.edu.cn/"
+                        target="_blank"
+                        rel="noopener"
+                      >北京大学上海临港国际科技创新中心</a>
+                    </h3>
                     <p class="role">助理工程师</p>
                   </div>
                   <div class="period">
@@ -71,7 +78,14 @@
               <div class="experience-heading">
                 <div class="experience-title-row">
                   <div>
-                    <h3>DeepOptica</h3>
+                    <h3>
+                      <a
+                        class="underline decoration-[var(--color-border)] underline-offset-4 hover:decoration-current"
+                        href="https://www.deep-optica.com/"
+                        target="_blank"
+                        rel="noopener"
+                      >南京深度电波科技有限公司（Deep Optica）</a>
+                    </h3>
                     <p class="role">AI 应用开发实习生</p>
                   </div>
                   <div class="period">

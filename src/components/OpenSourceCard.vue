@@ -7,7 +7,7 @@
       <div class="oss-heading">
         <div class="oss-title-row">
           <div>
-            <h3>开源贡献</h3>
+            <h3 id="oss-title">开源贡献</h3>
             <a
               class="oss-handle"
               href="https://github.com/xixi-box"
@@ -24,7 +24,7 @@
       </div>
     </header>
 
-    <div class="oss-body">
+    <div class="oss-body" role="region" aria-labelledby="oss-title" tabindex="0">
       <p class="oss-blurb">
         已有 {{ mergedCount }} 个 PR 被上游合并。代表性贡献包括 ClickHouse 的 MySQL 协议包兼容修复、
         go-redis 的连接池与故障切换修复，以及 Wasmtime 的垃圾回收和内存转储修复。
@@ -2429,6 +2429,9 @@ onMounted(() => {
 .open-source-card {
   display: flex;
   flex-direction: column;
+  align-self: start;
+  min-inline-size: 0;
+  max-block-size: clamp(18rem, 80svh, 48rem);
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 20px;
@@ -2437,6 +2440,7 @@ onMounted(() => {
 
 .oss-header {
   display: flex;
+  flex-shrink: 0;
   gap: 1rem;
   padding: 1.4rem 1.5rem;
   border-bottom: 1px solid var(--color-border-light);
@@ -2509,10 +2513,15 @@ onMounted(() => {
 }
 
 .oss-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   padding: 1.5rem;
+}
+
+.oss-body:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
 }
 
 .oss-blurb {

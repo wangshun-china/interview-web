@@ -76,7 +76,7 @@
                   </div>
                   <div class="period">
                     <CalendarDays class="h-4 w-4" />
-                    <span>2026.10 到 2027.01</span>
+                    <span>2026.10 到 2026.12</span>
                   </div>
                 </div>
                 <div class="project-name">

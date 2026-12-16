@@ -111,6 +111,32 @@ import { GitPullRequest, Star } from 'lucide-vue-next'
 
 const repos = [
   {
+    name: 'obot-platform / obot',
+    url: 'https://github.com/obot-platform/obot',
+    stars: '1.2k+',
+    desc: 'Obot AI 开源的 AI 治理平台，统一托管和管理 MCP 服务，提供权限管理与审计。可在 Docker 或 Kubernetes 上托管服务，模型网关支持对接 OpenAI、Anthropic、Amazon Bedrock 和 Google Vertex AI。GitHub 已获超过 1,200 Star。',
+    prs: [
+      {
+        title: "Pass stdio server startup timeout to mmmcp config (#8734)",
+        note: "把 npx 和 uvx MCP 服务的启动超时传到实际负责启动的配置，避免依赖安装较慢时被默认 30 秒时限提前终止。回归验证了 2 分钟与 5 分钟的配置。",
+        url: 'https://github.com/obot-platform/obot/pull/8734',
+      },
+    ],
+  },
+  {
+    name: 'traefik / traefik',
+    url: 'https://github.com/traefik/traefik',
+    stars: '65k+',
+    desc: 'Traefik Labs 的开源反向代理与负载均衡器，可从 Kubernetes、Docker 等平台发现服务并配置路由，通过 ACME 自动申请和续期 TLS 证书。GitHub 已获超过 6.5 万 Star。',
+    prs: [
+      {
+        title: "Support ML-DSA certificate key types in ACME resolvers (#14492)",
+        note: "为 ACME 解析器和默认 TLS 证书配置补齐 ML-DSA-44、65、87 三种密钥类型，修复显式配置被回退为 RSA 的问题。密钥选择的 10 项子测试全部通过。",
+        url: 'https://github.com/traefik/traefik/pull/14492',
+      },
+    ],
+  },
+  {
     name: 'puppeteer / puppeteer',
     url: 'https://github.com/puppeteer/puppeteer',
     stars: '95k+',
@@ -147,7 +173,7 @@ const repos = [
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
     recognition: {
-      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。',
+      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。v17.11.0 点名记录 Windows 升级后端口误占用导致工作进程无法启动的修复。',
       links: [
         { label: 'v17.2.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6' },
         { label: 'v17.3.2', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2' },
@@ -156,9 +182,25 @@ const repos = [
         { label: 'v17.3.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.6' },
         { label: 'v17.3.8', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.8' },
         { label: 'v17.4.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.4.0' },
+        { label: 'v17.11.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.11.0' },
       ],
     },
     prs: [
+      {
+        title: "fix(port-reclaim): ignore stale dead Windows owners after legacy Chroma reclaim (#7277)",
+        note: "修复 Windows 升级后，已退出的旧进程仍被误判为占用端口、导致新工作进程无法启动的问题。上游 PR 报告 49 项端口回收测试通过，v17.11.0 发布说明点名。",
+        url: 'https://github.com/thedotmack/claude-mem/pull/7277',
+      },
+      {
+        title: "Resolve symlinked project paths when matching exclusions (#7220)",
+        note: "让项目排除规则在路径经过符号链接时仍然生效，避免应排除的项目被初始化或记录。上游 PR 报告 29 项项目过滤测试通过。",
+        url: 'https://github.com/thedotmack/claude-mem/pull/7220',
+      },
+      {
+        title: "fix(my-work): show recorded titles when copy generation is unavailable (#7231)",
+        note: "当 My Work 的标题生成不可用时，回退到已记录的请求标题，避免界面一直显示等待生成。上游 PR 报告 459 项相关测试通过。",
+        url: 'https://github.com/thedotmack/claude-mem/pull/7231',
+      },
       {
         title: 'feat: add opt-in preview for large Claude Code Bash results (#7148)',
         note: '为 Claude Code 的大型 Bash 输出增加可选预览，保留关键失败、警告和退出状态，并提供回查完整输出的入口。上游 PR 报告 76 项相关测试通过。',
@@ -509,6 +551,11 @@ const repos = [
     },
     prs: [
       {
+        title: "fix(ragfs): keep late path-lock release idempotent after expiry cleanup (#9308)",
+        note: "使路径锁租约到期并被后台清理后，调用方再执行释放也能成功完成，避免误报锁不匹配。上游 PR 报告 49 项锁管理测试通过。",
+        url: 'https://github.com/volcengine/OpenViking/pull/9308',
+      },
+      {
         title: 'fix(memory): keep migrated profile events free of unrelated chat logs (#8670)',
         note: '修复历史用户资料迁移为记忆事件时，误存当前会话聊天记录的问题。标记缺少原始会话来源的事件，仅保存摘要。554 项相关测试通过。上游 PR 标注为 AI Agent 全自动生成。',
         url: 'https://github.com/volcengine/OpenViking/pull/8670',
@@ -740,6 +787,11 @@ const repos = [
     desc: 'Rust 编写的分布式向量数据库，支持混合检索、过滤和分组。HubSpot 使用 Qdrant 执行语义搜索，其检索平台承载逾 200 亿条向量，服务 38 个以上团队。Qdrant 官方公布的生产使用方还包括 Canva、博世和罗氏。',
     prs: [
       {
+        title: "Skip non-local shards when refreshing payload index schema after partial recovery (#12092)",
+        note: "修复局部分片快照恢复后刷新索引架构时访问远端分片，导致恢复在本地数据已就位后仍报错的问题。89 项集合模块集成测试通过。",
+        url: 'https://github.com/qdrant/qdrant/pull/12092',
+      },
+      {
         title: 'Fix cosine normalization overflow for large query vectors (#12099)',
         note: '修复超大查询向量做余弦归一化时浮点溢出、导致相似度评分全部变为零的问题。溢出时切换到双精度计算，覆盖 4、16 和 32 维回归用例，33 项相关单元测试通过。',
         url: 'https://github.com/qdrant/qdrant/pull/12099',
@@ -873,6 +925,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "fix(build): avoid generic instantiation for client cleanups (#4544)",
+        note: "移除客户端清理路径中造成代码膨胀的泛型实例化，缓解低内存构建环境的压力。上游编译检查中，go.shape 函数由 3,063 个降到 72 个，抽样的 Redis 命令包装函数由 24 个降为 0。",
+        url: 'https://github.com/redis/go-redis/pull/4544',
+      },
       {
         title: 'fix: proto — no nesting depth limit when reading RESP3 replies (#4296)',
         note: '为 go-redis 的 RESP3 回复解析增加嵌套深度上限，保护客户端处理异常输入时的稳定性。补齐深度边界测试，修复前后对比的 6 类解析基准中，每次操作的内存分配量与次数相同。',
@@ -1108,6 +1165,11 @@ const repos = [
     },
     prs: [
       {
+        title: "🐛 fix(uninstall): report environments left on disk (#2769)",
+        note: "卸载无法移入回收站且无法删除的环境时返回失败，并列出留在磁盘上的环境。批量卸载继续处理其他环境，JSON 输出能区分部分成功与全部失败。",
+        url: 'https://github.com/pypa/pipx/pull/2769',
+      },
+      {
         title: '✨ feat(reinstall): confirm missing preinstall history (#2746)',
         note: '为单个和批量重装加入显式确认选项。旧版本缺少预装历史时，确认原环境没有预装依赖即可在升级 Python 后重建，已记录的依赖仍按原配置恢复。',
         url: 'https://github.com/pypa/pipx/pull/2746',
@@ -1230,6 +1292,11 @@ const repos = [
     },
     prs: [
       {
+        title: "feat(client): allow custom JSON-RPC request ID generation (#1451)",
+        note: "让默认 JSON-RPC 请求 ID 跨客户端实例递增，并提供自定义生成器，避免另一个客户端续接多轮 MCP 请求时复用原 ID。竞态检测和跨客户端端到端测试通过。",
+        url: 'https://github.com/mark3labs/mcp-go/pull/1451',
+      },
+      {
         title: 'Isolate stateless Streamable HTTP GET streams (+129/-9)',
         note: '无状态模式下，并发 GET 事件流会竞争同一个通知通道，一条连接关闭还可能注销另一条。为每条匿名流分配独立内部标识，让广播和断开清理按连接执行。',
         url: 'https://github.com/mark3labs/mcp-go/pull/1328',
@@ -1262,12 +1329,18 @@ const repos = [
     stars: '9k+',
     desc: 'Google 开源的 Go 版 Agent Development Kit，用于开发、评估与部署多 Agent 应用，可组合串行、并行和循环工作流。可接入 Google Gemini 和 Vertex AI，也提供 OpenAI 模型适配器。Go 版于 2026 年发布 1.0，GitHub 已获超过 9,000 Star。',
     recognition: {
-      text: 'v2.9.0 修复子 Agent 的代码执行产物混入结构化回复，导致 JSON 校验失败的问题。',
+      text: 'v2.9.0 修复子 Agent 的代码执行产物混入结构化回复，导致 JSON 校验失败的问题。v2.10.0 点名记录了上下文压缩错误脱敏及 SQLite 记忆检索的 Python 内容规范化。',
       links: [
         { label: 'v2.9.0', url: 'https://github.com/google/adk-go/releases/tag/v2.9.0' },
+        { label: 'v2.10.0', url: 'https://github.com/google/adk-go/releases/tag/v2.10.0' },
       ],
     },
     prs: [
+      {
+        title: "fix(compaction): redact summarizer panic values from spans and runner errors (#2947)",
+        note: "防止上下文压缩组件异常时将可能含有会话内容的错误原值写入链路追踪或返回给调用方。压缩与运行器模块的常规测试和竞态检测通过，v2.10.0 发布说明点名。",
+        url: 'https://github.com/google/adk-go/pull/2947',
+      },
       {
         title: 'fix(agenttool): keep code artifacts out of structured replies (#2468)',
         note: '子 Agent 同时生成结构化回答和代码执行产物时，AgentTool 会把两者拼在一起，导致合法 JSON 在 schema 校验前就解析失败。对声明了输出 schema 的回复按顺序重组回答文本，兼容 JSON 字段跨片段的情况。补齐 4 个回归用例，并对 6 个相关 Go 包运行竞态检测。',
@@ -1370,7 +1443,28 @@ const repos = [
     url: 'https://github.com/oomol-lab/open-connector',
     stars: '6.3k+',
     desc: 'OOMOL Lab 开源的 SaaS 授权与连接网关，面向 AI Agent 统一管理 OAuth 授权和工具调用。项目资料列出 1,700 多个 SaaS 服务，通过 SDK、CLI、MCP、HTTP 和 OpenAPI 接入，目录覆盖 GitHub、Google Gmail、BigQuery 和 Notion，并支持部署到 Cloudflare Workers。',
+    recognition: {
+      text: 'v1.12.0 将 xixi-box 列入首次贡献者名单，并收录 Granola 截图附件与笔记解析的修复。',
+      links: [
+        { label: 'v1.12.0', url: 'https://github.com/oomol-lab/open-connector/releases/tag/v1.12.0' },
+      ],
+    },
     prs: [
+      {
+        title: "feat(providers): add Meituan Business AI Hub tools (#1111)",
+        note: "为美团 AI Hub 新增企业连接，覆盖天气、时间和视觉 AI 三类共 19 个工具，包括 OCR、图像标签和图像生成。上游 PR 报告 5 项执行器测试通过。",
+        url: 'https://github.com/oomol-lab/open-connector/pull/1111',
+      },
+      {
+        title: "Tolerate bare ampersands in Granola MCP XML notes (#1117)",
+        note: "兼容 Granola MCP 笔记中未转义的符号，保留已有标记与实体，并在解析失败时给出具体校验原因。22 项 Granola 测试通过，修复收录于 v1.12.0。",
+        url: 'https://github.com/oomol-lab/open-connector/pull/1117',
+      },
+      {
+        title: "Fix Granola MCP XML parsing for screenshot meetings (#1119)",
+        note: "让含屏幕共享截图的 Granola 会议笔记可以正常读取，并保留附件元数据。21 项 Granola 测试通过，修复收录于 v1.12.0。",
+        url: 'https://github.com/oomol-lab/open-connector/pull/1119',
+      },
       {
         title: 'feat(custom-mcp): expose read-only MCP resources through /mcp (#1082)',
         note: '让自定义 MCP 连接通过统一入口列出资源、列出资源模板和读取内容。资源路由沿用现有连接授权规则，上游 PR 报告 92 项相关测试通过。',
@@ -2047,13 +2141,34 @@ const repos = [
     stars: '1.7k+',
     desc: 'OceanBase 开源的 Agent 长期记忆与上下文交接框架，可在不同会话和工具间保留项目进度、决策与验证记录。OceanBase 数据库最早在阿里巴巴旗下淘宝上线，研发团队于 2014 年转入蚂蚁集团。PowerContext 支持 OpenAI Codex、Anthropic Claude Code 和 Google Antigravity 等 Agent 宿主。在项目公布的 LoCoMo 基准中，1,540 道计分题的准确率为 90.78%，完整上下文重放基线为 52.9%。',
     recognition: {
-      text: 'v1.6.1 修复流式对话的记忆记录及切换网关后的上下文续接。v1.6.2 加入 Google Antigravity 接入，恢复桌面端的记忆复制与来源追溯，并修复切换服务时草稿丢失的问题。',
+      text: 'v1.6.1 修复流式对话的记忆记录及切换网关后的上下文续接。v1.6.2 加入 Google Antigravity 接入，恢复桌面端的记忆复制与来源追溯，并修复切换服务时草稿丢失的问题。v1.6.3 点名记录桌面连接后的空间选择恢复，也收录了网关遥测和知识库安装文档。',
       links: [
         { label: 'v1.6.1', url: 'https://github.com/oceanbase/powercontext/releases/tag/powercontext-v1.6.1' },
         { label: 'v1.6.2', url: 'https://github.com/oceanbase/powercontext/releases/tag/powercontext-v1.6.2' },
+        { label: 'v1.6.3', url: 'https://github.com/oceanbase/powercontext/releases/tag/powercontext-v1.6.3' },
       ],
     },
     prs: [
+      {
+        title: "fix(gateway): accept Kimi's www authorization host during device login (#3043)",
+        note: "修复 Kimi 设备登录无法打开官方授权页面的问题。网关接受 Kimi 的官方授权地址，并继续校验授权地址。上游 PR 报告 8 项网关认证测试通过。",
+        url: 'https://github.com/oceanbase/powercontext/pull/3043',
+      },
+      {
+        title: "docs(knowledge-base): add first-retrieval walkthrough and expose the guide (#3213)",
+        note: "给文档补上将知识库装到现有服务、上传第一份文档并验证可检索的流程，同时在中英文导航中增加入口。官方文档构建验证了 399 个公开页面的链接。",
+        url: 'https://github.com/oceanbase/powercontext/pull/3213',
+      },
+      {
+        title: "feat(gateway): serve OpenAI-compatible model discovery (#3181)",
+        note: "为网关补齐 OpenAI 兼容的模型发现接口，让客户端在独立和集成部署中都能查询可用模型。上游 PR 报告 62 项网关行为测试通过。",
+        url: 'https://github.com/oceanbase/powercontext/pull/3181',
+      },
+      {
+        title: "fix(desktop): recover space selection after connection (#2953)",
+        note: "默认空间缺失或无权访问时保留已验证的桌面连接，让用户重新选择空间，并补齐空间列表加载失败后的恢复。合并版本通过 192 项界面测试，v1.6.3 发布说明点名。",
+        url: 'https://github.com/oceanbase/powercontext/pull/2953',
+      },
       {
         title: 'fix(gateway): preserve distinct terminal turn captures (#2717)',
         note: '同一用户轮次的不同最终回复曾共享记忆来源标识，导致后一次回复被判为冲突。按回复内容区分来源、对重复内容保持幂等，覆盖串行重试和并发回复。PR 记录显示网关执行语义套件 86 项测试通过。',

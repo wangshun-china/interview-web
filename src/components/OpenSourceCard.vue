@@ -2438,6 +2438,15 @@ onMounted(() => {
   background: var(--color-veil);
 }
 
+@media (min-width: 1024px) {
+  .open-source-card {
+    /* Let the internship column set the height of the grid row. */
+    contain: size;
+    align-self: stretch;
+    max-block-size: none;
+  }
+}
+
 .oss-header {
   display: flex;
   flex-shrink: 0;

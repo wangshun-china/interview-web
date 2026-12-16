@@ -25,10 +25,16 @@
     </header>
 
     <div class="oss-body" role="region" aria-labelledby="oss-title" tabindex="0">
-      <p class="oss-blurb">
-        已有 {{ mergedCount }} 个 PR 被上游合并。代表性贡献包括修复阿里 OpenSandbox 在暂停失败时误删运行中的沙箱、
-        为 claude-mem 补充上下文压缩后的任务接续提示，以及修复 mcp-go 跨客户端续接工具调用时的请求 ID 冲突。
-      </p>
+      <p class="oss-blurb">已有 {{ mergedCount }} 个 PR 被上游合并。</p>
+      <ul class="oss-blurb oss-highlights" aria-label="代表性贡献">
+        <li><strong>阿里 OpenSandbox</strong> 修复暂停失败时误删运行中的沙箱。</li>
+        <li><strong>gptme</strong> 修复总时限到达后子 Agent 流水线仍启动新阶段的问题。</li>
+        <li><strong>claude-mem</strong> 为上下文压缩后的会话补充任务接续提示。</li>
+        <li><strong>Google ADK Go</strong> 对上下文压缩错误脱敏，避免会话内容进入链路追踪。</li>
+        <li><strong>mcp-go</strong> 修复跨客户端续接工具调用时的请求 ID 冲突。</li>
+        <li><strong>Open Connector</strong> 接入美团 AI Hub 的 19 个企业工具，覆盖天气、时间和视觉 AI。</li>
+        <li><strong>RAGFlow</strong> 修复检索已确认无匹配时仍重复扫描元数据的问题。</li>
+      </ul>
       <p class="oss-blurb">
         <strong>OceanBase PowerContext 官方收录贡献者 · No. 0194「网关会话接线师」</strong>。
         项目官网为 GitHub 账号 xixi-box 建立了个人贡献者档案并展示专属徽记，公开记录 34 个 PR 和 30 次提交。
@@ -2541,6 +2547,12 @@ onMounted(() => {
 
 .oss-blurb + .oss-blurb {
   margin-top: 0.75rem;
+}
+
+.oss-highlights {
+  margin-block: 0.55rem 0.85rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
 }
 
 .oss-blurb strong {

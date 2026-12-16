@@ -84,7 +84,7 @@
                         href="https://www.deep-optica.com/"
                         target="_blank"
                         rel="noopener"
-                      >南京深度电波科技有限公司（Deep Optica）</a>
+                      >上海深光地球科技有限公司（Deep Optica）</a>
                     </h3>
                     <p class="role">AI 应用开发实习生</p>
                   </div>

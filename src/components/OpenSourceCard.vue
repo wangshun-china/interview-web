@@ -26,8 +26,8 @@
 
     <div class="oss-body" role="region" aria-labelledby="oss-title" tabindex="0">
       <p class="oss-blurb">
-        已有 {{ mergedCount }} 个 PR 被上游合并。代表性贡献包括 ClickHouse 的 MySQL 协议包兼容修复、
-        go-redis 的连接池与故障切换修复，以及 Wasmtime 的垃圾回收和内存转储修复。
+        已有 {{ mergedCount }} 个 PR 被上游合并。代表性贡献包括修复阿里 OpenSandbox 在暂停失败时误删运行中的沙箱、
+        为 claude-mem 补充上下文压缩后的任务接续提示，以及修复 mcp-go 跨客户端续接工具调用时的请求 ID 冲突。
       </p>
       <p class="oss-blurb">
         <strong>OceanBase PowerContext 官方收录贡献者 · No. 0194「网关会话接线师」</strong>。

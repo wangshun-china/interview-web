@@ -341,6 +341,11 @@ const repos = [
     },
     prs: [
       {
+        title: 'Fix definitive empty metadata push-down results on Elasticsearch and OpenSearch (#23515)',
+        note: '修复 Elasticsearch 和 OpenSearch 的元数据过滤已确认无匹配时，RAGFlow 仍重复执行内存扫描的问题。现在直接返回空结果，两个搜索后端和共享过滤逻辑的回归测试均通过。',
+        url: 'https://github.com/infiniflow/ragflow/pull/23515',
+      },
+      {
         title: 'Preserve UTF-8 when truncating synced filenames (+73/-11)',
         note: '同步长 Confluence 页面名时，按字节截断可能切断 UTF-8 字符，生成 MySQL 无法写入的文件名。复用按字符边界截断的工具，同时保留扩展名和 255 字节限制。',
         url: 'https://github.com/infiniflow/ragflow/pull/22645',
@@ -1450,6 +1455,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'fix(todoist): route task moves through Todoist move endpoint (#1126)',
+        note: '修复 Todoist 任务无法移到指定项目、分区或父任务的问题，并新增独立的移动操作。回归覆盖只移动、移动并更新及拒绝多个目的地。上游报告 18 项相关测试通过。',
+        url: 'https://github.com/oomol-lab/open-connector/pull/1126',
+      },
       {
         title: "feat(providers): add Meituan Business AI Hub tools (#1111)",
         note: "为美团 AI Hub 新增企业连接，覆盖天气、时间和视觉 AI 三类共 19 个工具，包括 OCR、图像标签和图像生成。上游 PR 报告 5 项执行器测试通过。",

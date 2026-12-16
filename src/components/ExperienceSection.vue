@@ -76,7 +76,7 @@
                   </div>
                   <div class="period">
                     <CalendarDays class="h-4 w-4" />
-                    <span>2026.10 - 2027.01（预计）</span>
+                    <span>2026.10 到 2027.01</span>
                   </div>
                 </div>
                 <div class="project-name">
@@ -89,9 +89,9 @@
             <div class="experience-body">
               <div class="experience-summary">
                 <p>
-                  参与开发将自然语言任务转成可执行流程的 Agent 系统。系统可拆分子任务、调用本地工具，
-                  并把执行中沉淀的 Skill 保存下来供后续任务复用。我负责工作流编排、运行时恢复、
-                  Web 客户端和模型接入相关开发。
+                  参与开发 SkillsMaster Agent 系统，用户可以用自然语言发起文件整理、表格汇总和报告生成等任务。
+                  我负责子任务编排、运行时恢复、Web 客户端和模型接入，并完善 Skill 检索与结果验收，
+                  让用户能查看执行进度、复核交付结果，并在相似任务中复用已有 Skill。
                 </p>
                 <div class="tech-tags">
                   <span v-for="tech in skillsMasterTechnologies" :key="tech" class="tag">{{ tech }}</span>
@@ -165,20 +165,32 @@ const skillsMasterAchievements = [
   {
     title: '子任务编排与断点恢复',
     detail:
-      '实现依赖驱动的子任务调度、并发限制和失败重试。将运行调度、工具执行和检查点恢复接入持久化层，支持任务暂停、恢复与诊断。一轮工作流回归通过 204 项测试。',
+      '实现按依赖调度子任务，只执行已满足依赖的节点，并对失败节点按队列重试。将运行状态和检查点写入 SQLite，支持暂停、恢复和历史查询，修复异常恢复后父流程一直等待的问题。工作流回归通过 204 项测试。',
     icon: Layers3,
   },
   {
     title: 'Web 客户端与会话自愈',
     detail:
-      '基于 FastAPI 接入本地服务，交付流式进度、历史回放、人工审批及暂停恢复界面。完善保活和重连流程，修复短时断连后残留会话占用工作区的问题。',
+      '通过 FastAPI 接入本地服务的 JSON Lines 协议，在 Web 端交付任务树、流式进度、人工审批、历史回放和交付卡片。完善会话保活和重连，修复短时断连后残留会话持续占用工作区的问题。',
     icon: Gauge,
   },
   {
     title: '模型接入与结构化输出',
     detail:
-      '适配 DeepSeek 原生搜索和 Responses API，保留 Chat Completions 兼容路径。完善自然语言到 JSON 的结构校验和修复，处理模型响应解码与任务恢复卡死。',
+      '接入 DeepSeek 原生搜索，适配 Responses 和 Chat Completions 两种接口。用 JSON Schema 校验从自然语言生成的结构化任务描述，修复推理响应解码失败，并补充异常输出的重试与修复逻辑。',
     icon: Bot,
+  },
+  {
+    title: 'Skill 复用与工具检索',
+    detail:
+      '重构 Skill 模块，统一 Skill 与工具的语义检索设置。向量检索不可用时，按工具名称、描述和能力加权匹配，支持中文查询与英文工具名。在固定的 10 个词法检索场景中，目标工具 8 次排首位，9 次进入前五。',
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: '结果验收与运行追踪',
+    detail:
+      '为任务交付补齐验收证据，支持按需调用核验工具，并在修订后重新验证结果。实现运行历史查询与增量进度，便于定位工具调用、重试和恢复发生在哪个阶段。',
+    icon: RefreshCcw,
   },
 ]
 </script>

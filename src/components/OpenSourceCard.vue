@@ -52,7 +52,7 @@
         其原生分布式数据库早期用于阿里巴巴电商业务，后来支撑支付宝交易、支付和账务等核心系统。OceanBase 官网披露，公司已服务全球 4,000 余家客户。
       </p>
       <p class="oss-blurb">
-        截至 2026 年 12 月 14 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 85 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
+        截至 2026 年 12 月 17 日，按 GitHub 贡献者账号的提交数统计，排除机器人和自主 AI Agent 账号后，xixi-box 以 86 次提交位列 <strong>gptme 人类贡献者第 2 名</strong>。
         <a
           class="oss-contributor-link"
           href="https://github.com/gptme/gptme/graphs/contributors?all=1"
@@ -179,7 +179,7 @@ const repos = [
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
     recognition: {
-      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。v17.11.0 点名记录 Windows 升级后端口误占用导致工作进程无法启动的修复。',
+      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。v17.11.0 点名记录 Windows 升级后端口误占用导致工作进程无法启动的修复。v17.12.0 点名记录嵌入模型下载卡住的修复。',
       links: [
         { label: 'v17.2.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6' },
         { label: 'v17.3.2', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2' },
@@ -189,9 +189,20 @@ const repos = [
         { label: 'v17.3.8', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.8' },
         { label: 'v17.4.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.4.0' },
         { label: 'v17.11.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.11.0' },
+        { label: 'v17.12.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.12.0' },
       ],
     },
     prs: [
+      {
+        title: "fix(worker): require a tagged payload for condensed observation fields (#7375)",
+        note: '为观察记录的压缩结果增加结构校验，只保存带明确标记的摘要内容，避免将模型说明混入记忆。字段优化模块 33 项测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7375',
+      },
+      {
+        title: "Fix stalled embedding model downloads and bound body idle time (#7345)",
+        note: '修复嵌入模型下载收完数据后仍无法完成的问题，并在连续 120 秒无下载进度时终止并重试，让搜索索引能够继续建立。v17.12.0 发布说明点名。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7345',
+      },
       {
         title: "fix(port-reclaim): ignore stale dead Windows owners after legacy Chroma reclaim (#7277)",
         note: "修复 Windows 升级后，已退出的旧进程仍被误判为占用端口、导致新工作进程无法启动的问题。上游 PR 报告 49 项端口回收测试通过，v17.11.0 发布说明点名。",
@@ -642,6 +653,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "Add OpenAI-compatible /v1 chat completions and models routes (#5301)",
+        note: '新增 OpenAI 兼容的模型列表和聊天补全接口，支持普通响应、SSE 流式输出及检索模式选择，让 OpenAI 生态客户端直接接入 LightRAG。上游报告 687 项 API 路由测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5301',
+      },
       {
         title: 'Install the observability extra in the official Docker images (#5140)',
         note: '为标准和精简两套官方 Docker 构建配置加入 Langfuse 客户端，方便部署后启用追踪。凭据已配置但客户端缺失时，给出可见告警。119 项相关测试通过。',
@@ -1248,6 +1264,16 @@ const repos = [
     },
     prs: [
       {
+        title: "fix(nodejs): use ephemeral ports for remote mock database tests (#6038)",
+        note: '让 Node.js 远程数据库测试使用系统分配的本地端口，避免 CI 中固定端口冲突导致发布测试偶发失败。新增端口冲突回归，20 项相关测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/6038',
+      },
+      {
+        title: "feat(python): allow iterating over synchronous query builders (#6023)",
+        note: '让 Python 同步查询构建器可直接迭代，统一覆盖向量、全文、混合检索和普通扫描。上游报告 500 项 Python 查询测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/6023',
+      },
+      {
         title: 'fix(java): keep Maven coordinates in sync with release tags (+104/-28)',
         note: 'Java SDK 的两个 POM 曾停留在上一个预发布版本，导致 Maven 产物坐标与发布标签错位。将两处版本纳入共享升版配置，让预发布与正式发布使用相同的版本来源。',
         url: 'https://github.com/lancedb/lancedb/pull/5151',
@@ -1610,6 +1636,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "fix(server): write task files atomically to avoid data loss on failed save (#6209)",
+        note: '将任务记录改为原子写入，避免磁盘空间不足或序列化失败时破坏已有任务。上游报告 99 项任务 API 测试通过。',
+        url: 'https://github.com/gptme/gptme/pull/6209',
+      },
       {
         title: 'fix(server): revoke pending tool approvals when editing or deleting messages (#6213)',
         note: '编辑或删除消息后撤销已失效的工具审批，并同步更新各客户端的审批状态，避免已经移出会话的工具调用继续执行。上游 PR 报告 458 项服务端相关测试通过。',
@@ -2165,6 +2196,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "test(migrations): use fresh runner after acknowledged recovery (#3280)",
+        note: '修复 OceanBase 中断迁移恢复测试，使用新的迁移执行器复跑，核验重复执行的幂等性。目标回归在真实 OceanBase 上通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/3280',
+      },
       {
         title: "fix(gateway): accept Kimi's www authorization host during device login (#3043)",
         note: "修复 Kimi 设备登录无法打开官方授权页面的问题。网关接受 Kimi 的官方授权地址，并继续校验授权地址。上游 PR 报告 8 项网关认证测试通过。",

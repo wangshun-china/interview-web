@@ -25,15 +25,43 @@
     </header>
 
     <div class="oss-body" role="region" aria-labelledby="oss-title" tabindex="0">
-      <p class="oss-blurb">已有 {{ mergedCount }} 个 PR 被上游合并。</p>
+      <p class="oss-blurb">已有 {{ mergedCount }} 个 PR 被上游合并。以下为部分代表作。</p>
       <ul class="oss-blurb oss-highlights" aria-label="代表性贡献">
-        <li><strong>阿里 OpenSandbox</strong> 修复暂停失败时误删运行中的沙箱。</li>
-        <li><strong>gptme</strong> 修复总时限到达后子 Agent 流水线仍启动新阶段的问题。</li>
-        <li><strong>claude-mem</strong> 为上下文压缩后的会话补充任务接续提示。</li>
-        <li><strong>Google ADK Go</strong> 对上下文压缩错误脱敏，避免会话内容进入链路追踪。</li>
-        <li><strong>mcp-go</strong> 修复跨客户端续接工具调用时的请求 ID 冲突。</li>
-        <li><strong>Open Connector</strong> 接入美团 AI Hub 的 19 个企业工具，覆盖天气、时间和视觉 AI。</li>
-        <li><strong>RAGFlow</strong> 修复检索已确认无匹配时仍重复扫描元数据的问题。</li>
+        <li>
+          <strong>阿里 OpenSandbox</strong> 修复暂停失败时误删运行中的沙箱。
+          <a class="oss-contributor-link" href="https://github.com/opensandbox-group/OpenSandbox/pull/3514" target="_blank" rel="noopener"
+            aria-label="阿里 OpenSandbox PR #3514">PR #3514</a>
+        </li>
+        <li>
+          <strong>gptme</strong> 修复总时限到达后子 Agent 流水线仍启动新阶段的问题。
+          <a class="oss-contributor-link" href="https://github.com/gptme/gptme/pull/6205" target="_blank" rel="noopener"
+            aria-label="gptme PR #6205">PR #6205</a>
+        </li>
+        <li>
+          <strong>claude-mem</strong> 为上下文压缩后的会话补充任务接续提示。
+          <a class="oss-contributor-link" href="https://github.com/thedotmack/claude-mem/pull/7147" target="_blank" rel="noopener"
+            aria-label="claude-mem PR #7147">PR #7147</a>
+        </li>
+        <li>
+          <strong>Google ADK Go</strong> 对上下文压缩错误脱敏，避免会话内容进入链路追踪。
+          <a class="oss-contributor-link" href="https://github.com/google/adk-go/pull/2947" target="_blank" rel="noopener"
+            aria-label="Google ADK Go PR #2947">PR #2947</a>
+        </li>
+        <li>
+          <strong>mcp-go</strong> 修复跨客户端续接工具调用时的请求 ID 冲突。
+          <a class="oss-contributor-link" href="https://github.com/mark3labs/mcp-go/pull/1451" target="_blank" rel="noopener"
+            aria-label="mcp-go PR #1451">PR #1451</a>
+        </li>
+        <li>
+          <strong>Open Connector</strong> 接入美团 AI Hub 的 19 个企业工具，覆盖天气、时间和视觉 AI。
+          <a class="oss-contributor-link" href="https://github.com/oomol-lab/open-connector/pull/1111" target="_blank" rel="noopener"
+            aria-label="Open Connector PR #1111">PR #1111</a>
+        </li>
+        <li>
+          <strong>RAGFlow</strong> 修复检索已确认无匹配时仍重复扫描元数据的问题。
+          <a class="oss-contributor-link" href="https://github.com/infiniflow/ragflow/pull/23515" target="_blank" rel="noopener"
+            aria-label="RAGFlow PR #23515">PR #23515</a>
+        </li>
       </ul>
       <p class="oss-blurb">
         <strong>OceanBase PowerContext 官方收录贡献者 · No. 0194「网关会话接线师」</strong>。

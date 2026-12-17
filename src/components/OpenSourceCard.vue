@@ -25,7 +25,7 @@
     </header>
 
     <div class="oss-body" role="region" aria-labelledby="oss-title" tabindex="0">
-      <p class="oss-blurb">已有 {{ mergedCount }} 个 PR 被上游合并。以下为部分代表作。</p>
+      <p class="oss-blurb">已有 {{ mergedCount }} 个 PR 被上游合并。以下为部分代表作。下方按仓库列出了全部已合并的 PR。</p>
       <ul class="oss-blurb oss-highlights" aria-label="代表性贡献">
         <li>
           <strong>阿里 OpenSandbox</strong> 修复暂停失败时误删运行中的沙箱。

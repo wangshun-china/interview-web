@@ -814,6 +814,16 @@ const repos = [
     desc: 'Rust 编写的分布式向量数据库，支持混合检索、过滤和分组。HubSpot 使用 Qdrant 执行语义搜索，其检索平台承载逾 200 亿条向量，服务 38 个以上团队。Qdrant 官方公布的生产使用方还包括 Canva、博世和罗氏。',
     prs: [
       {
+        title: 'Make consensus transfer start replay-safe when destination is recovering (#12181)',
+        note: '修复目标副本正在恢复时，节点中途崩溃可能导致分片迁移无法重放、集群状态不一致的问题。调整迁移登记与副本状态的写入顺序，兼顾混合版本集群，补齐各中断点及节点重启后的共识回归测试。',
+        url: 'https://github.com/qdrant/qdrant/pull/12181',
+      },
+      {
+        title: 'test(model_testing): count zero-point optimizations when waiting for optimizer (#12033)',
+        note: '修复模型测试把已完成但处理了 0 个数据点的优化误判为未运行、导致 30 秒超时的问题。根据已完成次数判断优化器进度，原有失败用例可通过，13 项模型测试通过。',
+        url: 'https://github.com/qdrant/qdrant/pull/12033',
+      },
+      {
         title: "Skip non-local shards when refreshing payload index schema after partial recovery (#12092)",
         note: "修复局部分片快照恢复后刷新索引架构时访问远端分片，导致恢复在本地数据已就位后仍报错的问题。89 项集合模块集成测试通过。",
         url: 'https://github.com/qdrant/qdrant/pull/12092',

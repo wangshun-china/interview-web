@@ -21,12 +21,12 @@
         Wang Shun
       </h2>
 
-      <div class="mb-2">
+      <div class="mb-2" lang="en">
         <p class="text-lg md:text-xl font-semibold text-[var(--color-text)]">
-          AI 应用开发 / 通用后端开发实习生
+          AI Agent &amp; Backend Infrastructure Developer
         </p>
         <p class="mt-1 text-sm md:text-base text-[var(--color-text-secondary)]">
-          关注大模型工具调用、RAG 检索、Agent 编排、代码生成与工程化部署
+          Focused on Agent Runtime, Coding Agents, MCP and Reliable Tool Execution.
         </p>
       </div>
 

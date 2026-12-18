@@ -145,6 +145,19 @@ import { GitPullRequest, Star } from 'lucide-vue-next'
 
 const repos = [
   {
+    name: 'AstrBotDevs / AstrBot',
+    url: 'https://github.com/AstrBotDevs/AstrBot',
+    stars: '48k+',
+    desc: '开源的 AI Agent 助手和开发框架，将即时通讯平台、语言模型和插件接到同一套运行环境。开发者可以通过插件扩展机器人能力。GitHub 已获超过 4.8 万 Star。',
+    prs: [
+      {
+        title: "fix: add queue mode for messages received during generation (#11829)",
+        note: "为 Agent 生成期间收到的新消息增加可选排队模式，让新消息在上一轮完成后作为独立一轮执行，并分别写入历史记录。消息唤醒与配置相关的 56 项测试通过。",
+        url: 'https://github.com/AstrBotDevs/AstrBot/pull/11829',
+      },
+    ],
+  },
+  {
     name: 'obot-platform / obot',
     url: 'https://github.com/obot-platform/obot',
     stars: '1.2k+',
@@ -221,6 +234,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "fix(omp): insert injected memory before the latest user message (#7386)",
+        note: "将 OMP 集成注入的历史记忆放在最新一条用户消息之前，避免模型误把历史待办当成本轮任务。上游报告 85 项相关测试通过。",
+        url: 'https://github.com/thedotmack/claude-mem/pull/7386',
+      },
       {
         title: "fix(worker): require a tagged payload for condensed observation fields (#7375)",
         note: '为观察记录的压缩结果增加结构校验，只保存带明确标记的摘要内容，避免将模型说明混入记忆。字段优化模块 33 项测试通过。',
@@ -494,6 +512,11 @@ const repos = [
     desc: 'IBM Research 开源的文档解析框架，可从 PDF、Word、PowerPoint 等文件提取版面与表格结构，供检索和模型训练使用。IBM 与 Red Hat 的 InstructLab 团队曾用它提取训练资料，IBM 还披露了 Red Hat OpenShift 和 IBM Granite 相关集成。2026 年 9 月 20 日登顶 GitHub Trending 日榜，PyPI 近 30 天下载超 430 万次。',
     prs: [
       {
+        title: "fix(latex): expand commands in zero-argument macro definitions (#5757)",
+        note: "修复 LaTeX 零参数宏展开后把原始命令写入 Markdown 的问题。将宏展开内容按 LaTeX 解析，覆盖嵌套宏、间距与格式命令。上游报告 235 项 LaTeX 测试通过。",
+        url: 'https://github.com/docling-project/docling/pull/5757',
+      },
+      {
         title: 'fix(latex): drop index entries and resolve glossary macros (#5750)',
         note: '修复 LaTeX 索引参数混入正文、术语引用被输出成内部键名的问题。解析时跳过索引标记，并将术语和缩写引用替换为定义文本。20 项专项回归和 254 项 LaTeX 测试通过。',
         url: 'https://github.com/docling-project/docling/pull/5750',
@@ -600,6 +623,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "Fix VolcEngine Ark runtime install hint to use volcengine-ark-runtime (#9484)",
+        note: "修正 Ark 运行时缺失时的安装提示，指向火山引擎 SDK 实际使用的 PyPI 包。同步和异步客户端各有一项回归测试通过。",
+        url: 'https://github.com/volcengine/OpenViking/pull/9484',
+      },
       {
         title: "fix(ragfs): keep late path-lock release idempotent after expiry cleanup (#9308)",
         note: "使路径锁租约到期并被后台清理后，调用方再执行释放也能成功完成，避免误报锁不匹配。上游 PR 报告 49 项锁管理测试通过。",
@@ -799,6 +827,16 @@ const repos = [
     },
     prs: [
       {
+        title: "fix: reclaim idle Docker sandboxes on a schedule (#5878)",
+        note: "每 5 分钟按空闲期限回收闲置 Docker 沙箱，并对单个 Docker 守护进程的托管容器数量施加上限，默认 16 个。四个沙箱相关 Go 包通过常规测试和竞态检测。",
+        url: 'https://github.com/Tencent/WeKnora/pull/5878',
+      },
+      {
+        title: "fix(sandbox): allow force delete when provider inventory is unverifiable (#6889)",
+        note: "修复沙箱主机失联时，管理员无法清理残留配置的问题。仅在无法核实沙箱清单时允许显式强制清理，已确认运行中的沙箱继续受保护。服务和处理器测试通过。",
+        url: 'https://github.com/Tencent/WeKnora/pull/6889',
+      },
+      {
         title: 'fix(wiki): restore Chinese keyword search and drop unused indexes (#6901)',
         note: '修复 PostgreSQL 全文检索无法匹配连续中文子串的问题。Wiki 标题、内容和别名改用子串匹配，保留标题的三元组索引，移除 5 个无效或冗余索引。已验证中文检索、索引命中和迁移回滚。',
         url: 'https://github.com/Tencent/WeKnora/pull/6901',
@@ -841,6 +879,16 @@ const repos = [
     stars: '35k+',
     desc: 'Rust 编写的分布式向量数据库，支持混合检索、过滤和分组。HubSpot 使用 Qdrant 执行语义搜索，其检索平台承载逾 200 亿条向量，服务 38 个以上团队。Qdrant 官方公布的生产使用方还包括 Canva、博世和罗氏。',
     prs: [
+      {
+        title: "Validate resharding transfer target and scale-up finish replica state (#12182)",
+        note: "给集群重分片增加迁移目标和扩容完成状态校验，避免迁移发往错误分片，或在新副本仍不可用时提前完成扩容。",
+        url: 'https://github.com/qdrant/qdrant/pull/12182',
+      },
+      {
+        title: "Abort registered shard transfers when dropping shards (#12183)",
+        note: "在移除分片时同步结束已登记的迁移，避免旧迁移的清理操作把后来复用同一 ID 的新分片标记为失效。覆盖删除分片键、缩容完成和扩容取消三条路径。",
+        url: 'https://github.com/qdrant/qdrant/pull/12183',
+      },
       {
         title: 'Make consensus transfer start replay-safe when destination is recovering (#12181)',
         note: '修复目标副本正在恢复时，节点中途崩溃可能导致分片迁移无法重放、集群状态不一致的问题。调整迁移登记与副本状态的写入顺序，兼顾混合版本集群，补齐各中断点及节点重启后的共识回归测试。',
@@ -932,13 +980,19 @@ const repos = [
     stars: '26k+',
     desc: '面向 JavaScript ES 模块的打包器，提供摇树优化、代码分割和多格式输出。Vite 7 使用 Rollup 进行生产构建，Google 开源的 Web Components 库 Lit 也在构建配置中使用 Rollup。npm 的 rollup 包近 30 天下载超 7.1 亿次。',
     recognition: {
-      text: 'v4.68.9 修复分块哈希计算中的依赖引用顺序。v4.69.0 让通过 API 加载配置时也能应用传入的环境选项。',
+      text: 'v4.68.9 修复分块哈希计算中的依赖引用顺序。v4.69.0 让通过 API 加载配置时也能应用传入的环境选项。v5.0.3 点名记录对象属性用作模板标签时的构建崩溃修复。',
       links: [
         { label: 'v4.68.9', url: 'https://github.com/rollup/rollup/releases/tag/v4.68.9' },
         { label: 'v4.69.0', url: 'https://github.com/rollup/rollup/releases/tag/v4.69.0' },
+        { label: 'v5.0.3', url: 'https://github.com/rollup/rollup/releases/tag/v5.0.3' },
       ],
     },
     prs: [
+      {
+        title: "Defer tagged template call interaction until after binding (#6767)",
+        note: "修复使用对象属性作为模板标签时可能触发的构建崩溃。在绑定完成后再分析调用，避免访问尚未绑定的节点。上游报告 6,239 项测试通过，v5.0.3 发布说明点名。",
+        url: 'https://github.com/rollup/rollup/pull/6767',
+      },
       {
         title: 'Preserve dependency reference order in chunk hashes (#6686)',
         note: '调整间接依赖的导入顺序后，父 chunk 内容可能变化但文件名哈希不变，带来旧缓存命中的风险。将重复引用的位置和目标纳入哈希计算，并补齐间接依赖重排回归。PR 记录显示 5,685 项 Node 测试通过。',
@@ -1218,7 +1272,7 @@ const repos = [
     stars: '13k+',
     desc: 'PyPA 维护的 Python CLI 安装器，为不同工具创建独立虚拟环境，避免命令行应用依赖互相干扰。Canonical 的 Ubuntu 24.04 软件仓库提供 pipx，Poetry 官方文档也列出 pipx 安装方式。PyPI 近 30 天下载超 420 万次。',
     recognition: {
-      text: '发布说明涵盖旧环境缺少预装记录时的重装确认、解释器权限检查提示，以及批量升级不显示进度、uv 后端忽略安装格式重置、无效脚本命令名提示不清等问题。',
+      text: '发布说明涵盖旧环境缺少预装记录时的重装确认、解释器权限检查提示，以及批量升级不显示进度、uv 后端忽略安装格式重置、无效脚本命令名提示不清等问题。1.21.6 点名记录共享 pip 版本诊断、离线修复提示和批量升级前的修复。',
       links: [
         { label: '1.18.17', url: 'https://github.com/pypa/pipx/releases/tag/1.18.17' },
         { label: '1.19.0', url: 'https://github.com/pypa/pipx/releases/tag/1.19.0' },
@@ -1226,9 +1280,15 @@ const repos = [
         { label: '1.20.0', url: 'https://github.com/pypa/pipx/releases/tag/1.20.0' },
         { label: '1.21.0', url: 'https://github.com/pypa/pipx/releases/tag/1.21.0' },
         { label: '1.21.1', url: 'https://github.com/pypa/pipx/releases/tag/1.21.1' },
+        { label: '1.21.6', url: 'https://github.com/pypa/pipx/releases/tag/1.21.6' },
       ],
     },
     prs: [
+      {
+        title: "🐛 fix(shared): report and repair outdated shared pip (#2778)",
+        note: "共享 pip 版本过旧时显示已安装版本，并在 Python 自带合适版本时提供离线修复。批量升级先尝试修复共享 pip，再检查应用更新。1.21.6 发布说明点名。",
+        url: 'https://github.com/pypa/pipx/pull/2778',
+      },
       {
         title: "🐛 fix(uninstall): report environments left on disk (#2769)",
         note: "卸载无法移入回收站且无法删除的环境时返回失败，并列出留在磁盘上的环境。批量卸载继续处理其他环境，JSON 输出能区分部分成功与全部失败。",
@@ -1301,6 +1361,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "docs: explain how to permanently erase deleted data (#6148)",
+        note: "补充嵌入式和企业版的永久数据擦除指南，说明压缩、旧版本清理、索引重建及备份与分支副本的处理。两项文档回归与嵌入式示例测试通过。",
+        url: 'https://github.com/lancedb/lancedb/pull/6148',
+      },
       {
         title: "fix(nodejs): use ephemeral ports for remote mock database tests (#6038)",
         note: '让 Node.js 远程数据库测试使用系统分配的本地端口，避免 CI 中固定端口冲突导致发布测试偶发失败。新增端口冲突回归，20 项相关测试通过。',
@@ -2234,6 +2299,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "feat(gateway): route named upstream channels in one process (#3009)",
+        note: "实现单个 Gateway 进程按命名渠道选择上游，允许不同渠道使用各自的模型、凭据和适配器。多渠道的 3 项回归测试通过。",
+        url: 'https://github.com/oceanbase/powercontext/pull/3009',
+      },
       {
         title: "test(migrations): use fresh runner after acknowledged recovery (#3280)",
         note: '修复 OceanBase 中断迁移恢复测试，使用新的迁移执行器复跑，核验重复执行的幂等性。目标回归在真实 OceanBase 上通过。',

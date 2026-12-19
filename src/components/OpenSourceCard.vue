@@ -827,6 +827,11 @@ const repos = [
     },
     prs: [
       {
+        title: 'fix: decode knowledge TXT previews as UTF-8 (#6078)',
+        note: '修复知识库预览 GBK 或 UTF-16 文本时的乱码。TXT 预览统一转为 UTF-8，保留字节范围读取，下载仍提供原始文件。上游报告 6 项预览回归子测试通过。',
+        url: 'https://github.com/Tencent/WeKnora/pull/6078',
+      },
+      {
         title: "fix: reclaim idle Docker sandboxes on a schedule (#5878)",
         note: "每 5 分钟按空闲期限回收闲置 Docker 沙箱，并对单个 Docker 守护进程的托管容器数量施加上限，默认 16 个。四个沙箱相关 Go 包通过常规测试和竞态检测。",
         url: 'https://github.com/Tencent/WeKnora/pull/5878',
@@ -2299,6 +2304,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'feat(gateway): configure output token ceilings per channel and model (#3356)',
+        note: '为网关增加按上游渠道和模型配置的输出 Token 上限。同一模型在不同渠道可设不同上限，显式超限的请求会在转发前返回允许值。上游报告 13 项多渠道集成测试、66 项网关行为测试和 6 项渠道单元测试通过。',
+        url: 'https://github.com/oceanbase/powercontext/pull/3356',
+      },
       {
         title: "feat(gateway): route named upstream channels in one process (#3009)",
         note: "实现单个 Gateway 进程按命名渠道选择上游，允许不同渠道使用各自的模型、凭据和适配器。多渠道的 3 项回归测试通过。",

@@ -658,6 +658,11 @@ const repos = [
     },
     prs: [
       {
+        title: 'fix(config): preserve unset pgvector fields during resolution (#9671)',
+        note: '修复集群级 pgvector 配置解析时将默认值误当成显式配置、导致合法连接配置被判为冲突的问题。保留字段的实际设置状态，4 项针对性回归和 65 项运行时配置测试通过。上游 PR 标注由 AI Agent 生成。',
+        url: 'https://github.com/volcengine/OpenViking/pull/9671',
+      },
+      {
         title: "Fix VolcEngine Ark runtime install hint to use volcengine-ark-runtime (#9484)",
         note: "修正 Ark 运行时缺失时的安装提示，指向火山引擎 SDK 实际使用的 PyPI 包。同步和异步客户端各有一项回归测试通过。",
         url: 'https://github.com/volcengine/OpenViking/pull/9484',

@@ -145,6 +145,19 @@ import { GitPullRequest, Star } from 'lucide-vue-next'
 
 const repos = [
   {
+    name: 'symfony / ai',
+    url: 'https://github.com/symfony/ai',
+    stars: '1.2k+',
+    desc: 'Symfony 开源的 PHP AI 组件集，提供 Agent、工具调用、向量存储和 MCP 集成，统一接入 OpenAI、Anthropic、Google Gemini 和 Microsoft Azure 等模型平台。GitHub 已获超过 1,200 Star。',
+    prs: [
+      {
+        title: "[Examples][Platform] Move the Anthropic examples to Claude Sonnet 5.5 (#3212)",
+        note: '将 Anthropic 示例升级到 Claude Sonnet 5.5 并适配自适应思考模式。补齐推理阶段触及输出 Token 上限时的异常处理，并使用真实 API 更新回放样本。',
+        url: 'https://github.com/symfony/ai/pull/3212',
+      },
+    ],
+  },
+  {
     name: 'AstrBotDevs / AstrBot',
     url: 'https://github.com/AstrBotDevs/AstrBot',
     stars: '48k+',
@@ -220,7 +233,7 @@ const repos = [
     stars: '121k+',
     desc: '为开发 Agent 提供跨会话记忆，自动记录工作过程、压缩上下文并在后续会话按需检索。官方文档列出 15 种 Agent，包括 Anthropic Claude Code、OpenAI Codex、Cursor 和 OpenCode，部分集成仅支持检索。GitHub 已获超过 12.1 万 Star。',
     recognition: {
-      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。v17.11.0 点名记录 Windows 升级后端口误占用导致工作进程无法启动的修复。v17.12.0 点名记录嵌入模型下载卡住的修复。',
+      text: '发布说明涵盖启动时自动补齐插件依赖、恢复多设备云同步后的刷新，以及连续失败时暂停后台刷新。Windows 启动器被系统拦截时可回退到 Node.js，观察器也修复了 OAuth 令牌刷新前的登录失败。 v17.3.8 点名感谢 My Work 后台读取线程复用修复，v17.4.0 发布了上下文压缩后的线程提示和大段 Bash 输出预览。v17.11.0 点名记录 Windows 升级后端口误占用导致工作进程无法启动的修复。v17.12.0 点名记录嵌入模型下载卡住的修复。v17.17.0 收录了降低宽泛关键词匹配排序权重的修复。',
       links: [
         { label: 'v17.2.6', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.2.6' },
         { label: 'v17.3.2', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.3.2' },
@@ -231,9 +244,15 @@ const repos = [
         { label: 'v17.4.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.4.0' },
         { label: 'v17.11.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.11.0' },
         { label: 'v17.12.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.12.0' },
+        { label: 'v17.17.0', url: 'https://github.com/thedotmack/claude-mem/releases/tag/v17.17.0' },
       ],
     },
     prs: [
+      {
+        title: "Weight widened any-word keyword matches lower in relevance fusion (#7571)",
+        note: '降低全文检索退回任一关键词匹配时的排序权重，避免常见词把更相关的语义结果挤出首位。上游报告 271 项相关测试通过，v17.17.0 发布说明收录。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7571',
+      },
       {
         title: "fix(omp): insert injected memory before the latest user message (#7386)",
         note: "将 OMP 集成注入的历史记忆放在最新一条用户消息之前，避免模型误把历史待办当成本轮任务。上游报告 85 项相关测试通过。",
@@ -511,6 +530,21 @@ const repos = [
     stars: '70k+',
     desc: 'IBM Research 开源的文档解析框架，可从 PDF、Word、PowerPoint 等文件提取版面与表格结构，供检索和模型训练使用。IBM 与 Red Hat 的 InstructLab 团队曾用它提取训练资料，IBM 还披露了 Red Hat OpenShift 和 IBM Granite 相关集成。2026 年 9 月 20 日登顶 GitHub Trending 日榜，PyPI 近 30 天下载超 430 万次。',
     prs: [
+      {
+        title: "fix(latex): emit theorem and proof headings with text formatting (#5754)",
+        note: '将 LaTeX 的定理和证明标题写成带粗体或斜体的结构化文本，使 Markdown、HTML 和 JSON 正确呈现格式。上游报告 16 项环境解析测试通过。',
+        url: 'https://github.com/docling-project/docling/pull/5754',
+      },
+      {
+        title: "fix(latex): keep words apart across spacing and page macros (#5774)",
+        note: '修复 LaTeX 的间距、换行或分页命令被移除后，相邻单词黏连的问题。按命令语义保留词间距或段落边界，251 项 LaTeX 测试通过。',
+        url: 'https://github.com/docling-project/docling/pull/5774',
+      },
+      {
+        title: "fix(latex): bracket labels for reference and citation macros (#5758)",
+        note: '统一 LaTeX 引用和引文命令的导出格式，为原先直接混入正文的标签补上方括号。上游报告 235 项 LaTeX 测试通过。',
+        url: 'https://github.com/docling-project/docling/pull/5758',
+      },
       {
         title: "fix(latex): expand commands in zero-argument macro definitions (#5757)",
         note: "修复 LaTeX 零参数宏展开后把原始命令写入 Markdown 的问题。将宏展开内容按 LaTeX 解析，覆盖嵌套宏、间距与格式命令。上游报告 235 项 LaTeX 测试通过。",
@@ -1133,6 +1167,11 @@ const repos = [
     },
     prs: [
       {
+        title: "test(sdk-kotlin): wait for reconcile tick in forced shutdown pool test (#3997)",
+        note: '修复 Kotlin SDK 中强制关闭沙箱池测试的竞争，等待协调周期结束后再校验清理状态。目标测试连续重复 2,000 次通过，沙箱池 61 项测试通过。',
+        url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3997',
+      },
+      {
         title: 'kubernetes: preserve live Pod after a failed pause (#3514)',
         note: '修复 Kubernetes 池化沙箱暂停失败后，旧的调度状态仍把运行中的 Pod 标记为可释放、导致其被误删的问题。快照失败后重建调度状态，并补回归测试验证 Pod 保留。',
         url: 'https://github.com/opensandbox-group/OpenSandbox/pull/3514',
@@ -1367,6 +1406,21 @@ const repos = [
     },
     prs: [
       {
+        title: "fix(nodejs): reject DataView values in list columns (#6695)",
+        note: '修复 Node.js 写入列表列时，传入不支持的 DataView 可能静默变成空列表的问题。补齐跨执行环境的类型校验，上游报告 938 项 Arrow 相关测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/6695',
+      },
+      {
+        title: "fix: clean up uncommitted insert data on failure or cancellation (#5399)",
+        note: '修复并行插入失败或被取消后留下未提交数据文件的问题。统一停止剩余写入任务并清理未提交文件，避免本地磁盘和对象存储持续积累孤立数据。两个清理回归用例通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/5399',
+      },
+      {
+        title: "fix(python): replace stale relevance scores before hybrid rank fusion (#6638)",
+        note: '修复混合与多向量检索在融合排序前保留旧相关性列，遇到列类型不一致或重复列时合并失败的问题。融合时先移除旧分数，再计算本轮排名，1,105 项重排序测试通过。',
+        url: 'https://github.com/lancedb/lancedb/pull/6638',
+      },
+      {
         title: "docs: explain how to permanently erase deleted data (#6148)",
         note: "补充嵌入式和企业版的永久数据擦除指南，说明压缩、旧版本清理、索引重建及备份与分支副本的处理。两项文档回归与嵌入式示例测试通过。",
         url: 'https://github.com/lancedb/lancedb/pull/6148',
@@ -1481,6 +1535,16 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: "fix(backport): retire declined v1 queue entries (#2710)",
+        note: '修复 v1 回移 PR 被关闭后仍留在待处理队列的问题。明确归档维护者已拒绝的条目，并提供重新入队提示，减少重复处理。受影响模块通过竞态检测。',
+        url: 'https://github.com/google/adk-go/pull/2710',
+      },
+      {
+        title: "test(agentanalytics): use fake time for GCS cooldown tests (#2776)",
+        note: '用 Go 虚拟时钟替换依赖真实时间的 Google Cloud Storage 上传冷却测试，避免调度暂停引起偶发失败。两项关键测试各重复运行 100 次。',
+        url: 'https://github.com/google/adk-go/pull/2776',
+      },
       {
         title: "fix(compaction): redact summarizer panic values from spans and runner errors (#2947)",
         note: "防止上下文压缩组件异常时将可能含有会话内容的错误原值写入链路追踪或返回给调用方。压缩与运行器模块的常规测试和竞态检测通过，v2.10.0 发布说明点名。",

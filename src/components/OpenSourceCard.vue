@@ -249,6 +249,16 @@ const repos = [
     },
     prs: [
       {
+        title: 'Handle Windows project paths on POSIX workers (#7676)',
+        note: '修复 Linux 和 WSL 工作进程处理 Windows 项目路径时把完整路径误作项目名的问题，兼容盘符路径、盘符根目录和 UNC 路径。项目名称模块 60 项测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7676',
+      },
+      {
+        title: 'Prefer content and usage chunk models over streaming keepalive models (#7675)',
+        note: '修复流式接口先发保活消息时，模型调用和记忆记录误存占位模型名的问题。优先采用正文或用量消息里的实际模型，流式供应商模块 34 项测试通过。',
+        url: 'https://github.com/thedotmack/claude-mem/pull/7675',
+      },
+      {
         title: "Weight widened any-word keyword matches lower in relevance fusion (#7571)",
         note: '降低全文检索退回任一关键词匹配时的排序权重，避免常见词把更相关的语义结果挤出首位。上游报告 271 项相关测试通过，v17.17.0 发布说明收录。',
         url: 'https://github.com/thedotmack/claude-mem/pull/7571',
@@ -749,6 +759,11 @@ const repos = [
     },
     prs: [
       {
+        title: 'fix(parser): read Word wrappers inside OMML equations and unify equation walkers (#5487)',
+        note: '解析 Word 公式时保留修订插入、字段结果和超链接里的可见内容，避免公式漏项。统一正文、表格和旧版提取器的公式解析规则，上游报告 1,563 项相关测试通过。',
+        url: 'https://github.com/HKUDS/LightRAG/pull/5487',
+      },
+      {
         title: "Add OpenAI-compatible /v1 chat completions and models routes (#5301)",
         note: '新增 OpenAI 兼容的模型列表和聊天补全接口，支持普通响应、SSE 流式输出及检索模式选择，让 OpenAI 生态客户端直接接入 LightRAG。上游报告 687 项 API 路由测试通过。',
         url: 'https://github.com/HKUDS/LightRAG/pull/5301',
@@ -924,6 +939,11 @@ const repos = [
     desc: 'Rust 编写的分布式向量数据库，支持混合检索、过滤和分组。HubSpot 使用 Qdrant 执行语义搜索，其检索平台承载逾 200 亿条向量，服务 38 个以上团队。Qdrant 官方公布的生产使用方还包括 Canva、博世和罗氏。',
     prs: [
       {
+        title: 'Trigger optimizers after snapshot unproxies segments (#12261)',
+        note: '修复创建快照期间发生写入时，快照结束后分片优化无法及时启动的问题。快照完成后重新通知优化器，避免合并任务一直等到下一次写入。两组相关测试共 14 项通过。',
+        url: 'https://github.com/qdrant/qdrant/pull/12261',
+      },
+      {
         title: "Validate resharding transfer target and scale-up finish replica state (#12182)",
         note: "给集群重分片增加迁移目标和扩容完成状态校验，避免迁移发往错误分片，或在新副本仍不可用时提前完成扩容。",
         url: 'https://github.com/qdrant/qdrant/pull/12182',
@@ -1032,6 +1052,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'Prevent entry chunks from exposing exports of other entries (#6806)',
+        note: '修复入口模块互相引用时，打包产物错误暴露其他入口导出的问题，避免 CommonJS 的默认函数导出变成对象。上游报告 1,308 项功能测试和 1,244 项分块输出测试通过。PR 标注由 AI Agent 编写。',
+        url: 'https://github.com/rollup/rollup/pull/6806',
+      },
       {
         title: "Defer tagged template call interaction until after binding (#6767)",
         note: "修复使用对象属性作为模板标签时可能触发的构建崩溃。在绑定完成后再分析调用，避免访问尚未绑定的节点。上游报告 6,239 项测试通过，v5.0.3 发布说明点名。",
@@ -1540,6 +1565,11 @@ const repos = [
       ],
     },
     prs: [
+      {
+        title: 'fix(llmagent): store parsed OutputSchema value under OutputKey (#2801)',
+        note: '配置输出 Schema 时，先校验模型响应，再把解析后的结构化对象写入 Agent 状态。校验错误会反馈给调用方，避免下游工作流拿到无效数据。全量 Go 测试及相关模块竞态检测通过。',
+        url: 'https://github.com/google/adk-go/pull/2801',
+      },
       {
         title: "fix(backport): retire declined v1 queue entries (#2710)",
         note: '修复 v1 回移 PR 被关闭后仍留在待处理队列的问题。明确归档维护者已拒绝的条目，并提供重新入队提示，减少重复处理。受影响模块通过竞态检测。',
